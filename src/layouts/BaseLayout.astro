@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  ogImage = '/favicon.svg',
+  jsonLd,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://quesillostudios.com');
+const pathname = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = new URL(pathname, siteUrl).toString();
+const resolvedOgImage = new URL(ogImage, siteUrl).toString();
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/games/', label: 'Games' },
+  { href: '/news/', label: 'News' },
+  { href: '/press-kit/', label: 'Press Kit' },
+];
+
+const isCurrent = (href: string) => {
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname.startsWith(href);
+};
+
+const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1C140F" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Quesillo Studios" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    {
+      jsonLdBlocks.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="36" height="36" aria-hidden="true" />
+          <span>Quesillo Studios</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <ul>
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-heading">Quesillo Studios</p>
+            <p style="margin-bottom: 0; max-width: 38ch; color: #e7d8c9;">
+              An independent game studio and educational collective on a mission to learn, teach, and produce videogames.
+            </p>
+          </div>
+          <div>
+            <p class="footer-heading">Explore</p>
+            <ul class="footer-links">
+              <li><a href="/games/">Games &amp; Tools</a></li>
+              <li><a href="/news/">News &amp; Devlogs</a></li>
+              <li><a href="/press-kit/">Press Kit</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-heading">Community</p>
+            <ul class="footer-links">
+              <li>
+                <a href="https://github.com/quesillostudios" rel="noopener noreferrer">
+                  GitHub Organization
+                </a>
+              </li>
+              <li>
+                <a href="mailto:press@quesillostudios.com">press@quesillostudios.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Quesillo Studios. All rights reserved.</span>
+          <span>Built with static Astro &amp; Git-backed Content Collections.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

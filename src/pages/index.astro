@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedImage from '../components/OptimizedImage.astro';
+import GameCard from '../components/GameCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import studioHero from '../assets/images/studio-hero.png';
+
+const allGames = (await getCollection('games')).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
+const featuredGames = allGames.filter((g) => g.data.featured);
+const displayGames = featuredGames.length > 0 ? featuredGames : allGames.slice(0, 3);
+
+const recentNews = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Quesillo Studios',
+  url: 'https://quesillostudios.com',
+  logo: 'https://quesillostudios.com/favicon.svg',
+  description:
+    'Independent game studio and educational collective on a mission to learn, teach, and produce videogames.',
+  sameAs: ['https://github.com/quesillostudios'],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Quesillo Studios',
+  url: 'https://quesillostudios.com',
+};
+---
+
+<BaseLayout
+  title="Quesillo Studios — Learn, Teach & Produce Videogames"
+  description="Official website of Quesillo Studios. Explore our indie games, open-source developer tools, development logs, and official press kit."
+  canonicalPath="/"
+  jsonLd={[orgSchema, websiteSchema]}
+>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Independent Game Studio</span>
+        <h1 id="hero-heading">Learn, teach, and produce videogames.</h1>
+        <p class="lead">
+          Quesillo Studios crafts energetic indie games like <strong>Punchball Street</strong> and{' '}
+          <strong>Quesillo Quest</strong> while sharing open-source tools like{' '}
+          <strong>Corozo Toolkit</strong> with creators everywhere.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="/games/">Browse Games &amp; Tools</a>
+          <a class="btn btn-secondary" href="/news/">Read Latest Devlogs</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <OptimizedImage
+          src={studioHero}
+          alt="Quesillo Studios banner displaying the golden caramel emblem and studio mission: Learn, Teach and Produce."
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 860px) 100vw, 540px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" aria-labelledby="games-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h2 id="games-heading">Featured Games &amp; Tools</h2>
+        </div>
+        <a class="btn btn-secondary" href="/games/">View all projects</a>
+      </div>
+      <div class="grid-3">
+        {displayGames.map((game) => <GameCard game={game} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="news-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Studio Journal</span>
+          <h2 id="news-heading">Latest News &amp; Devlogs</h2>
+        </div>
+        <a class="btn btn-secondary" href="/news/">All news posts</a>
+      </div>
+      <div class="grid-3">
+        {recentNews.map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" aria-labelledby="press-heading">
+    <div class="container">
+      <div class="meta-panel">
+        <span class="eyebrow">Media &amp; Creators</span>
+        <h2 id="press-heading">Covering Quesillo Studios?</h2>
+        <p class="lead" style="margin-bottom: 1.25rem;">
+          Download approved vector logos, high-resolution key art, studio facts, and official copy
+          from our structured Press Kit.
+        </p>
+        <div class="btn-group" style="margin-top: 0;">
+          <a class="btn btn-primary" href="/press-kit/">Open Press Kit</a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/quesillostudios"
+            rel="noopener noreferrer"
+          >
+            Explore Our GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

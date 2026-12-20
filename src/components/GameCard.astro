@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+import { RELEASE_STATUS_LABELS } from '../lib/schemas';
+
+export interface Props {
+  game: CollectionEntry<'games'>;
+  headingTag?: 'h2' | 'h3';
+}
+
+const { game, headingTag = 'h3' } = Astro.props;
+const Heading = headingTag;
+const { title, tagline, releaseStatus, releaseWindow, genre, coverImage, coverImageAlt } = game.data;
+const statusLabel = RELEASE_STATUS_LABELS[releaseStatus];
+---
+
+<article class="card">
+  <div class="card-media">
+    <OptimizedImage
+      src={coverImage}
+      alt={coverImageAlt}
+      widths={[400, 800]}
+      sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 360px"
+    />
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class={`badge badge-${releaseStatus}`}>{statusLabel}</span>
+      <span>{genre}</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>{releaseWindow}</span>
+    </div>
+    <Heading class="card-title">
+      <a href={`/games/${game.id}/`}>{title}</a>
+    </Heading>
+    <p style="color: var(--ink-muted); margin-bottom: 0.75rem;">{tagline}</p>
+    <div class="card-footer">
+      <a class="btn btn-secondary" href={`/games/${game.id}/`}>
+        Explore {title}
+      </a>
+    </div>
+  </div>
+</article>

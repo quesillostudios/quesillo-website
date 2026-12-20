@@ -1,0 +1,163 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OptimizedImage from '../../components/OptimizedImage.astro';
+import { RELEASE_STATUS_LABELS } from '../../lib/schemas';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({
+    params: { slug: game.id },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+const {
+  title,
+  tagline,
+  seoDescription,
+  releaseStatus,
+  releaseWindow,
+  genre,
+  platforms,
+  coverImage,
+  coverImageAlt,
+  highlights,
+  links,
+} = game.data;
+
+const statusLabel = RELEASE_STATUS_LABELS[releaseStatus];
+const canonicalPath = `/games/${game.id}/`;
+
+const gameSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoGame',
+  name: title,
+  description: seoDescription,
+  genre,
+  gamePlatform: platforms,
+  url: `https://quesillostudios.com${canonicalPath}`,
+  author: {
+    '@type': 'Organization',
+    name: 'Quesillo Studios',
+    url: 'https://quesillostudios.com',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://quesillostudios.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://quesillostudios.com/games/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: title,
+      item: `https://quesillostudios.com${canonicalPath}`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${title} — Quesillo Studios`}
+  description={seoDescription}
+  canonicalPath={canonicalPath}
+  jsonLd={[gameSchema, breadcrumbSchema]}
+>
+  <article class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/games/">Games</a></li>
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+
+      <div class="card-meta" style="margin-bottom: 0.75rem;">
+        <span class={`badge badge-${releaseStatus}`}>{statusLabel}</span>
+        <span>{genre}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Target: {releaseWindow}</span>
+      </div>
+
+      <h1>{title}</h1>
+      <p class="lead" style="margin-bottom: 1.75rem;">{tagline}</p>
+
+      <div class="hero-media" style="margin-bottom: 2.25rem;">
+        <OptimizedImage
+          src={coverImage}
+          alt={coverImageAlt}
+          widths={[480, 960, 1400]}
+          sizes="(max-width: 1120px) 100vw, 1080px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="detail-layout">
+        <div class="prose">
+          <h2>Overview</h2>
+          <Content />
+
+          <h2>Key Highlights</h2>
+          <ul>
+            {highlights.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <aside class="meta-panel" aria-label="Project details">
+          <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Project Details</h2>
+          <dl class="fact-list">
+            <div class="fact-row">
+              <dt>Status</dt>
+              <dd>{statusLabel}</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Release Window</dt>
+              <dd>{releaseWindow}</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Genre</dt>
+              <dd>{genre}</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Platforms</dt>
+              <dd>{platforms.join(', ')}</dd>
+            </div>
+          </dl>
+
+          {
+            (links?.github || links?.itchio || links?.steam || links?.website) && (
+              <div class="btn-group" style="flex-direction: column; align-items: stretch;">
+                {links.github && (
+                  <a class="btn btn-primary" href={links.github} rel="noopener noreferrer">
+                    View on GitHub
+                  </a>
+                )}
+                {links.itchio && (
+                  <a class="btn btn-secondary" href={links.itchio} rel="noopener noreferrer">
+                    Play on itch.io
+                  </a>
+                )}
+                {links.steam && (
+                  <a class="btn btn-secondary" href={links.steam} rel="noopener noreferrer">
+                    View on Steam
+                  </a>
+                )}
+              </div>
+            )
+          }
+
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <a href="/games/">&larr; Back to all games</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

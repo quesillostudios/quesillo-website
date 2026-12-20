@@ -1,0 +1,169 @@
+backend:
+  name: github
+  repo: quesillostudios/quesillo-website
+  branch: main
+  # Configure base_url to point to your deployed GitHub OAuth proxy
+  # (GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET stay in environment secrets, never in Git)
+  base_url: https://auth.quesillostudios.com
+  auth_endpoint: api/auth
+
+# Editorial workflow creates a GitHub Pull Request for every draft/edit,
+# triggering GitHub Actions schema checks, static build, and Lighthouse CI before merge.
+publish_mode: editorial_workflow
+
+# Allow local testing with `npx decap-server` during development
+local_backend: true
+
+site_url: https://quesillostudios.com
+display_url: https://quesillostudios.com
+logo_url: /favicon.svg
+
+# Store uploaded images in src/assets/images so Astro optimizes them to AVIF/WebP at build time
+media_folder: src/assets/images
+public_folder: ../../assets/images
+
+collections:
+  - name: games
+    label: Games & Projects
+    label_singular: Game
+    folder: src/content/games
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} ({{releaseStatus}})'
+    fields:
+      - { label: Title, name: title, widget: string, required: true }
+      - { label: Tagline, name: tagline, widget: string, required: true }
+      - label: SEO Description
+        name: seoDescription
+        widget: string
+        required: true
+        hint: '20-160 characters used for meta description and social cards.'
+      - label: Release Status
+        name: releaseStatus
+        widget: select
+        required: true
+        options:
+          - { label: Released, value: released }
+          - { label: In Development, value: in-development }
+          - { label: Open Source Tool, value: open-source-tool }
+          - { label: Prototype, value: prototype }
+      - { label: Release Window / Year, name: releaseWindow, widget: string, required: true }
+      - { label: Genre, name: genre, widget: string, required: true }
+      - label: Platforms
+        name: platforms
+        widget: list
+        required: true
+        min: 1
+        field: { label: Platform, name: platform, widget: string }
+      - { label: Featured on Home, name: featured, widget: boolean, default: false, required: false }
+      - { label: Sort Order, name: sortOrder, widget: number, value_type: int, default: 100, required: false }
+      - { label: Cover Image, name: coverImage, widget: image, required: true }
+      - label: Cover Image Alt Text
+        name: coverImageAlt
+        widget: string
+        required: true
+        hint: 'Required for WCAG 2.2 AA accessibility (minimum 5 characters).'
+      - label: Key Highlights
+        name: highlights
+        widget: list
+        required: true
+        min: 1
+        field: { label: Highlight, name: highlight, widget: string }
+      - label: External Links
+        name: links
+        widget: object
+        required: false
+        fields:
+          - { label: Official Website, name: website, widget: string, required: false }
+          - { label: GitHub Repository, name: github, widget: string, required: false }
+          - { label: itch.io Page, name: itchio, widget: string, required: false }
+          - { label: Steam Page, name: steam, widget: string, required: false }
+      - { label: Description Body, name: body, widget: markdown, required: true }
+
+  - name: news
+    label: News & Devlogs
+    label_singular: Post
+    folder: src/content/news
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} — {{publishDate}}'
+    fields:
+      - { label: Title, name: title, widget: string, required: true }
+      - { label: Summary, name: summary, widget: text, required: true }
+      - label: SEO Description
+        name: seoDescription
+        widget: string
+        required: true
+        hint: '20-160 characters used for meta description and Open Graph.'
+      - { label: Publish Date, name: publishDate, widget: datetime, required: true, date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: Author, name: author, widget: string, required: true, default: 'Quesillo Studios Team' }
+      - label: Category
+        name: category
+        widget: select
+        required: true
+        options:
+          - { label: Devlog, value: devlog }
+          - { label: Announcement, value: announcement }
+          - { label: Release, value: release }
+          - { label: Press, value: press }
+      - label: Tags
+        name: tags
+        widget: list
+        required: true
+        min: 1
+        field: { label: Tag, name: tag, widget: string }
+      - { label: Cover Image, name: coverImage, widget: image, required: true }
+      - label: Cover Image Alt Text
+        name: coverImageAlt
+        widget: string
+        required: true
+        hint: 'Required for WCAG 2.2 AA accessibility (minimum 5 characters).'
+      - { label: Related Game Slug, name: relatedGame, widget: string, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown, required: true }
+
+  - name: press
+    label: Press Kit
+    files:
+      - name: studio-press-kit
+        label: Studio Press Kit
+        file: src/content/press/studio-press-kit.md
+        fields:
+          - { label: Studio Name, name: studioName, widget: string, required: true }
+          - { label: Tagline, name: tagline, widget: string, required: true }
+          - label: SEO Description
+            name: seoDescription
+            widget: string
+            required: true
+            hint: '20-160 characters used for press kit SEO metadata.'
+          - { label: Founded, name: founded, widget: string, required: true }
+          - { label: Location, name: location, widget: string, required: true }
+          - { label: Website, name: website, widget: string, required: true }
+          - { label: Press Contact Email, name: pressContactEmail, widget: string, required: true }
+          - { label: GitHub URL, name: githubUrl, widget: string, required: true }
+          - { label: Mission Statement, name: mission, widget: text, required: true }
+          - { label: Short Bio, name: shortBio, widget: text, required: true }
+          - { label: Hero Image, name: heroImage, widget: image, required: true }
+          - { label: Hero Image Alt Text, name: heroImageAlt, widget: string, required: true }
+          - label: Fact Sheet
+            name: facts
+            widget: list
+            required: true
+            min: 1
+            fields:
+              - { label: Label, name: label, widget: string, required: true }
+              - { label: Value, name: value, widget: string, required: true }
+          - label: Downloadable Media Assets
+            name: downloadableAssets
+            widget: list
+            required: true
+            min: 1
+            fields:
+              - { label: Asset Title, name: title, widget: string, required: true }
+              - { label: Description, name: description, widget: string, required: true }
+              - { label: Format, name: format, widget: string, required: true }
+              - { label: Download URL, name: fileUrl, widget: string, required: true }
+              - { label: Preview Image, name: previewImage, widget: image, required: true }
+              - { label: Preview Image Alt Text, name: previewImageAlt, widget: string, required: true }
+          - { label: Last Updated, name: lastUpdated, widget: datetime, required: true, date_format: 'YYYY-MM-DD', time_format: false }
+          - { label: Press Boilerplate & Guidelines, name: body, widget: markdown, required: true }

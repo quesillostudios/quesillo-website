@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Quesillo Studios"
+  description="The page you requested could not be found on Quesillo Studios."
+  canonicalPath="/404/"
+>
+  <section class="section" aria-labelledby="not-found-heading">
+    <div class="container">
+      <span class="eyebrow">404 Error</span>
+      <h1 id="not-found-heading">Page not found</h1>
+      <p class="lead">
+        Sorry, we could not find the page you were looking for. Explore our games, news, or press
+        kit instead.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="/">Go to Home</a>
+        <a class="btn btn-secondary" href="/games/">Browse Games</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

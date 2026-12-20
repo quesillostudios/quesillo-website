@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCard from '../../components/GameCard.astro';
+
+const games = (await getCollection('games')).sort(
+  (a, b) => a.data.sortOrder - b.data.sortOrder
+);
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Quesillo Studios Games & Tools',
+  url: 'https://quesillostudios.com/games/',
+  description: 'Catalog of video games, prototypes, and open-source tools created by Quesillo Studios.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: games.map((game, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: game.data.title,
+      url: `https://quesillostudios.com/games/${game.id}/`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Games & Tools — Quesillo Studios"
+  description="Browse all indie video games, prototypes, and open-source developer tools created by Quesillo Studios."
+  canonicalPath="/games/"
+  jsonLd={collectionSchema}
+>
+  <section class="section" aria-labelledby="catalog-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Games</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Catalog</span>
+      <h1 id="catalog-heading">Games &amp; Open-Source Tools</h1>
+      <p class="lead" style="margin-bottom: 2.25rem;">
+        Every title and toolkit we build reflects our commitment to tight gameplay feel, open
+        learning, and approachable craft.
+      </p>
+      <div class="grid-3">
+        {games.map((game) => <GameCard game={game} headingTag="h2" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

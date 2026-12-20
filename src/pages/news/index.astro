@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Quesillo Studios News & Devlogs',
+  url: 'https://quesillostudios.com/news/',
+  description: 'Development logs, studio announcements, and open-source releases from Quesillo Studios.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Quesillo Studios',
+    url: 'https://quesillostudios.com',
+  },
+};
+---
+
+<BaseLayout
+  title="News & Devlogs — Quesillo Studios"
+  description="Read the latest development logs, studio announcements, and open-source tool releases from Quesillo Studios."
+  canonicalPath="/news/"
+  jsonLd={blogSchema}
+>
+  <section class="section" aria-labelledby="news-feed-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">News</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Studio Journal</span>
+      <h1 id="news-feed-heading">News &amp; Devlogs</h1>
+      <p class="lead" style="margin-bottom: 2.25rem;">
+        Updates from behind the scenes — gameplay tuning, workshop notes, and release milestones.
+      </p>
+      <div class="grid-3">
+        {posts.map((post) => <NewsCard post={post} headingTag="h2" />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

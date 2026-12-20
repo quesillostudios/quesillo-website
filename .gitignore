@@ -1,0 +1,19 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment variables (never commit OAuth secrets)
+.env
+.env.*
+!.env.example
+
+# Lighthouse CI reports
+.lighthouseci/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

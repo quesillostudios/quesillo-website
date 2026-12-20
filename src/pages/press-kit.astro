@@ -1,0 +1,144 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OptimizedImage from '../components/OptimizedImage.astro';
+
+const pressEntries = await getCollection('press');
+const pressKit = pressEntries[0];
+if (!pressKit) {
+  throw new Error('Missing required press kit entry in src/content/press/');
+}
+
+const { Content } = await render(pressKit);
+const {
+  studioName,
+  tagline,
+  seoDescription,
+  website,
+  pressContactEmail,
+  githubUrl,
+  mission,
+  shortBio,
+  heroImage,
+  heroImageAlt,
+  facts,
+  downloadableAssets,
+  lastUpdated,
+} = pressKit.data;
+
+const formattedUpdated = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(lastUpdated);
+
+const pressSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: studioName,
+  url: website,
+  email: pressContactEmail,
+  description: shortBio,
+  sameAs: [githubUrl],
+};
+---
+
+<BaseLayout
+  title={`Press Kit — ${studioName}`}
+  description={seoDescription}
+  canonicalPath="/press-kit/"
+  jsonLd={pressSchema}
+>
+  <section class="section" aria-labelledby="press-kit-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Press Kit</li>
+        </ol>
+      </nav>
+
+      <span class="eyebrow">Official Media Resources</span>
+      <h1 id="press-kit-heading">{studioName} Press Kit</h1>
+      <p class="lead" style="margin-bottom: 0.75rem;">{tagline} {shortBio}</p>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.75rem;">
+        Last updated: <time datetime={lastUpdated.toISOString().slice(0, 10)}>{formattedUpdated}</time>
+      </p>
+
+      <div class="hero-media" style="margin-bottom: 2.5rem;">
+        <OptimizedImage
+          src={heroImage}
+          alt={heroImageAlt}
+          widths={[480, 960, 1400]}
+          sizes="(max-width: 1120px) 100vw, 1080px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="detail-layout" style="margin-bottom: 3rem;">
+        <div class="prose">
+          <h2>Studio Mission</h2>
+          <p>{mission}</p>
+          <Content />
+        </div>
+
+        <aside class="meta-panel" aria-label="Studio fact sheet">
+          <h2 style="font-size: 1.2rem; margin-bottom: 1rem;">Fact Sheet</h2>
+          <dl class="fact-list">
+            {
+              facts.map((fact) => (
+                <div class="fact-row">
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="btn-group" style="flex-direction: column; align-items: stretch;">
+            <a class="btn btn-primary" href={`mailto:${pressContactEmail}`}>
+              Contact Press Team
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <h2 id="media-assets">Downloadable Media Assets</h2>
+      <p class="lead" style="margin-bottom: 1.5rem;">
+        Approved logos and promotional visuals for editorial articles, videos, and event listings.
+      </p>
+
+      <div class="grid-3">
+        {
+          downloadableAssets.map((asset) => (
+            <article class="card">
+              <div class="card-media">
+                <OptimizedImage
+                  src={asset.previewImage}
+                  alt={asset.previewImageAlt}
+                  widths={[400, 800]}
+                  sizes="(max-width: 680px) 100vw, (max-width: 980px) 50vw, 360px"
+                />
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="badge badge-neutral">{asset.format}</span>
+                </div>
+                <h3 class="card-title">{asset.title}</h3>
+                <p style="color: var(--ink-muted); margin-bottom: 0.75rem;">
+                  {asset.description}
+                </p>
+                <div class="card-footer">
+                  <a class="btn btn-secondary" href={asset.fileUrl} download>
+                    Download asset
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
