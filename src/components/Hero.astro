@@ -1,0 +1,39 @@
+---
+import { STUDIO } from '../data/studio';
+---
+
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin pt-space-xl pb-space-xl">
+  <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-space-md">
+    <span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary/15 text-tertiary text-[11px] leading-[14px] font-semibold tracking-[0.06em] uppercase">
+      {STUDIO.eyebrow}
+    </span>
+
+    <h1 class="font-display text-4xl leading-[42px] md:text-[56px] md:leading-[64px] font-extrabold text-on-surface tracking-[-0.02em]">
+      {STUDIO.headline}
+    </h1>
+
+    <p class="text-base sm:text-lg leading-7 text-primary font-medium max-w-2xl">
+      &ldquo;{STUDIO.verbatimMission}&rdquo;
+    </p>
+
+    <p class="text-base sm:text-lg leading-7 text-on-surface-variant max-w-2xl">
+      {STUDIO.summary}
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-space-md pt-space-sm">
+      <a
+        href="#catalog"
+        data-filter-trigger="game"
+        class="bg-primary-container hover:bg-secondary-container text-on-primary-container text-sm font-semibold tracking-[0.02em] px-6 py-2.5 rounded-lg transition-all duration-200 active:scale-95"
+      >
+        Browse Games
+      </a>
+      <a
+        href="#press"
+        class="bg-surface-container hover:bg-surface-container-high border border-outline-variant/40 text-secondary text-sm font-semibold tracking-[0.02em] px-6 py-2.5 rounded-lg transition-all duration-200 active:scale-95"
+      >
+        Press Kit
+      </a>
+    </div>
+  </div>
+</section>

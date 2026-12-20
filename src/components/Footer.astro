@@ -1,0 +1,38 @@
+---
+import { STUDIO } from '../data/studio';
+
+const footerLinks = [
+  { label: 'Discord', href: STUDIO.links.discord, external: true },
+  { label: 'GitHub', href: STUDIO.links.github, external: true },
+  { label: `X (${STUDIO.twitterHandle})`, href: STUDIO.links.twitter, external: true },
+  { label: STUDIO.email, href: STUDIO.links.email, external: false },
+];
+---
+
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 w-full mt-auto">
+  <div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin py-space-xl flex flex-col md:flex-row justify-between items-center gap-space-lg">
+    <div class="flex flex-col items-center md:items-start gap-1">
+      <span class="font-display text-xl leading-7 font-bold text-on-surface">
+        {STUDIO.name}
+      </span>
+      <p class="text-sm leading-5 text-on-surface-variant">
+        {STUDIO.copyright}. Crafted in Venezuela.
+      </p>
+    </div>
+
+    <nav aria-label="Footer links" class="flex flex-wrap items-center justify-center gap-6">
+      {
+        footerLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class="text-on-surface-variant hover:text-primary text-xs font-semibold tracking-[0.04em] transition-colors duration-200"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

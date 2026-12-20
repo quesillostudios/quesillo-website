@@ -1,0 +1,34 @@
+QUESILLO STUDIOS — PRESS KIT & STUDIO QUICK FACTS
+=================================================
+
+Mission:
+"We are a studio that point to learn, teach and produce videogames!"
+
+Overview:
+Quesillo Studios is an independent Venezuelan game studio and educational
+collective building original videogames, open-source modding tools, and
+hands-on Unity and ShaderLab workshops.
+
+Location: Venezuela (Remote-First)
+Focus: Games, Tools & Workshops
+Press Contact: hola@quesillostudios.com
+X / Social: @quesilloteam (https://x.com/quesilloteam)
+GitHub: https://github.com/quesillostudios
+Discord: https://discord.gg/quesillostudios
+
+Featured Projects:
+1. Punch Ball Street (Game · Mobile · Unity/C#)
+   https://github.com/quesillostudios/punchballstreet-website
+2. Quesillo Quest (Game · Unity/C#)
+   https://github.com/quesillostudios/quesilloquest
+3. Corozo Toolkit (Tool · Modding Toolkit · Unity/C#)
+   https://github.com/quesillostudios/corozo-toolkit
+4. Global Game Jam 2021 (Game · Unity/C#)
+   https://github.com/quesillostudios/ggj-2021-submit
+5. Bootcamp Unity (Workshop · Unity/C#)
+   https://github.com/quesillostudios/bootcamp-unity
+6. Quesillo Workshop (Workshop · ShaderLab/Unity)
+   https://github.com/quesillostudios/quesilloworkshop
+
+Brand Assets:
+- Official SVG Logo: /press-kit/quesillo-studios-logo.svg

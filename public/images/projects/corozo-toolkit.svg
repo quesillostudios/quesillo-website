@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0b101d"/>
+  <!-- Subtle technical dot grid -->
+  <g fill="#434655" opacity="0.45">
+    <circle cx="40" cy="40" r="1.5"/><circle cx="100" cy="40" r="1.5"/><circle cx="160" cy="40" r="1.5"/><circle cx="220" cy="40" r="1.5"/><circle cx="280" cy="40" r="1.5"/><circle cx="340" cy="40" r="1.5"/><circle cx="400" cy="40" r="1.5"/><circle cx="460" cy="40" r="1.5"/><circle cx="520" cy="40" r="1.5"/><circle cx="580" cy="40" r="1.5"/>
+    <circle cx="40" cy="100" r="1.5"/><circle cx="100" cy="100" r="1.5"/><circle cx="160" cy="100" r="1.5"/><circle cx="220" cy="100" r="1.5"/><circle cx="280" cy="100" r="1.5"/><circle cx="340" cy="100" r="1.5"/><circle cx="400" cy="100" r="1.5"/><circle cx="460" cy="100" r="1.5"/><circle cx="520" cy="100" r="1.5"/><circle cx="580" cy="100" r="1.5"/>
+    <circle cx="40" cy="160" r="1.5"/><circle cx="100" cy="160" r="1.5"/><circle cx="160" cy="160" r="1.5"/><circle cx="220" cy="160" r="1.5"/><circle cx="280" cy="160" r="1.5"/><circle cx="340" cy="160" r="1.5"/><circle cx="400" cy="160" r="1.5"/><circle cx="460" cy="160" r="1.5"/><circle cx="520" cy="160" r="1.5"/><circle cx="580" cy="160" r="1.5"/>
+    <circle cx="40" cy="220" r="1.5"/><circle cx="100" cy="220" r="1.5"/><circle cx="160" cy="220" r="1.5"/><circle cx="220" cy="220" r="1.5"/><circle cx="280" cy="220" r="1.5"/><circle cx="340" cy="220" r="1.5"/><circle cx="400" cy="220" r="1.5"/><circle cx="460" cy="220" r="1.5"/><circle cx="520" cy="220" r="1.5"/><circle cx="580" cy="220" r="1.5"/>
+    <circle cx="40" cy="280" r="1.5"/><circle cx="100" cy="280" r="1.5"/><circle cx="160" cy="280" r="1.5"/><circle cx="220" cy="280" r="1.5"/><circle cx="280" cy="280" r="1.5"/><circle cx="340" cy="280" r="1.5"/><circle cx="400" cy="280" r="1.5"/><circle cx="460" cy="280" r="1.5"/><circle cx="520" cy="280" r="1.5"/><circle cx="580" cy="280" r="1.5"/>
+  </g>
+  <!-- Node connections -->
+  <path d="M212 132 C258 132, 248 184, 294 184" stroke="#2563eb" stroke-width="3"/>
+  <path d="M212 246 C258 246, 248 204, 294 204" stroke="#ffb95f" stroke-width="3"/>
+  <path d="M430 194 C468 194, 468 158, 494 158" stroke="#a4c9ff" stroke-width="3"/>
+  <!-- Left Input Node 1 -->
+  <rect x="64" y="92" width="148" height="82" rx="12" fill="#1a1f2d" stroke="#303443" stroke-width="1.5"/>
+  <rect x="64" y="92" width="148" height="26" rx="12" fill="#2563eb" fill-opacity="0.28"/>
+  <text x="80" y="109" fill="#b4c5ff" font-family="Inter, sans-serif" font-size="11" font-weight="600">ASSET BUNDLE</text>
+  <rect x="80" y="132" width="88" height="8" rx="4" fill="#303443"/>
+  <rect x="80" y="148" width="62" height="8" rx="4" fill="#252a38"/>
+  <circle cx="212" cy="132" r="5" fill="#2563eb"/>
+  <!-- Left Input Node 2 -->
+  <rect x="64" y="206" width="148" height="82" rx="12" fill="#1a1f2d" stroke="#303443" stroke-width="1.5"/>
+  <rect x="64" y="206" width="148" height="26" rx="12" fill="#ffb95f" fill-opacity="0.2"/>
+  <text x="80" y="223" fill="#ffb95f" font-family="Inter, sans-serif" font-size="11" font-weight="600">MOD SCRIPT</text>
+  <rect x="80" y="246" width="96" height="8" rx="4" fill="#303443"/>
+  <rect x="80" y="262" width="54" height="8" rx="4" fill="#252a38"/>
+  <circle cx="212" cy="246" r="5" fill="#ffb95f"/>
+  <!-- Center Pipeline Node -->
+  <rect x="294" y="140" width="136" height="106" rx="14" fill="#161b29" stroke="#2563eb" stroke-width="2"/>
+  <text x="312" y="166" fill="#dee2f5" font-family="Inter, sans-serif" font-size="12" font-weight="700">COROZO CORE</text>
+  <rect x="312" y="182" width="100" height="10" rx="5" fill="#2563eb" fill-opacity="0.45"/>
+  <rect x="312" y="200" width="76" height="10" rx="5" fill="#303443"/>
+  <rect x="312" y="218" width="88" height="10" rx="5" fill="#303443"/>
+  <circle cx="294" cy="184" r="5" fill="#2563eb"/>
+  <circle cx="294" cy="204" r="5" fill="#ffb95f"/>
+  <circle cx="430" cy="194" r="5" fill="#a4c9ff"/>
+  <!-- Output Node -->
+  <rect x="494" y="114" width="104" height="92" rx="12" fill="#1a1f2d" stroke="#a4c9ff" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="510" y="140" fill="#a4c9ff" font-family="Inter, sans-serif" font-size="11" font-weight="600">UNITY PKG</text>
+  <circle cx="546" cy="172" r="18" fill="#2563eb" fill-opacity="0.25" stroke="#a4c9ff" stroke-width="2"/>
+  <path d="M538 172 L544 178 L555 166" stroke="#ffb95f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="494" cy="158" r="5" fill="#a4c9ff"/>
+  <rect x="28" y="24" width="156" height="28" rx="14" fill="#090e1b" fill-opacity="0.82" stroke="#2563eb" stroke-opacity="0.6"/>
+  <circle cx="44" cy="38" r="4" fill="#ffb95f"/>
+  <text x="56" y="42" fill="#dee2f5" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">MODDING PIPELINE</text>
+</svg>

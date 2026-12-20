@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="pbs-bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1226"/>
+      <stop offset="55%" stop-color="#142347"/>
+      <stop offset="100%" stop-color="#090e1b"/>
+    </linearGradient>
+    <radialGradient id="pbs-glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pbs-gold" cx="68%" cy="32%" r="28%">
+      <stop offset="0%" stop-color="#ffb95f" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffb95f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#pbs-bg)"/>
+  <rect width="640" height="360" fill="url(#pbs-glow)"/>
+  <rect width="640" height="360" fill="url(#pbs-gold)"/>
+  <!-- Perspective street court grid -->
+  <path d="M0 265 L640 265" stroke="#2563eb" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M60 360 L210 210 L430 210 L580 360" stroke="#a4c9ff" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M160 360 L260 210 M480 360 L380 210 M320 360 L320 210" stroke="#2563eb" stroke-opacity="0.28" stroke-width="1.5"/>
+  <ellipse cx="320" cy="285" rx="92" ry="26" stroke="#ffb95f" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Neon skyline silhouettes -->
+  <rect x="34" y="110" width="52" height="100" rx="4" fill="#11182c" stroke="#303443"/>
+  <rect x="98" y="82" width="66" height="128" rx="4" fill="#161f38" stroke="#2563eb" stroke-opacity="0.35"/>
+  <rect x="478" y="92" width="58" height="118" rx="4" fill="#161f38" stroke="#2563eb" stroke-opacity="0.35"/>
+  <rect x="548" y="122" width="56" height="88" rx="4" fill="#11182c" stroke="#303443"/>
+  <!-- Speed arcs & arcade ball -->
+  <path d="M140 185 C215 110, 325 96, 430 140" stroke="#ffb95f" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 10" stroke-opacity="0.8"/>
+  <path d="M168 205 C245 135, 340 122, 428 158" stroke="#a4c9ff" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65"/>
+  <circle cx="436" cy="144" r="34" fill="#ffb95f"/>
+  <circle cx="436" cy="144" r="34" fill="url(#pbs-glow)" opacity="0.35"/>
+  <path d="M406 132 C424 142, 448 142, 466 132 M408 158 C426 148, 446 148, 464 158 M436 110 L436 178" stroke="#472a00" stroke-width="3" stroke-opacity="0.75"/>
+  <!-- Impact burst -->
+  <path d="M482 108 L496 96 M490 132 L510 128 M484 156 L502 164" stroke="#ffb95f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Arcade badge -->
+  <rect x="28" y="24" width="164" height="28" rx="14" fill="#090e1b" fill-opacity="0.78" stroke="#2563eb" stroke-opacity="0.6"/>
+  <circle cx="44" cy="38" r="4" fill="#ffb95f"/>
+  <text x="56" y="42" fill="#dee2f5" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">ARCADE SPORTS</text>
+</svg>

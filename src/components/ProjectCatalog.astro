@@ -1,0 +1,162 @@
+---
+import { FILTER_TABS, PROJECTS } from '../data/studio';
+---
+
+<section id="catalog" aria-labelledby="catalog-heading" class="max-w-7xl mx-auto px-margin-mobile md:px-margin pb-space-xl scroll-mt-24">
+  <div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+    <div>
+      <h2 id="catalog-heading" class="font-display text-[28px] leading-9 font-bold tracking-[-0.01em] text-on-surface">
+        Project Catalog
+      </h2>
+      <p id="catalog-status" class="sr-only" aria-live="polite" aria-atomic="true">
+        Showing all {PROJECTS.length} projects.
+      </p>
+    </div>
+
+    <div
+      role="tablist"
+      aria-label="Project categories"
+      class="flex flex-wrap items-center gap-2"
+    >
+      {
+        FILTER_TABS.map((tab, index) => (
+          <button
+            id={`tab-${tab.id}`}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls="catalog-grid"
+            tabindex={index === 0 ? 0 : -1}
+            data-filter={tab.id}
+            class="filter-tab text-sm font-semibold tracking-[0.02em] px-4 py-1.5 rounded-full transition-colors duration-150 cursor-pointer aria-selected:bg-primary-container aria-selected:text-on-primary-container aria-[selected=false]:bg-surface-container aria-[selected=false]:text-on-surface-variant aria-[selected=false]:hover:bg-surface-container-high aria-[selected=false]:hover:text-on-surface"
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div
+    id="catalog-grid"
+    role="tabpanel"
+    aria-labelledby="tab-all"
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"
+  >
+    {
+      PROJECTS.map((project) => (
+        <article
+          class="project-card bg-surface-container hover:bg-surface-container-high border border-outline-variant/20 rounded-xl p-space-lg transition-colors duration-200 flex flex-col justify-between gap-space-md"
+          data-category={project.category}
+        >
+          <div>
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              width="640"
+              height="360"
+              loading="lazy"
+              class="w-full h-48 object-cover rounded-lg mb-space-md bg-surface-container-lowest"
+            />
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-space-sm">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-[11px] leading-[14px] font-semibold tracking-[0.06em]">
+                {project.typeLabel}
+              </span>
+
+              <div class="flex flex-wrap items-center gap-1.5" aria-label="Technology stack">
+                {project.techStack.map((tech) => (
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-container-lowest text-on-surface-variant text-[11px] leading-[14px] font-medium border border-outline-variant/30">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <h3 class="font-display text-xl leading-7 font-semibold text-on-surface mb-1">
+              {project.title}
+            </h3>
+
+            <p class="text-sm leading-5 text-on-surface-variant">
+              {project.description}
+            </p>
+          </div>
+
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-secondary hover:text-primary text-sm font-semibold tracking-[0.02em] transition-colors duration-200 w-fit"
+          >
+            <span>{project.ctaLabel}</span>
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m0 0-4.25-4.25M15.5 10l-4.25 4.25" />
+            </svg>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-tab'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+  const grid = document.getElementById('catalog-grid');
+  const statusEl = document.getElementById('catalog-status');
+
+  function activateTab(selectedTab: HTMLButtonElement, focusTab = false) {
+    const filter = selectedTab.dataset.filter || 'all';
+    let visibleCount = 0;
+
+    tabs.forEach((tab) => {
+      const isSelected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
+
+    cards.forEach((card) => {
+      const matches = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !matches;
+      card.classList.toggle('hidden', !matches);
+      if (matches) visibleCount += 1;
+    });
+
+    if (grid && selectedTab.id) {
+      grid.setAttribute('aria-labelledby', selectedTab.id);
+    }
+
+    if (statusEl) {
+      const label = selectedTab.textContent?.trim() || 'All';
+      statusEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} in ${label}.`;
+    }
+
+    if (focusTab) {
+      selectedTab.focus();
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIdx = 0;
+      else if (event.key === 'End') nextIdx = tabs.length - 1;
+
+      if (nextIdx !== -1) {
+        event.preventDefault();
+        activateTab(tabs[nextIdx], true);
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-filter-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const targetFilter = trigger.dataset.filterTrigger;
+      const targetTab = tabs.find((tab) => tab.dataset.filter === targetFilter);
+      if (targetTab) activateTab(targetTab);
+    });
+  });
+</script>

@@ -1,0 +1,77 @@
+---
+import { STUDIO } from '../data/studio';
+
+const navLinks = [
+  { label: 'Catalog', href: '#catalog' },
+  { label: 'News', href: '#news' },
+  { label: 'About', href: '#about' },
+  { label: 'Press Kit', href: '#press' },
+];
+---
+
+<header class="px-margin-mobile md:px-margin pt-space-md sticky top-0 z-50">
+  <nav
+    aria-label="Primary navigation"
+    class="bg-surface-container/95 backdrop-blur-md border border-outline-variant/25 rounded-xl max-w-7xl mx-auto shadow-lg"
+  >
+    <div class="flex justify-between items-center w-full px-space-md sm:px-space-lg py-space-sm gap-space-sm">
+      <a
+        href="#"
+        class="font-display text-lg sm:text-xl font-bold text-on-surface tracking-tight flex items-center gap-2.5 shrink-0"
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block" aria-hidden="true"></span>
+        <span>{STUDIO.name}</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1">
+        {
+          navLinks.map((link, index) => (
+            <a
+              href={link.href}
+              class:list={[
+                'text-sm font-semibold tracking-[0.02em] px-4 py-2 rounded-lg hover:text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200',
+                index === 0 ? 'text-primary' : 'text-on-surface-variant',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={STUDIO.links.discord}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-primary-container hover:bg-secondary-container text-on-primary-container text-sm font-semibold tracking-[0.02em] px-4 sm:px-5 py-2 rounded-lg active:scale-95 transition-all duration-200 whitespace-nowrap"
+        >
+          Join Discord
+        </a>
+
+        <details class="relative md:hidden">
+          <summary
+            aria-label="Toggle navigation menu"
+            class="list-none cursor-pointer bg-surface-container-high hover:bg-surface-variant text-on-surface p-2 rounded-lg transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <div class="absolute right-0 mt-2 w-48 bg-surface-container border border-outline-variant/40 rounded-xl shadow-xl p-2 flex flex-col gap-1">
+            {
+              navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+</header>

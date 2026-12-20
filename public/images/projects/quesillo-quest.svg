@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="qq-sky" x1="320" y1="0" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090e1b"/>
+      <stop offset="60%" stop-color="#13203d"/>
+      <stop offset="100%" stop-color="#0e1320"/>
+    </linearGradient>
+    <radialGradient id="qq-portal" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#a4c9ff" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0e1320" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#qq-sky)"/>
+  <rect width="640" height="360" fill="url(#qq-portal)"/>
+  <!-- Stars & crescent -->
+  <circle cx="118" cy="64" r="2" fill="#dee2f5" opacity="0.75"/>
+  <circle cx="195" cy="48" r="1.5" fill="#a4c9ff" opacity="0.7"/>
+  <circle cx="480" cy="60" r="2" fill="#ffb95f" opacity="0.8"/>
+  <circle cx="536" cy="96" r="1.5" fill="#dee2f5" opacity="0.65"/>
+  <circle cx="512" cy="54" r="16" fill="#b4c5ff" opacity="0.18"/>
+  <!-- Stylized distant peaks -->
+  <path d="M0 280 L110 190 L215 260 L345 170 L470 250 L570 185 L640 245 L640 360 L0 360 Z" fill="#141a2b"/>
+  <!-- Ancient stone arch & glowing runes -->
+  <path d="M236 290 L236 150 C236 104, 274 74, 320 74 C366 74, 404 104, 404 150 L404 290" stroke="#303443" stroke-width="26" stroke-linecap="round"/>
+  <path d="M236 290 L236 150 C236 104, 274 74, 320 74 C366 74, 404 104, 404 150 L404 290" stroke="#a4c9ff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 12"/>
+  <!-- Floating crystal / lantern -->
+  <polygon points="320,126 342,164 320,202 298,164" fill="#2563eb" stroke="#b4c5ff" stroke-width="2"/>
+  <polygon points="320,142 332,164 320,186 308,164" fill="#ffb95f"/>
+  <!-- Stepping stone platform -->
+  <rect x="170" y="282" width="300" height="24" rx="12" fill="#1f2536" stroke="#434655"/>
+  <circle cx="212" cy="264" r="8" fill="#ffb95f" opacity="0.9"/>
+  <circle cx="428" cy="264" r="8" fill="#ffb95f" opacity="0.9"/>
+  <rect x="28" y="24" width="146" height="28" rx="14" fill="#090e1b" fill-opacity="0.78" stroke="#2563eb" stroke-opacity="0.6"/>
+  <circle cx="44" cy="38" r="4" fill="#a4c9ff"/>
+  <text x="56" y="42" fill="#dee2f5" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="0.08em">3D ADVENTURE</text>
+</svg>
