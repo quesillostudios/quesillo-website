@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
+        run: npm run tokens:lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build static Astro site
+        run: npm run build
+
+      - name: Verify self-hosted fonts and zero external font CDNs
+        run: |
+          test -n "$(find dist -name '*outfit*latin*.woff2')"
+          test -n "$(find dist -name '*inter*latin*.woff2')"
+          ! grep -rnE 'fonts\.googleapis\.com|fonts\.gstatic\.com' dist/

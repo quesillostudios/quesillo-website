@@ -1,0 +1,75 @@
+---
+export interface Props {
+  as?: 'article' | 'div' | 'section';
+  interactive?: boolean;
+  surface?: 'high' | 'low' | 'lowest';
+  class?: string;
+}
+
+const {
+  as: Tag = 'article',
+  interactive = false,
+  surface = 'high',
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'qs-card',
+  `qs-card--${surface}`,
+  interactive ? 'qs-card--interactive' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>
+
+<style>
+  .qs-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--component-card-bg);
+    color: var(--component-card-fg);
+    box-shadow: var(--shadow-ambient);
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .qs-card--low {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-card--lowest {
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-card--interactive:hover {
+    background-color: var(--component-card-bg-hover);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .qs-card :global(p) {
+    color: var(--component-card-fg-muted);
+  }
+
+  @media (forced-colors: active) {
+    .qs-card {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .qs-card--interactive:hover {
+      border-color: Highlight;
+      box-shadow: none;
+    }
+  }
+</style>

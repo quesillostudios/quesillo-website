@@ -1,0 +1,130 @@
+---
+export interface Props {
+  variant?: 'primary' | 'cobalt' | 'secondary' | 'tertiary';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  disabled = false,
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean).join(' ');
+---
+
+{
+  href ? (
+    <a href={href} class={classes} aria-label={ariaLabel}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} disabled={disabled} aria-label={ariaLabel}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .qs-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-line-height-label);
+    letter-spacing: var(--font-letter-spacing-label-md);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .qs-button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .qs-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .qs-button--primary {
+    background-color: var(--component-cta-primary-bg);
+    color: var(--component-cta-primary-fg);
+  }
+
+  .qs-button--primary:hover:not(:disabled) {
+    background-color: var(--component-cta-primary-bg-hover);
+  }
+
+  .qs-button--cobalt {
+    background-color: var(--component-cta-cobalt-bg);
+    color: var(--component-cta-cobalt-fg);
+  }
+
+  .qs-button--cobalt:hover:not(:disabled) {
+    background-color: var(--component-cta-cobalt-bg-hover);
+  }
+
+  .qs-button--secondary {
+    background-color: var(--component-cta-secondary-bg);
+    color: var(--component-cta-secondary-fg);
+    border-color: var(--component-cta-secondary-border);
+  }
+
+  .qs-button--secondary:hover:not(:disabled) {
+    background-color: var(--component-cta-secondary-bg-hover);
+  }
+
+  .qs-button--tertiary {
+    background-color: transparent;
+    color: var(--component-cta-tertiary-fg);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  .qs-button--tertiary:hover:not(:disabled) {
+    color: var(--component-cta-tertiary-fg-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .qs-button {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .qs-button:hover:not(:disabled) {
+      border-color: Highlight;
+      color: Highlight;
+    }
+
+    .qs-button:focus-visible {
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+</style>

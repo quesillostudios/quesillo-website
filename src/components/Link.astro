@@ -1,0 +1,57 @@
+---
+export interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, external = false, class: className = '' } = Astro.props;
+const classes = ['qs-link', className].filter(Boolean).join(' ');
+---
+
+<a
+  href={href}
+  class={classes}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+</a>
+
+<style>
+  .qs-link {
+    color: var(--component-link-fg);
+    font-family: var(--font-family-body);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    border-radius: var(--radius-sm);
+    transition:
+      color 150ms ease,
+      text-decoration-thickness 150ms ease;
+  }
+
+  .qs-link:hover {
+    color: var(--component-link-fg-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .qs-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (forced-colors: active) {
+    .qs-link {
+      color: ButtonText;
+    }
+
+    .qs-link:hover,
+    .qs-link:focus-visible {
+      color: Highlight;
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+</style>

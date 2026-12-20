@@ -1,0 +1,167 @@
+---
+export interface Props {
+  id: string;
+  name?: string;
+  label: string;
+  type?: 'text' | 'email' | 'url' | 'search' | 'tel';
+  placeholder?: string;
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+  autocomplete?: string;
+  helperText?: string;
+  errorText?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name = id,
+  label,
+  type = 'text',
+  placeholder,
+  value,
+  required = false,
+  disabled = false,
+  autocomplete,
+  helperText,
+  errorText,
+  class: className = '',
+} = Astro.props;
+
+const describedByIds = [
+  helperText ? `${id}-helper` : null,
+  errorText ? `${id}-error` : null,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={['qs-field', className].filter(Boolean).join(' ')}>
+  <label for={id} class="qs-field__label">
+    {label}
+    {required && <span class="qs-field__required" aria-hidden="true"> *</span>}
+  </label>
+
+  <input
+    id={id}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    value={value}
+    required={required}
+    disabled={disabled}
+    autocomplete={autocomplete}
+    aria-invalid={errorText ? 'true' : undefined}
+    aria-describedby={describedByIds || undefined}
+    class:list={['qs-field__input', { 'qs-field__input--error': Boolean(errorText) }]}
+  />
+
+  {
+    helperText && (
+      <p id={`${id}-helper`} class="qs-field__helper">
+        {helperText}
+      </p>
+    )
+  }
+
+  {
+    errorText && (
+      <p id={`${id}-error`} class="qs-field__error" role="alert">
+        {errorText}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .qs-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .qs-field__label {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-line-height-label);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--component-input-label);
+  }
+
+  .qs-field__required {
+    color: var(--component-input-label);
+  }
+
+  .qs-field__input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-default);
+    border: 1px solid var(--component-input-border);
+    background-color: var(--component-input-bg);
+    color: var(--component-input-fg);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body-md);
+    line-height: var(--font-line-height-body-md);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .qs-field__input::placeholder {
+    color: var(--component-input-placeholder);
+    opacity: 1;
+  }
+
+  .qs-field__input:hover:not(:disabled) {
+    border-color: var(--color-on-surface-variant);
+  }
+
+  .qs-field__input:focus-visible {
+    border-color: var(--component-input-border-focus);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .qs-field__input--error {
+    border-color: var(--component-input-error);
+  }
+
+  .qs-field__input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .qs-field__helper {
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-height-body-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-field__error {
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-height-body-sm);
+    color: var(--component-input-error);
+  }
+
+  @media (forced-colors: active) {
+    .qs-field__label {
+      color: ButtonText;
+    }
+
+    .qs-field__input {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .qs-field__input:focus-visible {
+      border-color: Highlight;
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+</style>

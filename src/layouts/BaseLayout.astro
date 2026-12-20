@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Quesillo Studios — Crafted interactive worlds built with Luminous Precision.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .qs-skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -100%;
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-default);
+    background-color: var(--component-cta-primary-bg);
+    color: var(--component-cta-primary-fg);
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-md);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+  }
+
+  .qs-skip-link:focus-visible {
+    top: var(--space-4);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+</style>

@@ -1,0 +1,150 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { buildTokens, contrastRatio } from '../scripts/build-tokens.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+const TOKENS_PATH = path.join(ROOT, 'tokens/cobalt-kinetic.tokens.json');
+const BUILD_SCRIPT = path.join(ROOT, 'scripts/build-tokens.mjs');
+
+test('canonical Cobalt Kinetic DTCG tokens compile and meet all WCAG 2.2 AA ratios', () => {
+  const { results, css, docs } = buildTokens({
+    inputPath: TOKENS_PATH,
+    checkOnly: true,
+  });
+
+  const byId = new Map(results.map((r) => [r.id, r]));
+
+  assert.equal(byId.get('cta-primary-text')?.rounded, 7.72);
+  assert.equal(byId.get('cta-cobalt-text')?.rounded, 5.59);
+  assert.equal(byId.get('border-interactive-on-surface')?.rounded, 4.66);
+  assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.28);
+  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 4.09);
+  assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.6);
+  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 10.88);
+  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 8.41);
+
+  assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
+  assert.match(css, /--border-interactive:\s*#7c7e93;/);
+  assert.match(css, /--focus-ring-color:\s*var\(--color-primary\);/);
+  assert.match(docs, /## WCAG 2\.2 AA Contrast Verification/);
+});
+
+test('linter exits non-zero when an intentionally failing text pair (#001998 on #0332ff) is introduced', () => {
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  doc.$extensions['quesillo.contrastPairs'].push({
+    id: 'failing-gradient-cta-end',
+    foreground: '#001998',
+    background: '#0332ff',
+    category: 'text',
+    wcag: 'SC 1.4.3',
+    description: 'Regression check: deep cobalt text on cobalt container (1.82:1)',
+  });
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-test-'));
+  const tmpFile = path.join(tmpDir, 'failing.tokens.json');
+  fs.writeFileSync(tmpFile, JSON.stringify(doc, null, 2), 'utf8');
+
+  try {
+    let exitedNonZero = false;
+    let stderr = '';
+    try {
+      execFileSync(process.execPath, [BUILD_SCRIPT, '--check', '--input', tmpFile], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (err) {
+      exitedNonZero = err.status !== 0;
+      stderr = err.stderr || '';
+    }
+    assert.equal(exitedNonZero, true, 'Expected token linter to exit with non-zero status');
+    assert.match(stderr, /failing-gradient-cta-end/);
+    assert.match(stderr, /1\.82:1/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('linter exits non-zero when a 15% ghost border (#44465726 on #10131a, 1.08:1) is introduced', () => {
+  const ratio = Math.round(contrastRatio('#44465726', '#10131a') * 100) / 100;
+  assert.equal(ratio, 1.08);
+
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  doc.$extensions['quesillo.contrastPairs'].push({
+    id: 'failing-ghost-border',
+    foreground: '#44465726',
+    background: '#10131a',
+    category: 'non-text',
+    wcag: 'SC 1.4.11',
+  });
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-ghost-'));
+  const tmpFile = path.join(tmpDir, 'failing-ghost.tokens.json');
+  fs.writeFileSync(tmpFile, JSON.stringify(doc, null, 2), 'utf8');
+
+  try {
+    let exitedNonZero = false;
+    try {
+      execFileSync(process.execPath, [BUILD_SCRIPT, '--check', '--input', tmpFile], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (err) {
+      exitedNonZero = err.status !== 0;
+    }
+    assert.equal(exitedNonZero, true, 'Expected token linter to reject 15% ghost border');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('DTCG tokens specify Outfit for headings and Inter for body and labels', () => {
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  assert.match(doc.font.family.heading.$value, /Outfit/);
+  assert.doesNotMatch(doc.font.family.heading.$value, /Plus Jakarta Sans/i);
+  assert.match(doc.font.family.body.$value, /Inter/);
+  assert.match(doc.font.family.label.$value, /Inter/);
+});
+
+test('shared Astro components contain zero hardcoded hex values and support forced-colors mode', () => {
+  const componentFiles = [
+    'src/components/Button.astro',
+    'src/components/Input.astro',
+    'src/components/Card.astro',
+    'src/components/Link.astro',
+  ];
+
+  const hexPattern = /#[0-9a-fA-F]{3,8}\b/g;
+
+  for (const relPath of componentFiles) {
+    const content = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+    const hexMatches = content.match(hexPattern) ?? [];
+    assert.deepEqual(
+      hexMatches,
+      [],
+      `Expected zero hardcoded hex values in ${relPath}, found: ${hexMatches.join(', ')}`,
+    );
+    assert.match(
+      content,
+      /@media\s*\(\s*forced-colors:\s*active\s*\)/,
+      `Expected @media (forced-colors: active) support in ${relPath}`,
+    );
+    assert.match(content, /\bButtonText\b/, `Expected ButtonText system color in ${relPath}`);
+    assert.match(content, /\bHighlight\b/, `Expected Highlight system color in ${relPath}`);
+  }
+});
+
+test('self-hosted fonts use font-display: swap and zero external font CDN references', () => {
+  const fontsCss = fs.readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8');
+  assert.match(fontsCss, /@fontsource-variable\/outfit\/files\/outfit-latin-wght-normal\.woff2/);
+  assert.match(fontsCss, /@fontsource-variable\/inter\/files\/inter-latin-wght-normal\.woff2/);
+  assert.match(fontsCss, /font-display:\s*swap/);
+  assert.doesNotMatch(fontsCss, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+});
