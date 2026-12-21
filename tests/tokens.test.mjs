@@ -573,19 +573,19 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);
 
   // Verify three-tier CTA hierarchy per action group
-  const heroActions = indexAstro.match(/<div class="qs-hero__actions">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  const heroActions = indexAstro.match(/<ActionGroup context="hero">([\s\S]*?)<\/ActionGroup>/)?.[1] ?? '';
   assert.equal((heroActions.match(/variant="primary"/g) ?? []).length, 1);
   assert.equal((heroActions.match(/variant="secondary"/g) ?? []).length, 1);
   assert.equal((heroActions.match(/variant="tertiary"/g) ?? []).length, 1);
 
-  const cardActionBlocks = [...indexAstro.matchAll(/<div class="qs-card__actions">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
-  assert.ok(cardActionBlocks.length >= 1, 'Expected at least one card action template block in src/pages/index.astro');
+  const cardActionBlocks = [...indexAstro.matchAll(/<ActionGroup context="card">([\s\S]*?)<\/ActionGroup>/g)].map((m) => m[1]);
+  assert.ok(cardActionBlocks.length >= 1, 'Expected at least one card ActionGroup template block in src/pages/index.astro');
   for (const block of cardActionBlocks) {
     assert.equal((block.match(/variant="primary"/g) ?? []).length, 0);
     assert.equal((block.match(/variant="secondary"/g) ?? []).length, 1);
   }
 
-  const formActions = indexAstro.match(/<div class="qs-form__actions">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  const formActions = indexAstro.match(/<ActionGroup context="form">([\s\S]*?)<\/ActionGroup>/)?.[1] ?? '';
   assert.equal((formActions.match(/variant="primary"/g) ?? []).length, 1);
   assert.equal((formActions.match(/variant="secondary"/g) ?? []).length, 1);
   assert.equal((formActions.match(/variant="tertiary"/g) ?? []).length, 1);
