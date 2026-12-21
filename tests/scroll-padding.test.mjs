@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+test('global.css defines responsive --nav-scroll-offset and scroll-padding-top on html', () => {
+  const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
+
+  assert.match(globalCss, /html\s*\{[^}]*--nav-scroll-offset:\s*5\.5rem;/s);
+  assert.match(globalCss, /html\s*\{[^}]*scroll-padding-top:\s*var\(--nav-scroll-offset\);/s);
+
+  const mobileMatch = globalCss.match(
+    /@media\s*\(\s*max-width:\s*640px\s*\)\s*\{[\s\S]*?html\s*\{[^}]*--nav-scroll-offset:\s*7\.5rem;/,
+  );
+  assert.ok(mobileMatch, 'Expected @media (max-width: 640px) to raise --nav-scroll-offset to 7.5rem');
+
+  const shortViewportMatch = globalCss.match(
+    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[\s\S]*?html\s*\{[^}]*--nav-scroll-offset:\s*var\(--space-4\);/,
+  );
+  assert.ok(
+    shortViewportMatch,
+    'Expected @media (max-height: 400px) to reset --nav-scroll-offset to var(--space-4)',
+  );
+
+  assert.ok(
+    shortViewportMatch.index > mobileMatch.index,
+    'Expected @media (max-height: 400px) to follow @media (max-width: 640px) so short narrow viewports reset the offset',
+  );
+});
+
+test('index.astro disables sticky nav on short viewports and avoids redundant scroll-margin-top', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+
+  assert.match(
+    indexAstro,
+    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[\s\S]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
+    'Expected .qs-nav-wrap to switch to position: static under @media (max-height: 400px)',
+  );
+
+  assert.doesNotMatch(
+    indexAstro,
+    /scroll-margin-top\s*:/,
+    'Expected no scroll-margin-top on section targets so scroll-padding-top is not double-counted',
+  );
+});
