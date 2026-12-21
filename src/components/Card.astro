@@ -38,9 +38,9 @@ const classes = [
     color: var(--component-card-fg);
     box-shadow: var(--shadow-ambient);
     transition:
-      background-color 180ms ease,
-      box-shadow 180ms ease,
-      transform 180ms ease;
+      background-color var(--motion-duration-normal) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-normal) var(--motion-easing-standard),
+      transform var(--motion-duration-normal) var(--motion-easing-standard);
   }
 
   .qs-card--low {
@@ -70,6 +70,12 @@ const classes = [
     .qs-card--interactive:hover {
       border-color: Highlight;
       box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qs-card--interactive:hover {
+      transform: none;
     }
   }
 </style>
