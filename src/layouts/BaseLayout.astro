@@ -21,14 +21,16 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    <nav class="qs-skip-nav" aria-label="Skip links">
+      <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    </nav>
     <slot />
   </body>
 </html>
 
 <style>
   .qs-skip-link {
-    position: absolute;
+    position: fixed;
     left: var(--space-4);
     top: -100%;
     z-index: 100;
@@ -36,12 +38,14 @@ const {
     border-radius: var(--radius-default);
     background-color: var(--component-cta-primary-bg);
     color: var(--component-cta-primary-fg);
+    box-shadow: var(--shadow-ambient);
     font-family: var(--font-family-label);
     font-size: var(--font-size-label-md);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
   }
 
+  .qs-skip-link:focus,
   .qs-skip-link:focus-visible {
     top: var(--space-4);
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
