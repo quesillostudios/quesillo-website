@@ -252,6 +252,26 @@ export function generateDocsMarkdown(tokenMap, contrastResults) {
     lines.push(`| \`${token.path}\` | \`${toCssVarName(token.path)}\` | \`${resolved}\` |`);
   }
 
+  const motionTokens = [...tokenMap.values()].filter((token) =>
+    token.path.startsWith('motion.'),
+  );
+  if (motionTokens.length > 0) {
+    lines.push(
+      '',
+      '## Motion Tokens',
+      '',
+      '| Token | CSS Custom Property | Value | Description |',
+      '| --- | --- | --- | --- |',
+    );
+
+    for (const token of motionTokens) {
+      const resolved = resolveValue(token.rawValue, tokenMap);
+      lines.push(
+        `| \`${token.path}\` | \`${toCssVarName(token.path)}\` | \`${resolved}\` | ${token.description} |`,
+      );
+    }
+  }
+
   lines.push(
     '',
     '## Color, Surface & Semantic Tokens',

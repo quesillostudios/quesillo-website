@@ -314,6 +314,26 @@
       "$description": "Subtle primary glow on interactive card hover."
     }
   },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "150ms",
+        "$description": "Fast interactive micro-transition duration for buttons, inputs, and links."
+      },
+      "normal": {
+        "$value": "180ms",
+        "$description": "Standard interactive surface transition duration for cards and containers."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "ease",
+        "$description": "Standard easing curve for UI state transitions."
+      }
+    }
+  },
   "component": {
     "cta": {
       "primary": {
