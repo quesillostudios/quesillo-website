@@ -1,4 +1,4 @@
-/* Shared styles for Preact islands and bilingual pages using Cobalt Kinetic tokens */
+/* Shared styles for Preact islands and bilingual pages using Quesillo Studios institutional tokens */
 
 .qs-sr-only {
   position: absolute;
@@ -222,8 +222,8 @@
   align-items: center;
   padding: 0.25rem var(--space-3);
   border-radius: var(--radius-full);
-  background-color: var(--component-cta-cobalt-bg);
-  color: var(--component-cta-cobalt-fg);
+  background-color: var(--component-cta-accent-bg);
+  color: var(--component-cta-accent-fg);
   font-family: var(--font-family-label);
   font-size: var(--font-size-label-sm);
   font-weight: var(--font-weight-semibold);
