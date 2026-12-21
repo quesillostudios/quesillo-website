@@ -12,6 +12,7 @@
 | `font.family.label` | `--font-family-label` | `'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif` |
 | `font.size.displayLg` | `--font-size-display-lg` | `clamp(2.5rem, 5vw, 3.5rem)` |
 | `font.size.headlineLg` | `--font-size-headline-lg` | `2rem` |
+| `font.size.metric` | `--font-size-metric` | `clamp(1.375rem, 1.8vw, 1.625rem)` |
 | `font.size.headlineMd` | `--font-size-headline-md` | `1.5rem` |
 | `font.size.headlineSm` | `--font-size-headline-sm` | `1.25rem` |
 | `font.size.bodyLg` | `--font-size-body-lg` | `1.125rem` |
@@ -37,6 +38,7 @@
 | `font.weight.medium` | `--font-weight-medium` | `500` |
 | `font.weight.semibold` | `--font-weight-semibold` | `600` |
 | `font.weight.bold` | `--font-weight-bold` | `700` |
+| `font.variantNumeric.tabular` | `--font-variant-numeric-tabular` | `tabular-nums` |
 
 ## Motion Tokens
 

@@ -54,7 +54,11 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
   assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(css, /--font-size-metric:\s*clamp\([^;]+\);/);
+  assert.match(css, /--font-variant-numeric-tabular:\s*tabular-nums;/);
   assert.match(docs, /# Quesillo Studios — Generated Design Tokens/);
+  assert.match(docs, /`--font-size-metric`/);
+  assert.match(docs, /`--font-variant-numeric-tabular`/);
   assert.match(docs, /## Motion Tokens/);
   assert.match(docs, /`--motion-duration-fast`/);
   assert.match(docs, /`--motion-duration-normal`/);
@@ -246,7 +250,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 133);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -277,7 +281,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 133);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
