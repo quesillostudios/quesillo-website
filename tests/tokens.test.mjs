@@ -34,6 +34,13 @@ test('canonical Cobalt Kinetic DTCG tokens compile and meet all WCAG 2.2 AA rati
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
   assert.match(css, /--border-interactive:\s*#7c7e93;/);
   assert.match(css, /--focus-ring-color:\s*var\(--color-primary\);/);
+  assert.match(css, /--motion-duration-fast:\s*150ms;/);
+  assert.match(css, /--motion-duration-normal:\s*180ms;/);
+  assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(docs, /## Motion Tokens/);
+  assert.match(docs, /`--motion-duration-fast`/);
+  assert.match(docs, /`--motion-duration-normal`/);
+  assert.match(docs, /`--motion-easing-standard`/);
   assert.match(docs, /## WCAG 2\.2 AA Contrast Verification/);
 });
 
@@ -155,7 +162,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 124);
+  assert.equal(tokenMap.size, 127);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -175,22 +182,22 @@ test('pruned token build omits unused tokens while preserving transitive aliases
   assert.match(docs, /`--color-secondary`/);
 });
 
-test('pruneUnused: false emits all 124 tokens including unused ones', () => {
+test('pruneUnused: false emits all tokens including unused ones', () => {
   const { css, tokenMap, includedPaths } = buildTokens({
     inputPath: TOKENS_PATH,
     pruneUnused: false,
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 124);
+  assert.equal(tokenMap.size, 127);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
-  assert.equal(emittedProps.length, 124);
+  assert.equal(emittedProps.length, tokenMap.size);
   assert.match(css, /--color-secondary:\s*#9cccef;/);
   assert.match(css, /--space-1:\s*0\.25rem;/);
 });
 
-test('missing sourceDir falls back to emitting all 124 tokens', () => {
+test('missing sourceDir falls back to emitting all tokens', () => {
   const missingDir = path.join(os.tmpdir(), 'cobalt-kinetic-nonexistent-dir-99999');
   const { css, tokenMap, includedPaths } = buildTokens({
     inputPath: TOKENS_PATH,
@@ -223,7 +230,7 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
   );
 
   try {
-    const { css, includedPaths } = buildTokens({
+    const { css, includedPaths, tokenMap } = buildTokens({
       inputPath: TOKENS_PATH,
       sourceDir: srcDir,
       cssOutPath,
@@ -243,6 +250,7 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
     assert.doesNotMatch(css, /\/\* font \*\//);
     assert.doesNotMatch(css, /\/\* border \*\//);
     assert.doesNotMatch(css, /\/\* focus \*\//);
+    assert.doesNotMatch(css, /\/\* motion \*\//);
     assert.doesNotMatch(css, /--color-secondary:/);
 
     // Verify CLI --no-prune and --source-dir flags
@@ -253,7 +261,7 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
       { encoding: 'utf8' },
     );
     const unprunedContent = fs.readFileSync(noPruneCssOut, 'utf8');
-    assert.equal((unprunedContent.match(/^\s*--[a-z0-9-]+:/gm) ?? []).length, 124);
+    assert.equal((unprunedContent.match(/^\s*--[a-z0-9-]+:/gm) ?? []).length, tokenMap.size);
 
     const customPrunedCssOut = path.join(tmpDir, 'pruned.css');
     fs.rmSync(cssOutPath);
@@ -275,4 +283,70 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('global.css resets motion duration tokens under prefers-reduced-motion: reduce', () => {
+  const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
+  const reducedMotionMatch = globalCss.match(
+    /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*?\n\}/,
+  );
+  assert.ok(
+    reducedMotionMatch,
+    'Expected @media (prefers-reduced-motion: reduce) block in src/styles/global.css',
+  );
+  assert.match(
+    reducedMotionMatch[0],
+    /--motion-duration-fast:\s*0\.01ms;/,
+    'Expected --motion-duration-fast reset to 0.01ms under prefers-reduced-motion: reduce',
+  );
+  assert.match(
+    reducedMotionMatch[0],
+    /--motion-duration-normal:\s*0\.01ms;/,
+    'Expected --motion-duration-normal reset to 0.01ms under prefers-reduced-motion: reduce',
+  );
+});
+
+test('shared Astro components use motion tokens, contain zero hardcoded transition durations, and Card disables hover lift under reduced motion', () => {
+  const componentFiles = [
+    'src/components/Button.astro',
+    'src/components/Input.astro',
+    'src/components/Card.astro',
+    'src/components/Link.astro',
+  ];
+
+  const hardcodedDurationPattern = /\b\d+(?:\.\d+)?ms\b/g;
+
+  for (const relPath of componentFiles) {
+    const content = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+    const durationMatches = content.match(hardcodedDurationPattern) ?? [];
+    assert.deepEqual(
+      durationMatches,
+      [],
+      `Expected zero hardcoded ms durations in ${relPath}, found: ${durationMatches.join(', ')}`,
+    );
+    assert.match(
+      content,
+      /var\(--motion-duration-(?:fast|normal)\)/,
+      `Expected motion duration custom property in ${relPath}`,
+    );
+    assert.match(
+      content,
+      /var\(--motion-easing-standard\)/,
+      `Expected --motion-easing-standard custom property in ${relPath}`,
+    );
+  }
+
+  const cardContent = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
+  const cardReducedMotionMatch = cardContent.match(
+    /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*?\n\s*\}/,
+  );
+  assert.ok(
+    cardReducedMotionMatch,
+    'Expected @media (prefers-reduced-motion: reduce) block in src/components/Card.astro',
+  );
+  assert.match(
+    cardReducedMotionMatch[0],
+    /\.qs-card--interactive:hover\s*\{[\s\S]*?transform:\s*none;/,
+    'Expected Card.astro to disable hover transform under prefers-reduced-motion: reduce',
+  );
 });

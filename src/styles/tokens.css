@@ -78,6 +78,11 @@
   --shadow-ambient: 0 16px 40px color-mix(in srgb, var(--color-primary-container) 12%, transparent);
   --shadow-card-hover: 0 20px 48px color-mix(in srgb, var(--color-primary) 10%, transparent);
 
+  /* motion */
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 180ms;
+  --motion-easing-standard: ease;
+
   /* component */
   --component-cta-primary-bg: var(--color-primary);
   --component-cta-primary-bg-hover: var(--color-primary-fixed);
