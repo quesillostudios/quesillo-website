@@ -1,206 +1,206 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Canonical W3C DTCG design tokens for Quesillo Studios (Cobalt Kinetic design system, assets/4f37dbf9f3f544569bbc0e9d0eb6ba96). Generates Astro CSS custom properties and Stitch documentation token tables.",
+  "$description": "Canonical W3C DTCG design tokens for Quesillo Studios (institutional Venezuelan quesillo brand palette: deep blues, slate neutrals, caramel & pastel cream, terracottas, and crimson accents). Generates Astro CSS custom properties and Stitch documentation token tables.",
   "color": {
     "$type": "color",
     "surface": {
-      "$value": "#10131a",
-      "$description": "Base infinite dark canvas (never pure #000000)."
+      "$value": "#131022",
+      "$description": "Base infinite deep-blue dark canvas (Quesillo Studios institutional deep blue anchor, never pure #000000)."
     },
     "surfaceDim": {
-      "$value": "#10131a",
-      "$description": "Dimmed canvas surface."
+      "$value": "#131022",
+      "$description": "Dimmed deep-blue canvas surface."
     },
     "surfaceBright": {
-      "$value": "#363940",
-      "$description": "Brightest elevated dark surface."
+      "$value": "#45414d",
+      "$description": "Brightest elevated dark slate surface (slate neutral anchor)."
     },
     "surfaceContainerLowest": {
-      "$value": "#0b0e14",
-      "$description": "Deepest recessed container surface."
+      "$value": "#0d0b18",
+      "$description": "Deepest recessed midnight-blue container surface."
     },
     "surfaceContainerLow": {
-      "$value": "#191c22",
-      "$description": "Section-level tonal container surface."
+      "$value": "#1b182c",
+      "$description": "Section-level tonal deep-blue container surface."
     },
     "surfaceContainer": {
-      "$value": "#1d2026",
-      "$description": "Default elevated container surface."
+      "$value": "#221f35",
+      "$description": "Default elevated deep-blue container surface."
     },
     "surfaceContainerHigh": {
-      "$value": "#272a31",
-      "$description": "Floating card and interactive module surface."
+      "$value": "#2b283d",
+      "$description": "Floating card and interactive module surface bridging deep blue and slate."
     },
     "surfaceContainerHighest": {
-      "$value": "#32353c",
+      "$value": "#363248",
       "$description": "Hover and active selection container surface."
     },
     "surfaceVariant": {
-      "$value": "#32353c",
-      "$description": "Variant container surface for subtle glassmorphism."
+      "$value": "#45414d",
+      "$description": "Slate neutral variant container surface for subtle elevation."
     },
     "surfaceTint": {
-      "$value": "#bcc2ff",
-      "$description": "Luminous tint applied to ambient elevations."
+      "$value": "#e6ca86",
+      "$description": "Warm caramel-cream tint applied to ambient elevations."
     },
     "background": {
-      "$value": "#10131a",
-      "$description": "Document background alias of surface."
+      "$value": "#131022",
+      "$description": "Document background alias of deep-blue surface."
     },
     "onBackground": {
-      "$value": "#e1e2eb",
-      "$description": "Primary high-contrast foreground text on background."
+      "$value": "#e9eced",
+      "$description": "Primary high-contrast slate-neutral foreground text on background (15.72:1)."
     },
     "onSurface": {
-      "$value": "#e1e2eb",
-      "$description": "Primary foreground text on dark surfaces."
+      "$value": "#e9eced",
+      "$description": "Primary slate-neutral foreground text on dark surfaces (15.72:1 on #131022)."
     },
     "onSurfaceVariant": {
-      "$value": "#c4c5da",
-      "$description": "Secondary body and metadata text on dark surfaces."
+      "$value": "#c8cdd2",
+      "$description": "Secondary body and metadata slate text on dark surfaces (11.66:1 on #131022)."
     },
     "inverseSurface": {
-      "$value": "#e1e2eb",
-      "$description": "Light inverse surface."
+      "$value": "#e9eced",
+      "$description": "Light slate-neutral inverse surface."
     },
     "inverseOnSurface": {
-      "$value": "#2e3037",
-      "$description": "Foreground text on inverse surface."
+      "$value": "#45414d",
+      "$description": "Dark slate foreground text on inverse surface (8.80:1)."
     },
     "inversePrimary": {
-      "$value": "#2140ff",
-      "$description": "Primary accent on inverse surface."
+      "$value": "#bb2b25",
+      "$description": "Vibrant institutional crimson accent hover fill (5.07:1 with #e9eced)."
     },
     "primary": {
-      "$value": "#bcc2ff",
-      "$description": "Primary luminous periwinkle fill and focus accent."
+      "$value": "#e6ca86",
+      "$description": "Primary warm caramel-cream fill and focus accent inspired by Venezuelan quesillo."
     },
     "onPrimary": {
-      "$value": "#001998",
-      "$description": "Deep cobalt text on solid primary fill (7.72:1)."
+      "$value": "#131022",
+      "$description": "Deep midnight-blue text on solid caramel-cream primary fill (11.70:1)."
     },
     "primaryContainer": {
-      "$value": "#0332ff",
-      "$description": "High-emphasis brand cobalt container fill."
+      "$value": "#9e2521",
+      "$description": "High-emphasis institutional crimson accent container fill."
     },
     "onPrimaryContainer": {
-      "$value": "#c4caff",
-      "$description": "Light periwinkle text on primary container."
+      "$value": "#e9eced",
+      "$description": "High-contrast slate-neutral text on crimson accent container (6.45:1)."
     },
     "primaryFixed": {
-      "$value": "#dfe0ff",
-      "$description": "High-contrast light text on solid cobalt CTA (5.59:1)."
+      "$value": "#ede0af",
+      "$description": "Pastel cream hover fill for primary CTA (14.12:1 with #131022)."
     },
     "onPrimaryFixed": {
-      "$value": "#000c61",
-      "$description": "Dark text on primary fixed surface."
+      "$value": "#131022",
+      "$description": "Deep blue text on pastel cream fixed surface."
     },
     "primaryFixedDim": {
-      "$value": "#bcc2ff",
-      "$description": "Dimmed primary fixed tone."
+      "$value": "#d8b768",
+      "$description": "Pressed/dimmed caramel-cream tone for active CTA state (9.65:1 with #131022)."
     },
     "onPrimaryFixedVariant": {
-      "$value": "#0027d4",
-      "$description": "Variant dark text on primary fixed surface."
+      "$value": "#a8742a",
+      "$description": "Rich toasted caramel brand anchor tone."
     },
     "secondary": {
-      "$value": "#9cccef",
-      "$description": "Secondary luminous sky accent."
+      "$value": "#76bad7",
+      "$description": "Luminous sky-blue accent from the deep-blue family for links and secondary actions."
     },
     "onSecondary": {
-      "$value": "#00344c",
-      "$description": "Foreground text on secondary fill."
+      "$value": "#131022",
+      "$description": "Deep-blue foreground text on luminous sky-blue fill (8.69:1)."
     },
     "secondaryContainer": {
-      "$value": "#124b69",
-      "$description": "Secondary container surface."
+      "$value": "#1f4f6b",
+      "$description": "Mid deep-blue secondary container surface."
     },
     "onSecondaryContainer": {
-      "$value": "#8abbdd",
-      "$description": "Foreground text on secondary container."
+      "$value": "#d4ecf5",
+      "$description": "Light sky-blue foreground text on secondary container (7.16:1)."
     },
     "secondaryFixed": {
-      "$value": "#c7e7ff",
-      "$description": "Fixed light secondary tone."
+      "$value": "#a5d5e9",
+      "$description": "Light luminous sky-blue hover tone for links and tertiary controls."
     },
     "onSecondaryFixed": {
-      "$value": "#001e2e",
-      "$description": "Foreground text on secondary fixed."
+      "$value": "#131022",
+      "$description": "Deep-blue foreground text on secondary fixed surface."
     },
     "secondaryFixedDim": {
-      "$value": "#9cccef",
-      "$description": "Dimmed secondary fixed tone."
+      "$value": "#76bad7",
+      "$description": "Dimmed secondary fixed sky-blue tone."
     },
     "onSecondaryFixedVariant": {
-      "$value": "#124b69",
-      "$description": "Variant foreground on secondary fixed."
+      "$value": "#1f4f6b",
+      "$description": "Mid deep-blue variant foreground on secondary fixed surface."
     },
     "tertiary": {
-      "$value": "#dec486",
-      "$description": "Warm gold editorial accent for metadata and labels."
+      "$value": "#e4bfac",
+      "$description": "Soft warm terracotta editorial accent for kickers, eyebrows, and form labels."
     },
     "onTertiary": {
-      "$value": "#3e2e00",
-      "$description": "Foreground text on tertiary fill."
+      "$value": "#131022",
+      "$description": "Deep-blue foreground text on soft terracotta fill (10.98:1)."
     },
     "tertiaryContainer": {
-      "$value": "#c1a96d",
-      "$description": "Tertiary container fill."
+      "$value": "#733a34",
+      "$description": "Deep roasted terracotta container fill and active accent press state."
     },
     "onTertiaryContainer": {
-      "$value": "#4e3d0c",
-      "$description": "Foreground text on tertiary container."
+      "$value": "#f5e3d9",
+      "$description": "Warm light foreground text on roasted terracotta container (7.08:1)."
     },
     "tertiaryFixed": {
-      "$value": "#fbe09f",
-      "$description": "Fixed warm highlight tone."
+      "$value": "#e4bfac",
+      "$description": "Fixed soft terracotta highlight tone."
     },
     "onTertiaryFixed": {
-      "$value": "#241a00",
-      "$description": "Foreground text on tertiary fixed."
+      "$value": "#131022",
+      "$description": "Deep-blue foreground text on tertiary fixed."
     },
     "tertiaryFixedDim": {
-      "$value": "#dec486",
-      "$description": "Dimmed tertiary fixed tone."
+      "$value": "#cfa08a",
+      "$description": "Dimmed mid-terracotta tone."
     },
     "onTertiaryFixedVariant": {
-      "$value": "#564513",
-      "$description": "Variant foreground on tertiary fixed."
+      "$value": "#733a34",
+      "$description": "Deep roasted terracotta variant foreground."
     },
     "error": {
-      "$value": "#ffb4ab",
-      "$description": "Error accent on dark surfaces."
+      "$value": "#f0a69b",
+      "$description": "Accessible coral-crimson error accent on dark surfaces (9.69:1 on #131022)."
     },
     "onError": {
-      "$value": "#690005",
-      "$description": "Foreground text on error fill."
+      "$value": "#511214",
+      "$description": "Deep burgundy-crimson foreground text on error fill."
     },
     "errorContainer": {
-      "$value": "#93000a",
-      "$description": "Error container background."
+      "$value": "#511214",
+      "$description": "Deep burgundy-crimson error container background (accent anchor)."
     },
     "onErrorContainer": {
-      "$value": "#ffdad6",
-      "$description": "Foreground text on error container."
+      "$value": "#f6ddd8",
+      "$description": "High-contrast foreground text on error container (11.24:1)."
     },
     "outline": {
-      "$value": "#8e8fa3",
-      "$description": "Standard structural outline tone."
+      "$value": "#9694a1",
+      "$description": "Standard structural slate outline tone."
     },
     "outlineVariant": {
-      "$value": "#444657",
-      "$description": "Decorative subtle divider tone (non-interactive only)."
+      "$value": "#45414d",
+      "$description": "Slate neutral subtle divider tone (non-interactive only)."
     },
     "neutral": {
-      "$value": "#0b0e14",
-      "$description": "Base neutral seed tone."
+      "$value": "#131022",
+      "$description": "Base deep-blue neutral seed tone."
     }
   },
   "border": {
     "$type": "color",
     "interactive": {
-      "$value": "#7c7e93",
-      "$description": "Accessible interactive control border replacing 15% outline_variant. Passes WCAG 2.2 SC 1.4.11 across all dark surface containers (4.66:1 on #10131a, 4.28:1 on #191c22, 4.09:1 on #1d2026, 3.60:1 on #272a31)."
+      "$value": "#8f8c9a",
+      "$description": "Accessible slate-neutral interactive control border. Passes WCAG 2.2 SC 1.4.11 across all dark surface containers (5.68:1 on #131022, 5.26:1 on #1b182c, 4.85:1 on #221f35, 4.33:1 on #2b283d)."
     },
     "subtle": {
       "$value": "{color.outlineVariant}",
@@ -212,7 +212,7 @@
       "color": {
         "$type": "color",
         "$value": "{color.primary}",
-        "$description": "High-contrast keyboard focus outline color (10.88:1 on #10131a, 8.41:1 on #272a31)."
+        "$description": "High-contrast warm caramel-cream keyboard focus outline color (11.70:1 on #131022, 8.93:1 on #2b283d)."
       },
       "width": {
         "$type": "dimension",
@@ -306,12 +306,12 @@
     "ambient": {
       "$type": "shadow",
       "$value": "0 16px 40px color-mix(in srgb, var(--color-primary-container) 12%, transparent)",
-      "$description": "Diffused cobalt-tinted ambient elevation shadow."
+      "$description": "Diffused warm accent-tinted ambient elevation shadow."
     },
     "cardHover": {
       "$type": "shadow",
       "$value": "0 20px 48px color-mix(in srgb, var(--color-primary) 10%, transparent)",
-      "$description": "Subtle primary glow on interactive card hover."
+      "$description": "Subtle caramel-cream glow on interactive card hover."
     }
   },
   "motion": {
@@ -340,34 +340,34 @@
         "bg": {
           "$type": "color",
           "$value": "{color.primary}",
-          "$description": "Solid primary CTA fill replacing failing 135-deg gradient."
+          "$description": "Solid caramel-cream primary CTA fill."
         },
         "bgHover": {
           "$type": "color",
           "$value": "{color.primaryFixed}",
-          "$description": "Hover fill for solid primary CTA."
+          "$description": "Pastel cream hover fill for solid primary CTA."
         },
         "fg": {
           "$type": "color",
           "$value": "{color.onPrimary}",
-          "$description": "Solid primary CTA label text (7.72:1 contrast)."
+          "$description": "Deep-blue primary CTA label text (11.70:1 contrast)."
         }
       },
       "cobalt": {
         "bg": {
           "$type": "color",
           "$value": "{color.primaryContainer}",
-          "$description": "Alternate high-emphasis solid cobalt CTA fill."
+          "$description": "High-emphasis institutional crimson accent CTA fill."
         },
         "bgHover": {
           "$type": "color",
           "$value": "{color.inversePrimary}",
-          "$description": "Hover fill for high-emphasis cobalt CTA."
+          "$description": "Vibrant crimson hover fill for high-emphasis accent CTA."
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.primaryFixed}",
-          "$description": "High-contrast label text on cobalt CTA (5.59:1 contrast)."
+          "$value": "{color.onPrimaryContainer}",
+          "$description": "High-contrast slate-neutral label text on accent CTA (6.45:1 default, 5.07:1 hover)."
         }
       },
       "secondary": {
@@ -395,13 +395,13 @@
       "tertiary": {
         "fg": {
           "$type": "color",
-          "$value": "{color.primary}",
-          "$description": "Tertiary ghost link/button text color on dark surfaces."
+          "$value": "{color.secondary}",
+          "$description": "Luminous sky-blue tertiary ghost link/button text color on dark surfaces."
         },
         "fgHover": {
           "$type": "color",
-          "$value": "{color.primaryFixed}",
-          "$description": "Tertiary hover text color."
+          "$value": "{color.secondaryFixed}",
+          "$description": "Light sky-blue tertiary hover text color."
         }
       }
     },
@@ -424,7 +424,7 @@
       "label": {
         "$type": "color",
         "$value": "{color.tertiary}",
-        "$description": "Technical metadata label color in warm gold."
+        "$description": "Technical metadata label color in soft terracotta."
       },
       "border": {
         "$type": "color",
@@ -467,13 +467,13 @@
     "link": {
       "fg": {
         "$type": "color",
-        "$value": "{color.primary}",
-        "$description": "Accessible inline link color on dark surfaces."
+        "$value": "{color.secondary}",
+        "$description": "Accessible luminous sky-blue inline link color on dark surfaces."
       },
       "fgHover": {
         "$type": "color",
-        "$value": "{color.primaryFixed}",
-        "$description": "Link hover color."
+        "$value": "{color.secondaryFixed}",
+        "$description": "Light sky-blue link hover color."
       }
     }
   },
@@ -485,7 +485,7 @@
         "background": "{component.cta.primary.bg}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
-        "description": "Solid primary CTA label (#001998) on primary fill (#bcc2ff)"
+        "description": "Solid primary CTA label (#131022) on caramel-cream fill (#e6ca86)"
       },
       {
         "id": "cta-primary-hover-text",
@@ -493,7 +493,15 @@
         "background": "{component.cta.primary.bgHover}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
-        "description": "Solid primary CTA label (#001998) on hover fill (#dfe0ff)"
+        "description": "Solid primary CTA label (#131022) on pastel cream hover fill (#ede0af)"
+      },
+      {
+        "id": "cta-primary-active-text",
+        "foreground": "{component.cta.primary.fg}",
+        "background": "{color.primaryFixedDim}",
+        "category": "text",
+        "wcag": "SC 1.4.3 / G18",
+        "description": "Solid primary CTA label (#131022) on active pressed caramel fill (#d8b768)"
       },
       {
         "id": "cta-cobalt-text",
@@ -501,7 +509,7 @@
         "background": "{component.cta.cobalt.bg}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
-        "description": "High-emphasis cobalt CTA label (#dfe0ff) on primary_container (#0332ff)"
+        "description": "High-emphasis accent CTA label (#e9eced) on primary_container (#9e2521)"
       },
       {
         "id": "cta-cobalt-hover-text",
@@ -509,7 +517,15 @@
         "background": "{component.cta.cobalt.bgHover}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
-        "description": "High-emphasis cobalt CTA label (#dfe0ff) on hover fill (#2140ff)"
+        "description": "High-emphasis accent CTA label (#e9eced) on crimson hover fill (#bb2b25)"
+      },
+      {
+        "id": "cta-cobalt-active-text",
+        "foreground": "{component.cta.cobalt.fg}",
+        "background": "{color.tertiaryContainer}",
+        "category": "text",
+        "wcag": "SC 1.4.3 / G18",
+        "description": "High-emphasis accent CTA label (#e9eced) on active terracotta fill (#733a34)"
       },
       {
         "id": "cta-secondary-text",
@@ -517,7 +533,23 @@
         "background": "{component.cta.secondary.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Secondary button label (#e1e2eb) on surface_container_high (#272a31)"
+        "description": "Secondary button label (#e9eced) on surface_container_high (#2b283d)"
+      },
+      {
+        "id": "cta-secondary-hover-text",
+        "foreground": "{component.cta.secondary.fg}",
+        "background": "{component.cta.secondary.bgHover}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Secondary button label (#e9eced) on surface_container_highest (#363248)"
+      },
+      {
+        "id": "cta-secondary-active-text",
+        "foreground": "{component.cta.secondary.fg}",
+        "background": "{color.surfaceContainer}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Secondary button label (#e9eced) on active surface_container (#221f35)"
       },
       {
         "id": "cta-tertiary-on-surface",
@@ -525,7 +557,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary button/link text (#bcc2ff) on surface (#10131a)"
+        "description": "Tertiary button/link text (#76bad7) on surface (#131022)"
       },
       {
         "id": "body-on-surface",
@@ -533,7 +565,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Primary body text (#e1e2eb) on surface (#10131a)"
+        "description": "Primary body text (#e9eced) on surface (#131022)"
       },
       {
         "id": "body-variant-on-surface",
@@ -541,7 +573,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Secondary body text (#c4c5da) on surface (#10131a)"
+        "description": "Secondary body text (#c8cdd2) on surface (#131022)"
       },
       {
         "id": "body-on-card",
@@ -549,7 +581,7 @@
         "background": "{component.card.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Card primary text (#e1e2eb) on surface_container_high (#272a31)"
+        "description": "Card primary text (#e9eced) on surface_container_high (#2b283d)"
       },
       {
         "id": "body-muted-on-card",
@@ -557,7 +589,7 @@
         "background": "{component.card.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Card muted text (#c4c5da) on surface_container_high (#272a31)"
+        "description": "Card muted text (#c8cdd2) on surface_container_high (#2b283d)"
       },
       {
         "id": "input-text-on-input-bg",
@@ -565,7 +597,7 @@
         "background": "{component.input.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Input value text (#e1e2eb) on surface_container_low (#191c22)"
+        "description": "Input value text (#e9eced) on surface_container_low (#1b182c)"
       },
       {
         "id": "input-placeholder-on-input-bg",
@@ -573,7 +605,7 @@
         "background": "{component.input.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Input placeholder (#c4c5da) on surface_container_low (#191c22)"
+        "description": "Input placeholder (#c8cdd2) on surface_container_low (#1b182c)"
       },
       {
         "id": "input-label-on-surface",
@@ -581,7 +613,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary metadata label (#dec486) on surface (#10131a)"
+        "description": "Terracotta metadata label (#e4bfac) on surface (#131022)"
       },
       {
         "id": "input-label-on-card",
@@ -589,7 +621,7 @@
         "background": "{color.surfaceContainerHigh}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary metadata label (#dec486) on surface_container_high (#272a31)"
+        "description": "Terracotta metadata label (#e4bfac) on surface_container_high (#2b283d)"
       },
       {
         "id": "input-error-on-surface",
@@ -597,7 +629,23 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Error message (#ffb4ab) on surface (#10131a)"
+        "description": "Error message (#f0a69b) on surface (#131022)"
+      },
+      {
+        "id": "input-error-on-card",
+        "foreground": "{component.input.error}",
+        "background": "{color.surfaceContainerHigh}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Error message (#f0a69b) on surface_container_high (#2b283d)"
+      },
+      {
+        "id": "error-container-text",
+        "foreground": "{color.onErrorContainer}",
+        "background": "{color.errorContainer}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Error container text (#f6ddd8) on deep crimson error_container (#511214)"
       },
       {
         "id": "link-on-card",
@@ -605,7 +653,23 @@
         "background": "{component.card.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Link text (#bcc2ff) on card surface (#272a31)"
+        "description": "Link text (#76bad7) on card surface (#2b283d)"
+      },
+      {
+        "id": "link-hover-on-card",
+        "foreground": "{component.link.fgHover}",
+        "background": "{component.card.bg}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Link hover text (#a5d5e9) on card surface (#2b283d)"
+      },
+      {
+        "id": "inverse-surface-text",
+        "foreground": "{color.inverseOnSurface}",
+        "background": "{color.inverseSurface}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Slate text (#45414d) on inverse light slate surface (#e9eced)"
       },
       {
         "id": "border-interactive-on-surface",
@@ -613,7 +677,7 @@
         "background": "{color.surface}",
         "category": "non-text",
         "wcag": "SC 1.4.11",
-        "description": "Interactive border (#7c7e93) on surface (#10131a)"
+        "description": "Interactive border (#8f8c9a) on surface (#131022)"
       },
       {
         "id": "border-interactive-on-surface-container-low",
@@ -621,7 +685,7 @@
         "background": "{color.surfaceContainerLow}",
         "category": "non-text",
         "wcag": "SC 1.4.11",
-        "description": "Interactive border (#7c7e93) on surface_container_low (#191c22)"
+        "description": "Interactive border (#8f8c9a) on surface_container_low (#1b182c)"
       },
       {
         "id": "border-interactive-on-surface-container",
@@ -629,7 +693,7 @@
         "background": "{color.surfaceContainer}",
         "category": "non-text",
         "wcag": "SC 1.4.11",
-        "description": "Interactive border (#7c7e93) on surface_container (#1d2026)"
+        "description": "Interactive border (#8f8c9a) on surface_container (#221f35)"
       },
       {
         "id": "border-interactive-on-surface-container-high",
@@ -637,7 +701,7 @@
         "background": "{color.surfaceContainerHigh}",
         "category": "non-text",
         "wcag": "SC 1.4.11",
-        "description": "Interactive border (#7c7e93) on surface_container_high (#272a31)"
+        "description": "Interactive border (#8f8c9a) on surface_container_high (#2b283d)"
       },
       {
         "id": "focus-ring-on-surface",
@@ -645,7 +709,7 @@
         "background": "{color.surface}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#bcc2ff) on surface (#10131a)"
+        "description": "Focus ring (#e6ca86) on surface (#131022)"
       },
       {
         "id": "focus-ring-on-surface-container-low",
@@ -653,7 +717,7 @@
         "background": "{color.surfaceContainerLow}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#bcc2ff) on surface_container_low (#191c22)"
+        "description": "Focus ring (#e6ca86) on surface_container_low (#1b182c)"
       },
       {
         "id": "focus-ring-on-surface-container-high",
@@ -661,7 +725,7 @@
         "background": "{color.surfaceContainerHigh}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#bcc2ff) on surface_container_high (#272a31)"
+        "description": "Focus ring (#e6ca86) on surface_container_high (#2b283d)"
       }
     ]
   }

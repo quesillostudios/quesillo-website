@@ -78,6 +78,10 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
     background-color: var(--component-cta-primary-bg-hover);
   }
 
+  .qs-button--primary:active:not(:disabled) {
+    background-color: var(--color-primary-fixed-dim);
+  }
+
   .qs-button--cobalt {
     background-color: var(--component-cta-cobalt-bg);
     color: var(--component-cta-cobalt-fg);
@@ -85,6 +89,10 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
 
   .qs-button--cobalt:hover:not(:disabled) {
     background-color: var(--component-cta-cobalt-bg-hover);
+  }
+
+  .qs-button--cobalt:active:not(:disabled) {
+    background-color: var(--color-tertiary-container);
   }
 
   .qs-button--secondary {
@@ -97,6 +105,10 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
     background-color: var(--component-cta-secondary-bg-hover);
   }
 
+  .qs-button--secondary:active:not(:disabled) {
+    background-color: var(--color-surface-container);
+  }
+
   .qs-button--tertiary {
     background-color: transparent;
     color: var(--component-cta-tertiary-fg);
@@ -107,7 +119,8 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
     text-decoration-thickness: 1px;
   }
 
-  .qs-button--tertiary:hover:not(:disabled) {
+  .qs-button--tertiary:hover:not(:disabled),
+  .qs-button--tertiary:active:not(:disabled) {
     color: var(--component-cta-tertiary-fg-hover);
     text-decoration-thickness: 2px;
   }
