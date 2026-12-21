@@ -305,13 +305,13 @@
   "shadow": {
     "ambient": {
       "$type": "shadow",
-      "$value": "0 16px 40px color-mix(in srgb, var(--color-primary-container) 12%, transparent)",
-      "$description": "Diffused warm accent-tinted ambient elevation shadow."
+      "$value": "0 16px 40px color-mix(in srgb, var(--color-surface-container-lowest) 48%, transparent)",
+      "$description": "Neutral dark ambient elevation shadow anchored to surfaceContainerLowest."
     },
     "cardHover": {
       "$type": "shadow",
-      "$value": "0 20px 48px color-mix(in srgb, var(--color-primary) 10%, transparent)",
-      "$description": "Subtle caramel-cream glow on interactive card hover."
+      "$value": "0 20px 48px color-mix(in srgb, var(--color-surface-container-lowest) 64%, transparent)",
+      "$description": "Elevated neutral dark shadow on interactive card hover."
     }
   },
   "motion": {
@@ -353,7 +353,7 @@
           "$description": "Deep-blue primary CTA label text (11.70:1 contrast)."
         }
       },
-      "cobalt": {
+      "accent": {
         "bg": {
           "$type": "color",
           "$value": "{color.primaryContainer}",
@@ -442,6 +442,18 @@
         "$description": "Accessible error message color on dark surfaces."
       }
     },
+    "brandMark": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.primaryContainer}",
+        "$description": "Quesillo Studios brand monogram badge background fill."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.onPrimaryContainer}",
+        "$description": "High-contrast slate-neutral monogram text on brand mark fill (6.45:1)."
+      }
+    },
     "card": {
       "bg": {
         "$type": "color",
@@ -452,6 +464,16 @@
         "$type": "color",
         "$value": "{color.surfaceContainerHighest}",
         "$description": "Interactive card hover surface."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.interactive}",
+        "$description": "Neutral slate hairline border separating card and nav surfaces from dark backgrounds."
+      },
+      "borderHover": {
+        "$type": "color",
+        "$value": "{color.outline}",
+        "$description": "Elevated neutral slate border highlight on interactive card hover."
       },
       "fg": {
         "$type": "color",
@@ -504,28 +526,36 @@
         "description": "Solid primary CTA label (#131022) on active pressed caramel fill (#d8b768)"
       },
       {
-        "id": "cta-cobalt-text",
-        "foreground": "{component.cta.cobalt.fg}",
-        "background": "{component.cta.cobalt.bg}",
+        "id": "cta-accent-text",
+        "foreground": "{component.cta.accent.fg}",
+        "background": "{component.cta.accent.bg}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on primary_container (#9e2521)"
       },
       {
-        "id": "cta-cobalt-hover-text",
-        "foreground": "{component.cta.cobalt.fg}",
-        "background": "{component.cta.cobalt.bgHover}",
+        "id": "cta-accent-hover-text",
+        "foreground": "{component.cta.accent.fg}",
+        "background": "{component.cta.accent.bgHover}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on crimson hover fill (#bb2b25)"
       },
       {
-        "id": "cta-cobalt-active-text",
-        "foreground": "{component.cta.cobalt.fg}",
+        "id": "cta-accent-active-text",
+        "foreground": "{component.cta.accent.fg}",
         "background": "{color.tertiaryContainer}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on active terracotta fill (#733a34)"
+      },
+      {
+        "id": "brand-mark-text",
+        "foreground": "{component.brandMark.fg}",
+        "background": "{component.brandMark.bg}",
+        "category": "text",
+        "wcag": "SC 1.4.3 / G18",
+        "description": "Brand monogram text (#e9eced) on brand mark fill (#9e2521)"
       },
       {
         "id": "cta-secondary-text",
@@ -702,6 +732,30 @@
         "category": "non-text",
         "wcag": "SC 1.4.11",
         "description": "Interactive border (#8f8c9a) on surface_container_high (#2b283d)"
+      },
+      {
+        "id": "card-border-on-surface",
+        "foreground": "{component.card.border}",
+        "background": "{color.surface}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Neutral card and nav border (#8f8c9a) on surface (#131022)"
+      },
+      {
+        "id": "card-border-on-card",
+        "foreground": "{component.card.border}",
+        "background": "{component.card.bg}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Neutral card border (#8f8c9a) on surface_container_high (#2b283d)"
+      },
+      {
+        "id": "card-border-hover-on-card-hover",
+        "foreground": "{component.card.borderHover}",
+        "background": "{component.card.bgHover}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Interactive card hover border (#9694a1) on surface_container_highest (#363248)"
       },
       {
         "id": "focus-ring-on-surface",

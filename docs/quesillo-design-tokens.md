@@ -1,6 +1,6 @@
-# Cobalt Kinetic — Generated Design Tokens
+# Quesillo Design — Generated Design Tokens
 
-> AUTO-GENERATED from `tokens/cobalt-kinetic.tokens.json` by `scripts/build-tokens.mjs`.
+> AUTO-GENERATED from `tokens/quesillo-design.tokens.json` by `scripts/build-tokens.mjs`.
 > Single source of truth for Astro CSS custom properties and Stitch documentation.
 
 ## Typography Tokens
@@ -104,9 +104,9 @@
 | `component.cta.primary.bg` | `--component-cta-primary-bg` | `#e6ca86` | Solid caramel-cream primary CTA fill. |
 | `component.cta.primary.bgHover` | `--component-cta-primary-bg-hover` | `#ede0af` | Pastel cream hover fill for solid primary CTA. |
 | `component.cta.primary.fg` | `--component-cta-primary-fg` | `#131022` | Deep-blue primary CTA label text (11.70:1 contrast). |
-| `component.cta.cobalt.bg` | `--component-cta-cobalt-bg` | `#9e2521` | High-emphasis institutional crimson accent CTA fill. |
-| `component.cta.cobalt.bgHover` | `--component-cta-cobalt-bg-hover` | `#bb2b25` | Vibrant crimson hover fill for high-emphasis accent CTA. |
-| `component.cta.cobalt.fg` | `--component-cta-cobalt-fg` | `#e9eced` | High-contrast slate-neutral label text on accent CTA (6.45:1 default, 5.07:1 hover). |
+| `component.cta.accent.bg` | `--component-cta-accent-bg` | `#9e2521` | High-emphasis institutional crimson accent CTA fill. |
+| `component.cta.accent.bgHover` | `--component-cta-accent-bg-hover` | `#bb2b25` | Vibrant crimson hover fill for high-emphasis accent CTA. |
+| `component.cta.accent.fg` | `--component-cta-accent-fg` | `#e9eced` | High-contrast slate-neutral label text on accent CTA (6.45:1 default, 5.07:1 hover). |
 | `component.cta.secondary.bg` | `--component-cta-secondary-bg` | `#2b283d` | Secondary button surface fill. |
 | `component.cta.secondary.bgHover` | `--component-cta-secondary-bg-hover` | `#363248` | Secondary button hover fill. |
 | `component.cta.secondary.fg` | `--component-cta-secondary-fg` | `#e9eced` | Secondary button label color. |
@@ -120,8 +120,12 @@
 | `component.input.border` | `--component-input-border` | `#8f8c9a` | WCAG 2.2 SC 1.4.11 compliant input boundary. |
 | `component.input.borderFocus` | `--component-input-border-focus` | `#e6ca86` | Active focus highlight border. |
 | `component.input.error` | `--component-input-error` | `#f0a69b` | Accessible error message color on dark surfaces. |
+| `component.brandMark.bg` | `--component-brand-mark-bg` | `#9e2521` | Quesillo Studios brand monogram badge background fill. |
+| `component.brandMark.fg` | `--component-brand-mark-fg` | `#e9eced` | High-contrast slate-neutral monogram text on brand mark fill (6.45:1). |
 | `component.card.bg` | `--component-card-bg` | `#2b283d` | Floating tonal card fill. |
 | `component.card.bgHover` | `--component-card-bg-hover` | `#363248` | Interactive card hover surface. |
+| `component.card.border` | `--component-card-border` | `#8f8c9a` | Neutral slate hairline border separating card and nav surfaces from dark backgrounds. |
+| `component.card.borderHover` | `--component-card-border-hover` | `#9694a1` | Elevated neutral slate border highlight on interactive card hover. |
 | `component.card.fg` | `--component-card-fg` | `#e9eced` | Primary card text color. |
 | `component.card.fgMuted` | `--component-card-fg-muted` | `#c8cdd2` | Secondary card copy color. |
 | `component.link.fg` | `--component-link-fg` | `#76bad7` | Accessible luminous sky-blue inline link color on dark surfaces. |
@@ -134,9 +138,10 @@
 | `cta-primary-text` | `#131022` | `#e6ca86` | **11.70:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-primary-hover-text` | `#131022` | `#ede0af` | **14.12:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-primary-active-text` | `#131022` | `#d8b768` | **9.68:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-cobalt-text` | `#e9eced` | `#9e2521` | **6.45:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-cobalt-hover-text` | `#e9eced` | `#bb2b25` | **5.07:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-cobalt-active-text` | `#e9eced` | `#733a34` | **7.42:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
+| `cta-accent-text` | `#e9eced` | `#9e2521` | **6.45:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
+| `cta-accent-hover-text` | `#e9eced` | `#bb2b25` | **5.07:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
+| `cta-accent-active-text` | `#e9eced` | `#733a34` | **7.42:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
+| `brand-mark-text` | `#e9eced` | `#9e2521` | **6.45:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-secondary-text` | `#e9eced` | `#2b283d` | **12.00:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-hover-text` | `#e9eced` | `#363248` | **10.36:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-active-text` | `#e9eced` | `#221f35` | **13.44:1** | >= 4.5:1 | SC 1.4.3 | PASS |
@@ -159,6 +164,9 @@
 | `border-interactive-on-surface-container-low` | `#8f8c9a` | `#1b182c` | **5.26:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `border-interactive-on-surface-container` | `#8f8c9a` | `#221f35` | **4.85:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `border-interactive-on-surface-container-high` | `#8f8c9a` | `#2b283d` | **4.33:1** | >= 3.0:1 | SC 1.4.11 | PASS |
+| `card-border-on-surface` | `#8f8c9a` | `#131022` | **5.68:1** | >= 3.0:1 | SC 1.4.11 | PASS |
+| `card-border-on-card` | `#8f8c9a` | `#2b283d` | **4.33:1** | >= 3.0:1 | SC 1.4.11 | PASS |
+| `card-border-hover-on-card-hover` | `#9694a1` | `#363248` | **4.13:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `focus-ring-on-surface` | `#e6ca86` | `#131022` | **11.70:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
 | `focus-ring-on-surface-container-low` | `#e6ca86` | `#1b182c` | **10.84:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
 | `focus-ring-on-surface-container-high` | `#e6ca86` | `#2b283d` | **8.93:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |

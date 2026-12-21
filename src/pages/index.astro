@@ -6,7 +6,7 @@ import Input from '../components/Input.astro';
 import Link from '../components/Link.astro';
 ---
 
-<BaseLayout title="Quesillo Studios — Cobalt Kinetic">
+<BaseLayout title="Quesillo Studios — Independent Game Studio">
   <header class="qs-nav-wrap">
     <nav class="qs-nav" aria-label="Primary navigation">
       <a class="qs-brand" href="#top">
@@ -23,7 +23,7 @@ import Link from '../components/Link.astro';
 
   <main id="main-content" class="qs-main" tabindex="-1">
     <section id="top" class="qs-hero">
-      <div class="qs-hero__eyebrow">Luminous Precision · Cobalt Kinetic</div>
+      <div class="qs-hero__eyebrow">Quesillo Studios · Independent Game Studio</div>
       <h1 class="qs-hero__title">
         Editorial worlds engineered for tactile play.
       </h1>
@@ -36,7 +36,7 @@ import Link from '../components/Link.astro';
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href="#games">Play Latest Demo</Button>
-          <Button variant="cobalt" href="#contact">Press &amp; Newsletter</Button>
+          <Button variant="accent" href="#contact">Press &amp; Newsletter</Button>
           <Button variant="secondary" href="#craft">Inspect Tokens</Button>
         </div>
       </div>
@@ -71,14 +71,14 @@ import Link from '../components/Link.astro';
               precision timing and spatial rhythm.
             </p>
             <div class="qs-card__actions">
-              <Button variant="cobalt" href="#contact">Join Playtest</Button>
+              <Button variant="accent" href="#contact">Join Playtest</Button>
               <Button variant="tertiary" href="#craft">Design Notes</Button>
             </div>
           </Card>
 
           <Card interactive>
             <span class="qs-kicker">Open Architecture · Design Ops</span>
-            <h3>Cobalt Kinetic Tokens</h3>
+            <h3>Quesillo Design System</h3>
             <p>
               W3C DTCG JSON compiled at build time into zero-JS static CSS
               custom properties and audited WCAG 2.2 AA documentation tables.
@@ -166,7 +166,7 @@ import Link from '../components/Link.astro';
             <div class="qs-form__actions">
               <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="cobalt"
+                variant="accent"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
@@ -208,6 +208,7 @@ import Link from '../components/Link.astro';
     max-width: 72rem;
     padding: var(--space-3) var(--space-6);
     border-radius: var(--radius-full);
+    border: 1px solid var(--component-card-border);
     background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-ambient);
@@ -233,8 +234,8 @@ import Link from '../components/Link.astro';
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
-    background-color: var(--component-cta-cobalt-bg);
-    color: var(--component-cta-cobalt-fg);
+    background-color: var(--component-brand-mark-bg);
+    color: var(--component-brand-mark-fg);
     font-size: var(--font-size-body-md);
   }
 

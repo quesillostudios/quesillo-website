@@ -1,13 +1,13 @@
-# Quesillo Studios Website (`Cobalt Kinetic`)
+# Quesillo Studios Website
 
 Static Astro website for Quesillo Studios powered by a canonical W3C Design Tokens Community Group (DTCG) token pipeline with build-time WCAG 2.2 AA contrast enforcement and self-hosted variable typography.
 
 ## Token Pipeline
 
-- **Canonical source**: `tokens/cobalt-kinetic.tokens.json` (W3C DTCG format)
+- **Canonical source**: `tokens/quesillo-design.tokens.json` (W3C DTCG format)
 - **Compiler & WCAG 2.2 linter**: `scripts/build-tokens.mjs` (zero runtime JS)
 - **Generated Astro CSS custom properties**: `src/styles/tokens.css`
-- **Generated Stitch documentation token tables**: `docs/cobalt-kinetic-tokens.md`
+- **Generated Stitch documentation token tables**: `docs/quesillo-design-tokens.md`
 
 ### Key Accessibility Decisions
 
@@ -22,7 +22,7 @@ Static Astro website for Quesillo Studios powered by a canonical W3C Design Toke
 
 ```bash
 npm run tokens:lint   # Validate all WCAG 2.2 contrast pairs (exits non-zero on failure)
-npm run tokens:build  # Validate and regenerate src/styles/tokens.css & docs/cobalt-kinetic-tokens.md
+npm run tokens:build  # Validate and regenerate src/styles/tokens.css & docs/quesillo-design-tokens.md
 npm test              # Run automated token, contrast, and component guardrail tests
 npm run build         # Compile tokens and build static Astro site into dist/
 npm run dev           # Compile tokens and start local Astro dev server

@@ -1,6 +1,6 @@
 /*
  * AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
- * Source: tokens/cobalt-kinetic.tokens.json
+ * Source: tokens/quesillo-design.tokens.json
  * Generator: scripts/build-tokens.mjs
  */
 
@@ -26,6 +26,7 @@
   --color-tertiary: #e4bfac;
   --color-tertiary-container: #733a34;
   --color-error: #f0a69b;
+  --color-outline: #9694a1;
 
   /* border */
   --border-interactive: #8f8c9a;
@@ -81,8 +82,8 @@
   --space-16: 4rem;
 
   /* shadow */
-  --shadow-ambient: 0 16px 40px color-mix(in srgb, var(--color-primary-container) 12%, transparent);
-  --shadow-card-hover: 0 20px 48px color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --shadow-ambient: 0 16px 40px color-mix(in srgb, var(--color-surface-container-lowest) 48%, transparent);
+  --shadow-card-hover: 0 20px 48px color-mix(in srgb, var(--color-surface-container-lowest) 64%, transparent);
 
   /* motion */
   --motion-duration-fast: 150ms;
@@ -93,9 +94,9 @@
   --component-cta-primary-bg: var(--color-primary);
   --component-cta-primary-bg-hover: var(--color-primary-fixed);
   --component-cta-primary-fg: var(--color-on-primary);
-  --component-cta-cobalt-bg: var(--color-primary-container);
-  --component-cta-cobalt-bg-hover: var(--color-inverse-primary);
-  --component-cta-cobalt-fg: var(--color-on-primary-container);
+  --component-cta-accent-bg: var(--color-primary-container);
+  --component-cta-accent-bg-hover: var(--color-inverse-primary);
+  --component-cta-accent-fg: var(--color-on-primary-container);
   --component-cta-secondary-bg: var(--color-surface-container-high);
   --component-cta-secondary-bg-hover: var(--color-surface-container-highest);
   --component-cta-secondary-fg: var(--color-on-surface);
@@ -109,8 +110,12 @@
   --component-input-border: var(--border-interactive);
   --component-input-border-focus: var(--focus-ring-color);
   --component-input-error: var(--color-error);
+  --component-brand-mark-bg: var(--color-primary-container);
+  --component-brand-mark-fg: var(--color-on-primary-container);
   --component-card-bg: var(--color-surface-container-high);
   --component-card-bg-hover: var(--color-surface-container-highest);
+  --component-card-border: var(--border-interactive);
+  --component-card-border-hover: var(--color-outline);
   --component-card-fg: var(--color-on-surface);
   --component-card-fg-muted: var(--color-on-surface-variant);
   --component-link-fg: var(--color-secondary);

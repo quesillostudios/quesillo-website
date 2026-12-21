@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const INPUT_PATH = path.join(ROOT, 'src/components/Input.astro');
-const TOKENS_PATH = path.join(ROOT, 'tokens/cobalt-kinetic.tokens.json');
+const TOKENS_PATH = path.join(ROOT, 'tokens/quesillo-design.tokens.json');
 
 test('Input.astro defaults requiredIndicator to text and supports explicit (required) and asterisk modes', () => {
   const source = fs.readFileSync(INPUT_PATH, 'utf8');

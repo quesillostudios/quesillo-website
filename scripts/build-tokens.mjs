@@ -310,7 +310,7 @@ export function generateCss(tokenMap, includedPaths = null) {
   const lines = [
     '/*',
     ' * AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.',
-    ' * Source: tokens/cobalt-kinetic.tokens.json',
+    ' * Source: tokens/quesillo-design.tokens.json',
     ' * Generator: scripts/build-tokens.mjs',
     ' */',
     '',
@@ -349,9 +349,9 @@ export function generateCss(tokenMap, includedPaths = null) {
  */
 export function generateDocsMarkdown(tokenMap, contrastResults) {
   const lines = [
-    '# Cobalt Kinetic — Generated Design Tokens',
+    '# Quesillo Design — Generated Design Tokens',
     '',
-    '> AUTO-GENERATED from `tokens/cobalt-kinetic.tokens.json` by `scripts/build-tokens.mjs`.',
+    '> AUTO-GENERATED from `tokens/quesillo-design.tokens.json` by `scripts/build-tokens.mjs`.',
     '> Single source of truth for Astro CSS custom properties and Stitch documentation.',
     '',
     '## Typography Tokens',
@@ -424,9 +424,9 @@ export function generateDocsMarkdown(tokenMap, contrastResults) {
  * Main compilation & linting entrypoint.
  */
 export function buildTokens({
-  inputPath = path.join(ROOT, 'tokens/cobalt-kinetic.tokens.json'),
+  inputPath = path.join(ROOT, 'tokens/quesillo-design.tokens.json'),
   cssOutPath = path.join(ROOT, 'src/styles/tokens.css'),
-  docsOutPath = path.join(ROOT, 'docs/cobalt-kinetic-tokens.md'),
+  docsOutPath = path.join(ROOT, 'docs/quesillo-design-tokens.md'),
   sourceDir = path.join(ROOT, 'src'),
   pruneUnused = true,
   checkOnly = false,
@@ -509,10 +509,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
     const mode = opts.checkOnly ? 'linted' : 'compiled';
     const emittedCount = includedPaths ? includedPaths.size : tokenMap.size;
     console.log(
-      `[cobalt-kinetic] Successfully ${mode} ${tokenMap.size} tokens (${emittedCount} emitted to CSS) and verified ${results.length} WCAG 2.2 contrast pairs (0 failures).`,
+      `[quesillo-design] Successfully ${mode} ${tokenMap.size} tokens (${emittedCount} emitted to CSS) and verified ${results.length} WCAG 2.2 contrast pairs (0 failures).`,
     );
   } catch (err) {
-    console.error(`[cobalt-kinetic] ${err.message}`);
+    console.error(`[quesillo-design] ${err.message}`);
     process.exit(1);
   }
 }
