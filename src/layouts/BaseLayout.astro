@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 export interface Props {
   title: string;
@@ -18,17 +20,33 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link
+      rel="preload"
+      href={outfitLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={interLatinWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{title}</title>
   </head>
   <body>
-    <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    <nav class="qs-skip-nav" aria-label="Skip links">
+      <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    </nav>
     <slot />
   </body>
 </html>
 
 <style>
   .qs-skip-link {
-    position: absolute;
+    position: fixed;
     left: var(--space-4);
     top: -100%;
     z-index: 100;
@@ -36,12 +54,14 @@ const {
     border-radius: var(--radius-default);
     background-color: var(--component-cta-primary-bg);
     color: var(--component-cta-primary-fg);
+    box-shadow: var(--shadow-ambient);
     font-family: var(--font-family-label);
     font-size: var(--font-size-label-md);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
   }
 
+  .qs-skip-link:focus,
   .qs-skip-link:focus-visible {
     top: var(--space-4);
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
