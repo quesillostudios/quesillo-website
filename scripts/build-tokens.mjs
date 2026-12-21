@@ -6,6 +6,12 @@
  * validates every declared foreground/background pair against WCAG 2.2 AA
  * thresholds (4.5:1 for text SC 1.4.3, 3.0:1 for non-text UI/focus SC 1.4.11),
  * and emits pure static CSS custom properties plus Stitch Markdown token tables.
+ *
+ * By default, CSS output is pruned to custom properties referenced via `var(--...)`
+ * under `sourceDir` (default `src/`, excluding `cssOutPath`) plus their transitive
+ * token dependencies. Pass `--no-prune` (or `pruneUnused: false`) if future code
+ * constructs CSS custom property names dynamically at runtime, or `--source-dir`
+ * to scan a different directory.
  */
 
 import fs from 'node:fs';
@@ -191,10 +197,116 @@ export function validateContrastPairs(doc, tokenMap) {
   return { results, failures };
 }
 
+const BINARY_EXTENSIONS = new Set([
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.webp',
+  '.avif',
+  '.ico',
+  '.woff',
+  '.woff2',
+  '.ttf',
+  '.otf',
+  '.eot',
+  '.pdf',
+  '.zip',
+  '.mp4',
+  '.webm',
+  '.mp3',
+  '.wav',
+]);
+
+const CSS_VAR_REF_PATTERN = /\bvar\(\s*(--[a-z0-9_-]+)/gi;
+
+/**
+ * Scan a source directory for `var(--...)` CSS custom property references.
+ * Returns null if `sourceDir` does not exist so callers can fall back to emitting all tokens.
+ */
+export function collectUsedCssVars(sourceDir, { excludePaths = [] } = {}) {
+  if (!sourceDir || !fs.existsSync(sourceDir)) {
+    return null;
+  }
+
+  const excluded = new Set(excludePaths.filter(Boolean).map((p) => path.resolve(p)));
+  const usedVars = new Set();
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile()) {
+        const resolvedPath = path.resolve(fullPath);
+        if (excluded.has(resolvedPath)) continue;
+        if (BINARY_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) continue;
+
+        const content = fs.readFileSync(resolvedPath, 'utf8');
+        for (const match of content.matchAll(CSS_VAR_REF_PATTERN)) {
+          usedVars.add(match[1].toLowerCase());
+        }
+      }
+    }
+  };
+
+  walk(sourceDir);
+  return usedVars;
+}
+
+/**
+ * Compute the transitive closure of token paths referenced by a set of CSS custom property names.
+ * Follows both DTCG `{token.path}` aliases and inline `var(--...)` references in token values.
+ */
+export function computeIncludedTokenPaths(tokenMap, usedCssVars) {
+  const cssVarToPath = new Map();
+  for (const token of tokenMap.values()) {
+    cssVarToPath.set(toCssVarName(token.path), token.path);
+  }
+
+  const includedPaths = new Set();
+  const queue = [];
+
+  for (const cssVar of usedCssVars) {
+    const tokenPath = cssVarToPath.get(cssVar.toLowerCase());
+    if (tokenPath && !includedPaths.has(tokenPath)) {
+      includedPaths.add(tokenPath);
+      queue.push(tokenPath);
+    }
+  }
+
+  while (queue.length > 0) {
+    const currentPath = queue.shift();
+    const token = tokenMap.get(currentPath);
+    if (!token || typeof token.rawValue !== 'string') continue;
+
+    const refMatch = token.rawValue.match(/^\{([^}]+)\}$/);
+    if (refMatch) {
+      const refPath = refMatch[1].trim();
+      if (tokenMap.has(refPath) && !includedPaths.has(refPath)) {
+        includedPaths.add(refPath);
+        queue.push(refPath);
+      }
+    }
+
+    for (const match of token.rawValue.matchAll(CSS_VAR_REF_PATTERN)) {
+      const refPath = cssVarToPath.get(match[1].toLowerCase());
+      if (refPath && !includedPaths.has(refPath)) {
+        includedPaths.add(refPath);
+        queue.push(refPath);
+      }
+    }
+  }
+
+  return includedPaths;
+}
+
 /**
  * Generate pure static CSS custom properties from resolved tokens.
+ * When `includedPaths` is provided, only tokens in the set are emitted and empty group headers are omitted.
  */
-export function generateCss(tokenMap) {
+export function generateCss(tokenMap, includedPaths = null) {
   const lines = [
     '/*',
     ' * AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.',
@@ -207,6 +319,8 @@ export function generateCss(tokenMap) {
 
   let lastGroup = '';
   for (const token of tokenMap.values()) {
+    if (includedPaths && !includedPaths.has(token.path)) continue;
+
     const group = token.path.split('.')[0];
     if (group !== lastGroup) {
       if (lastGroup !== '') lines.push('');
@@ -293,6 +407,8 @@ export function buildTokens({
   inputPath = path.join(ROOT, 'tokens/cobalt-kinetic.tokens.json'),
   cssOutPath = path.join(ROOT, 'src/styles/tokens.css'),
   docsOutPath = path.join(ROOT, 'docs/cobalt-kinetic-tokens.md'),
+  sourceDir = path.join(ROOT, 'src'),
+  pruneUnused = true,
   checkOnly = false,
 } = {}) {
   const raw = fs.readFileSync(inputPath, 'utf8');
@@ -319,7 +435,17 @@ export function buildTokens({
     throw error;
   }
 
-  const css = generateCss(tokenMap);
+  let includedPaths = null;
+  if (pruneUnused) {
+    const usedCssVars = collectUsedCssVars(sourceDir, {
+      excludePaths: cssOutPath ? [cssOutPath] : [],
+    });
+    if (usedCssVars !== null) {
+      includedPaths = computeIncludedTokenPaths(tokenMap, usedCssVars);
+    }
+  }
+
+  const css = generateCss(tokenMap, includedPaths);
   const docs = generateDocsMarkdown(tokenMap, results);
 
   if (!checkOnly) {
@@ -332,21 +458,25 @@ export function buildTokens({
     }
   }
 
-  return { tokenMap, results, css, docs };
+  return { tokenMap, results, css, docs, includedPaths };
 }
 
 function parseArgs(argv) {
-  const opts = { checkOnly: false };
+  const opts = { checkOnly: false, pruneUnused: true };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--check') {
       opts.checkOnly = true;
+    } else if (arg === '--no-prune') {
+      opts.pruneUnused = false;
     } else if (arg === '--input' && argv[i + 1]) {
       opts.inputPath = path.resolve(argv[++i]);
     } else if (arg === '--css-out' && argv[i + 1]) {
       opts.cssOutPath = path.resolve(argv[++i]);
     } else if (arg === '--docs-out' && argv[i + 1]) {
       opts.docsOutPath = path.resolve(argv[++i]);
+    } else if (arg === '--source-dir' && argv[i + 1]) {
+      opts.sourceDir = path.resolve(argv[++i]);
     }
   }
   return opts;
@@ -355,10 +485,11 @@ function parseArgs(argv) {
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   try {
     const opts = parseArgs(process.argv.slice(2));
-    const { results, tokenMap } = buildTokens(opts);
+    const { results, tokenMap, includedPaths } = buildTokens(opts);
     const mode = opts.checkOnly ? 'linted' : 'compiled';
+    const emittedCount = includedPaths ? includedPaths.size : tokenMap.size;
     console.log(
-      `[cobalt-kinetic] Successfully ${mode} ${tokenMap.size} tokens and verified ${results.length} WCAG 2.2 contrast pairs (0 failures).`,
+      `[cobalt-kinetic] Successfully ${mode} ${tokenMap.size} tokens (${emittedCount} emitted to CSS) and verified ${results.length} WCAG 2.2 contrast pairs (0 failures).`,
     );
   } catch (err) {
     console.error(`[cobalt-kinetic] ${err.message}`);
