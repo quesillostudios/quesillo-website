@@ -1,6 +1,6 @@
 /*
  * AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
- * Source: tokens/cobalt-kinetic.tokens.json
+ * Source: tokens/quesillo-brand.tokens.json
  * Generator: scripts/build-tokens.mjs
  */
 
@@ -8,30 +8,30 @@
   /* color */
   --color-surface: #131022;
   --color-surface-container-lowest: #0d0b18;
-  --color-surface-container-low: #1b182c;
-  --color-surface-container: #221f35;
-  --color-surface-container-high: #2b283d;
-  --color-surface-container-highest: #363248;
+  --color-surface-container-low: #232038;
+  --color-surface-container: #2d2942;
+  --color-surface-container-high: #2d2942;
+  --color-surface-container-highest: #38344e;
   --color-on-surface: #e9eced;
-  --color-on-surface-variant: #c8cdd2;
-  --color-inverse-primary: #bb2b25;
-  --color-primary: #e6ca86;
+  --color-on-surface-variant: #c5c7cc;
+  --color-inverse-primary: #8c4740;
+  --color-primary: #ede0af;
   --color-on-primary: #131022;
-  --color-primary-container: #9e2521;
+  --color-primary-container: #733a34;
   --color-on-primary-container: #e9eced;
-  --color-primary-fixed: #ede0af;
-  --color-primary-fixed-dim: #d8b768;
+  --color-primary-fixed: #f6edd0;
+  --color-primary-fixed-dim: #e0cf94;
   --color-secondary: #76bad7;
   --color-secondary-fixed: #a5d5e9;
   --color-tertiary: #e4bfac;
-  --color-tertiary-container: #733a34;
-  --color-error: #f0a69b;
+  --color-tertiary-container: #5e2d28;
+  --color-error: #f2a29b;
 
   /* border */
-  --border-interactive: #8f8c9a;
+  --border-interactive: #8a8594;
 
   /* focus */
-  --focus-ring-color: var(--color-primary);
+  --focus-ring-color: var(--color-secondary);
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 

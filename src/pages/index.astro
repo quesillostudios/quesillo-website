@@ -64,7 +64,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href={getGamesIndexPath('en')}>Explore Games Catalog</Button>
-          <Button variant="cobalt" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
+          <Button variant="accent" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
           <Button variant="secondary" href={getNewsIndexPath('en')}>Studio Devlogs</Button>
         </div>
       </div>
@@ -150,26 +150,26 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
         <div class="qs-metrics">
           <Card surface="low">
             <span class="qs-metric__label">Primary CTA Contrast</span>
-            <p class="qs-metric__value">11.70 : 1</p>
-            <p>Solid caramel-cream primary surface with deep-blue text (WCAG SC 1.4.3 / G18).</p>
+            <p class="qs-metric__value">14.12 : 1</p>
+            <p>Pastel-cream primary surface with deep midnight-blue text (WCAG SC 1.4.3 / G18).</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Accent CTA Contrast</span>
-            <p class="qs-metric__value">6.45 : 1</p>
-            <p>Solid high-emphasis institutional crimson fill with slate-neutral label.</p>
+            <p class="qs-metric__value">7.42 : 1</p>
+            <p>Deep terracotta emphasis fill with crisp light-slate label.</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Interactive Borders</span>
-            <p class="qs-metric__value">4.33–5.68 : 1</p>
-            <p>Dedicated border.interactive token clears SC 1.4.11 on every dark tier.</p>
+            <p class="qs-metric__value">4.39–5.21 : 1</p>
+            <p>Dedicated border.interactive token clears SC 1.4.11 across canvas and tonal surfaces.</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Focus Indicator</span>
-            <p class="qs-metric__value">11.70 : 1</p>
-            <p>Solid 2px caramel-cream focus ring with forced-colors Highlight fallback (SC 2.4.7).</p>
+            <p class="qs-metric__value">8.69 : 1</p>
+            <p>Solid 2px sky-blue focus ring with forced-colors Highlight fallback (SC 2.4.7).</p>
           </Card>
         </div>
       </div>
@@ -219,7 +219,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
             <div class="qs-form__actions">
               <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="cobalt"
+                variant="accent"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
@@ -292,8 +292,8 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
-    background-color: var(--component-cta-cobalt-bg);
-    color: var(--component-cta-cobalt-fg);
+    background-color: var(--component-cta-primary-bg);
+    color: var(--component-cta-primary-fg);
     font-size: var(--font-size-body-md);
   }
 
