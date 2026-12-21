@@ -12,7 +12,7 @@ platforms:
 featured: true
 order: 1
 coverImage: "../../assets/images/punchball-street-cover.png"
-coverAlt: "Punchball Street key art showing a stylized neon street court and luminous cobalt emblem"
+coverAlt: "Punchball Street key art showing a stylized neon street court and luminous studio emblem"
 screenshots:
   - image: "../../assets/images/punchball-street-arena.png"
     alt: "Punchball Street Neon Block Court arena concept highlighting volley angles and court boundaries"

@@ -12,7 +12,7 @@ platforms:
 featured: true
 order: 2
 coverImage: "../../assets/images/quesilloquest-cover.png"
-coverAlt: "QuesilloQuest key art featuring a luminous geometric compass over a deep cobalt horizon"
+coverAlt: "QuesilloQuest key art featuring a luminous geometric compass over a deep twilight horizon"
 screenshots:
   - image: "../../assets/images/quesilloquest-overworld.png"
     alt: "QuesilloQuest exploration and dialogue system showcase graphic"

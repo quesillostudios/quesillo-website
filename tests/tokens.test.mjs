@@ -26,6 +26,8 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('cta-primary-hover-text')?.rounded, 15.95);
   assert.equal(byId.get('cta-accent-text')?.rounded, 7.42);
   assert.equal(byId.get('cta-accent-hover-text')?.rounded, 5.72);
+  assert.equal(byId.get('cta-accent-active-text')?.rounded, 9.4);
+  assert.equal(byId.get('brand-mark-text')?.rounded, 7.42);
   assert.equal(byId.get('input-label-on-surface')?.rounded, 10.98);
   assert.equal(byId.get('error-container-text')?.rounded, 7.2);
   assert.equal(byId.get('border-interactive-on-surface')?.rounded, 5.21);
@@ -33,17 +35,30 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 3.89);
   assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.89);
   assert.equal(byId.get('border-interactive-on-surface-container-highest')?.rounded, 3.31);
+  assert.equal(byId.get('card-border-on-surface')?.rounded, 5.21);
+  assert.equal(byId.get('card-border-on-card')?.rounded, 3.89);
+  assert.equal(byId.get('card-border-hover-on-card-hover')?.rounded, 3.31);
   assert.equal(byId.get('focus-ring-on-surface')?.rounded, 8.69);
   assert.equal(byId.get('focus-ring-on-surface-container-low')?.rounded, 7.32);
   assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 6.48);
 
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
+  assert.match(css, /--component-cta-accent-bg:\s*var\(--color-primary-container\);/);
+  assert.match(css, /--component-brand-mark-bg:\s*var\(--color-primary-container\);/);
+  assert.match(css, /--component-card-border:\s*var\(--border-interactive\);/);
+  assert.match(css, /--component-card-border-hover:\s*var\(--color-outline\);/);
+  assert.match(css, /--shadow-ambient:.*var\(--color-surface-container-lowest\)/);
+  assert.match(css, /--shadow-card-hover:.*var\(--color-surface-container-lowest\)/);
   assert.match(css, /--border-interactive:\s*#8a8594;/);
   assert.match(css, /--focus-ring-color:\s*var\(--color-secondary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
   assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(css, /--font-size-metric:\s*clamp\([^;]+\);/);
+  assert.match(css, /--font-variant-numeric-tabular:\s*tabular-nums;/);
   assert.match(docs, /# Quesillo Studios — Generated Design Tokens/);
+  assert.match(docs, /`--font-size-metric`/);
+  assert.match(docs, /`--font-variant-numeric-tabular`/);
   assert.match(docs, /## Motion Tokens/);
   assert.match(docs, /`--motion-duration-fast`/);
   assert.match(docs, /`--motion-duration-normal`/);
@@ -125,10 +140,10 @@ test('linter exits non-zero when an intentionally failing text pair (#001998 on 
     background: '#0332ff',
     category: 'text',
     wcag: 'SC 1.4.3',
-    description: 'Regression check: deep cobalt text on cobalt container (1.82:1)',
+    description: 'Regression check: low-contrast dark blue text on blue container (1.82:1)',
   });
 
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-test-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-design-test-'));
   const tmpFile = path.join(tmpDir, 'failing.tokens.json');
   fs.writeFileSync(tmpFile, JSON.stringify(doc, null, 2), 'utf8');
 
@@ -165,7 +180,7 @@ test('linter exits non-zero when a 15% ghost border (#44465726 on #10131a, 1.08:
     wcag: 'SC 1.4.11',
   });
 
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-ghost-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-design-ghost-'));
   const tmpFile = path.join(tmpDir, 'failing-ghost.tokens.json');
   fs.writeFileSync(tmpFile, JSON.stringify(doc, null, 2), 'utf8');
 
@@ -235,7 +250,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 127);
+  assert.equal(tokenMap.size, 133);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -266,7 +281,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 127);
+  assert.equal(tokenMap.size, 133);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
@@ -300,18 +315,8 @@ test('Quesillo Studios institutional brand palette anchors are integrated across
   assert.equal(doc.color.onErrorContainer.$value, '#f2a29b');
 });
 
-test('Button.astro supports accent variant alias alongside cobalt deprecation and index.astro has zero Cobalt Kinetic strings', () => {
-  const buttonSource = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
-  assert.match(buttonSource, /variant\?:\s*'primary'\s*\|\s*'accent'\s*\|\s*'cobalt'\s*\|\s*'secondary'\s*\|\s*'tertiary'/);
-  assert.match(buttonSource, /\.qs-button--accent,\s*\.qs-button--cobalt\s*\{/);
-
-  const indexSource = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
-  assert.doesNotMatch(indexSource, /cobalt\s*kinetic/i);
-  assert.match(indexSource, /variant="accent"/);
-});
-
 test('missing sourceDir falls back to emitting all tokens', () => {
-  const missingDir = path.join(os.tmpdir(), 'cobalt-kinetic-nonexistent-dir-99999');
+  const missingDir = path.join(os.tmpdir(), 'quesillo-design-nonexistent-dir-99999');
   const { css, tokenMap, includedPaths } = buildTokens({
     inputPath: TOKENS_PATH,
     sourceDir: missingDir,
@@ -324,7 +329,7 @@ test('missing sourceDir falls back to emitting all tokens', () => {
 });
 
 test('pruning excludes cssOutPath, omits empty group headers, and resolves inline var() dependencies', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-prune-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-design-prune-'));
   const srcDir = path.join(tmpDir, 'src');
   const cssOutPath = path.join(srcDir, 'tokens.css');
   fs.mkdirSync(srcDir, { recursive: true });
@@ -335,7 +340,7 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
     ':root { --color-secondary: #9cccef; --space-1: var(--color-secondary); }\n',
     'utf8',
   );
-  // Only reference --component-cta-primary-fg (alias -> color.onPrimary) and --shadow-ambient (inline var -> color.primaryContainer)
+  // Only reference --component-cta-primary-fg (alias -> color.onPrimary) and --shadow-ambient (inline var -> color.surfaceContainerLowest)
   fs.writeFileSync(
     path.join(srcDir, 'sample.astro'),
     '<style>.btn { color: VAR(--Component-Cta-Primary-Fg); box-shadow: var(--shadow-ambient); }</style>\n',
@@ -352,7 +357,7 @@ test('pruning excludes cssOutPath, omits empty group headers, and resolves inlin
 
     assert.deepEqual(
       [...includedPaths].sort(),
-      ['color.onPrimary', 'color.primaryContainer', 'component.cta.primary.fg', 'shadow.ambient'],
+      ['color.onPrimary', 'color.surfaceContainerLowest', 'component.cta.primary.fg', 'shadow.ambient'],
     );
     assert.match(css, /\/\* color \*\//);
     assert.match(css, /\/\* shadow \*\//);
@@ -519,4 +524,46 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
     /\.qs-card--interactive:hover\s*\{[\s\S]*?transform:\s*none;/,
     'Expected Card.astro to disable hover transform under prefers-reduced-motion: reduce',
   );
+});
+
+test('src/ and tokens/ contain zero legacy cobalt references and use semantic accent and neutral surface borders', () => {
+  const dirsToScan = [path.join(ROOT, 'src'), path.join(ROOT, 'tokens')];
+  const offenders = [];
+
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile()) {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        if (/\bcobalt\b/i.test(content) || /cobalt/i.test(entry.name)) {
+          offenders.push(path.relative(ROOT, fullPath));
+        }
+      }
+    }
+  };
+
+  for (const dir of dirsToScan) {
+    walk(dir);
+  }
+
+  assert.deepEqual(
+    offenders,
+    [],
+    `Expected zero legacy cobalt references across src/ and tokens/, found in: ${offenders.join(', ')}`,
+  );
+
+  const buttonAstro = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
+  assert.match(buttonAstro, /variant\?:\s*'primary'\s*\|\s*'accent'\s*\|\s*'secondary'\s*\|\s*'tertiary';/);
+  assert.match(buttonAstro, /\.qs-button--accent\s*\{/);
+
+  const cardAstro = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
+  assert.match(cardAstro, /border:\s*1px solid var\(--component-card-border\);/);
+  assert.match(cardAstro, /border-color:\s*var\(--component-card-border-hover\);/);
+
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
+  assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
+  assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
 });

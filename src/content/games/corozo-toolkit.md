@@ -11,7 +11,7 @@ platforms:
 featured: true
 order: 3
 coverImage: "../../assets/images/corozo-toolkit-cover.png"
-coverAlt: "Corozo Toolkit architectural artwork showing modular cobalt grid blocks"
+coverAlt: "Corozo Toolkit architectural artwork showing modular geometric grid blocks"
 screenshots:
   - image: "../../assets/images/corozo-toolkit-modules.png"
     alt: "Corozo Toolkit modular pipeline diagram illustrating reusable game development blocks"

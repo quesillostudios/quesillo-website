@@ -246,6 +246,10 @@
       "$type": "dimension",
       "displayLg": { "$value": "clamp(2.5rem, 5vw, 3.5rem)" },
       "headlineLg": { "$value": "2rem" },
+      "metric": {
+        "$value": "clamp(1.375rem, 1.8vw, 1.625rem)",
+        "$description": "Fluid metric figure scale that keeps contrast ratios aligned on one line across desktop cards while preserving narrow-viewport reflow."
+      },
       "headlineMd": { "$value": "1.5rem" },
       "headlineSm": { "$value": "1.25rem" },
       "bodyLg": { "$value": "1.125rem" },
@@ -280,6 +284,13 @@
       "medium": { "$value": 500 },
       "semibold": { "$value": 600 },
       "bold": { "$value": 700 }
+    },
+    "variantNumeric": {
+      "$type": "string",
+      "tabular": {
+        "$value": "tabular-nums",
+        "$description": "Fixed-width tabular figures for aligned numeric metrics and contrast ratios."
+      }
     }
   },
   "radius": {
@@ -305,13 +316,13 @@
   "shadow": {
     "ambient": {
       "$type": "shadow",
-      "$value": "0 16px 40px color-mix(in srgb, var(--color-primary-container) 12%, transparent)",
-      "$description": "Diffused warm terracotta-tinted ambient elevation shadow."
+      "$value": "0 16px 40px color-mix(in srgb, var(--color-surface-container-lowest) 48%, transparent)",
+      "$description": "Neutral dark ambient elevation shadow anchored to surfaceContainerLowest."
     },
     "cardHover": {
       "$type": "shadow",
-      "$value": "0 20px 48px color-mix(in srgb, var(--color-primary) 10%, transparent)",
-      "$description": "Subtle pastel-cream glow on interactive card hover."
+      "$value": "0 20px 48px color-mix(in srgb, var(--color-surface-container-lowest) 64%, transparent)",
+      "$description": "Elevated neutral dark shadow on interactive card hover."
     }
   },
   "motion": {
@@ -353,7 +364,7 @@
           "$description": "Deep midnight-blue primary CTA label text (14.12:1 default, 15.95:1 hover)."
         }
       },
-      "cobalt": {
+      "accent": {
         "bg": {
           "$type": "color",
           "$value": "{color.primaryContainer}",
@@ -442,6 +453,18 @@
         "$description": "Accessible error message color on dark surfaces."
       }
     },
+    "brandMark": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.primaryContainer}",
+        "$description": "Quesillo Studios brand monogram badge background fill (#733a34)."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.onPrimaryContainer}",
+        "$description": "High-contrast light-slate monogram text on brand mark fill (7.42:1)."
+      }
+    },
     "card": {
       "bg": {
         "$type": "color",
@@ -452,6 +475,16 @@
         "$type": "color",
         "$value": "{color.surfaceContainerHighest}",
         "$description": "Interactive card hover surface."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.interactive}",
+        "$description": "Neutral slate hairline border separating card and nav surfaces from dark backgrounds."
+      },
+      "borderHover": {
+        "$type": "color",
+        "$value": "{color.outline}",
+        "$description": "Elevated neutral slate border highlight on interactive card hover."
       },
       "fg": {
         "$type": "color",
@@ -505,27 +538,35 @@
       },
       {
         "id": "cta-accent-text",
-        "foreground": "{component.cta.cobalt.fg}",
-        "background": "{component.cta.cobalt.bg}",
+        "foreground": "{component.cta.accent.fg}",
+        "background": "{component.cta.accent.bg}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on deep terracotta fill (#733a34)"
       },
       {
         "id": "cta-accent-hover-text",
-        "foreground": "{component.cta.cobalt.fg}",
-        "background": "{component.cta.cobalt.bgHover}",
+        "foreground": "{component.cta.accent.fg}",
+        "background": "{component.cta.accent.bgHover}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on elevated terracotta hover fill (#8c4740)"
       },
       {
         "id": "cta-accent-active-text",
-        "foreground": "{component.cta.cobalt.fg}",
+        "foreground": "{component.cta.accent.fg}",
         "background": "{color.tertiaryContainer}",
         "category": "text",
         "wcag": "SC 1.4.3 / G18",
         "description": "High-emphasis accent CTA label (#e9eced) on active roasted terracotta fill (#5e2d28)"
+      },
+      {
+        "id": "brand-mark-text",
+        "foreground": "{component.brandMark.fg}",
+        "background": "{component.brandMark.bg}",
+        "category": "text",
+        "wcag": "SC 1.4.3 / G18",
+        "description": "Brand monogram text (#e9eced) on brand mark fill (#733a34)"
       },
       {
         "id": "cta-secondary-text",
@@ -710,6 +751,30 @@
         "category": "non-text",
         "wcag": "SC 1.4.11",
         "description": "Interactive border (#8a8594) on surface_container_highest (#38344e)"
+      },
+      {
+        "id": "card-border-on-surface",
+        "foreground": "{component.card.border}",
+        "background": "{color.surface}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Neutral card and nav border (#8a8594) on surface (#131022)"
+      },
+      {
+        "id": "card-border-on-card",
+        "foreground": "{component.card.border}",
+        "background": "{component.card.bg}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Neutral card border (#8a8594) on surface_container_high (#2d2942)"
+      },
+      {
+        "id": "card-border-hover-on-card-hover",
+        "foreground": "{component.card.borderHover}",
+        "background": "{component.card.bgHover}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Interactive card hover border (#8a8594) on surface_container_highest (#38344e)"
       },
       {
         "id": "focus-ring-on-surface",

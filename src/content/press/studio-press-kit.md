@@ -15,11 +15,11 @@ platforms:
   - "macOS"
   - "Web"
 heroImage: "../../assets/images/press-studio-banner.png"
-heroAlt: "Quesillo Studios official press kit banner with cobalt geometric emblem"
+heroAlt: "Quesillo Studios official press kit banner with geometric studio emblem"
 brandAssets:
   - name: "Quesillo Studios Mark (SVG)"
     format: "Vector SVG · 512×512"
-    description: "Official square cobalt Q emblem for avatars, editorial badges, and dark or light backgrounds."
+    description: "Official square Quesillo Studios Q emblem for avatars, editorial badges, and dark or light backgrounds."
     filePath: "/press/quesillo-studios-mark.svg"
   - name: "Quesillo Studios Wordmark (SVG)"
     format: "Vector SVG · 1200×300"

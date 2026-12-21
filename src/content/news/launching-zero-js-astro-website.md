@@ -10,7 +10,7 @@ tags:
   - "Accessibility"
   - "Static Site"
 heroImage: "../../assets/images/news-astro-launch.png"
-heroAlt: "Zero-JS Astro architecture graphic featuring modular cobalt blocks"
+heroAlt: "Zero-JS Astro architecture graphic featuring modular geometric blocks"
 relatedGame: "punchball-street"
 ---
 

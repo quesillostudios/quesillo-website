@@ -88,3 +88,44 @@ test('global body styles enable overflow-wrap: break-word for narrow 200% text r
     'Expected body in src/styles/global.css to declare overflow-wrap: break-word',
   );
 });
+
+test('metric values in index.astro use fluid metric sizing and tabular-nums without nowrap locks', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+  const tokensCss = fs.readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
+
+  assert.match(
+    indexAstro,
+    /\.qs-metric__value\s*\{[^}]*font-size:\s*var\(--font-size-metric\);/s,
+    'Expected .qs-metric__value to use var(--font-size-metric)',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-metric__value\s*\{[^}]*font-variant-numeric:\s*var\(--font-variant-numeric-tabular\);/s,
+    'Expected .qs-metric__value to use var(--font-variant-numeric-tabular)',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-metric__value\s*\{[^}]*letter-spacing:\s*var\(--font-letter-spacing-tight\);/s,
+    'Expected .qs-metric__value to use var(--font-letter-spacing-tight)',
+  );
+  assert.doesNotMatch(
+    indexAstro,
+    /white-space:\s*nowrap;/,
+    'Expected zero white-space: nowrap rules in src/pages/index.astro',
+  );
+  assert.match(
+    tokensCss,
+    /--font-size-metric:\s*clamp\([^;]+\);/,
+    'Expected generated tokens.css to emit fluid --font-size-metric',
+  );
+  assert.match(
+    tokensCss,
+    /--font-variant-numeric-tabular:\s*tabular-nums;/,
+    'Expected generated tokens.css to emit --font-variant-numeric-tabular: tabular-nums',
+  );
+  assert.match(
+    tokensCss,
+    /--font-size-headline-lg:\s*2rem;/,
+    'Expected --font-size-headline-lg to remain unchanged at 2rem for h2 headings',
+  );
+});

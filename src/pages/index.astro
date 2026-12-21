@@ -227,6 +227,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
     max-width: 72rem;
     padding: var(--space-3) var(--space-6);
     border-radius: var(--radius-full);
+    border: 1px solid var(--component-card-border);
     background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-ambient);
@@ -252,8 +253,8 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
-    background-color: var(--component-cta-primary-bg);
-    color: var(--component-cta-primary-fg);
+    background-color: var(--component-brand-mark-bg);
+    color: var(--component-brand-mark-fg);
     font-size: var(--font-size-body-md);
   }
 
@@ -389,6 +390,15 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
     color: var(--color-tertiary);
   }
 
+  .qs-metric__value {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-metric);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-tight);
+    line-height: var(--font-line-height-headline-lg);
+    color: var(--color-on-surface);
+  }
   .qs-contact {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
