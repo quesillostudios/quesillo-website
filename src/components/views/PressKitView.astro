@@ -1,0 +1,206 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import Card from '../Card.astro';
+import PressInquiryForm from '../islands/PressInquiryForm';
+import '../../styles/islands.css';
+import { getPressPath, toAbsoluteUrl, type Locale } from '../../lib/i18n';
+import { buildContactPageJsonLd, buildOrganizationJsonLd } from '../../lib/seo';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pressEntry = await getEntry('press', locale);
+if (!pressEntry) {
+  throw new Error(`Missing press content entry for locale: ${locale}`);
+}
+const pressData = pressEntry.data;
+
+const games = await getCollection('games', ({ data }) => data.locale === locale);
+const gameTitles = [
+  ...games.map((g) => g.data.title),
+  locale === 'es' ? 'Consulta general del estudio' : 'General Studio Inquiry',
+];
+
+const alternates = {
+  en: getPressPath('en'),
+  es: getPressPath('es'),
+};
+
+const canonicalPath = getPressPath(locale);
+---
+
+<BaseLayout
+  title={`${pressData.title} — Quesillo Studios`}
+  description={pressData.subtitle}
+  lang={locale}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  jsonLd={[
+    buildOrganizationJsonLd(locale),
+    buildContactPageJsonLd(locale, toAbsoluteUrl(canonicalPath)),
+  ]}
+>
+  <SiteHeader locale={locale} alternates={alternates} interactiveLanguageSwitcher={true} />
+
+  <main id="main-content" class="qs-press-main" tabindex="-1">
+    <div class="qs-press-container">
+      <header class="qs-press-header">
+        <span class="qs-kicker">{locale === 'es' ? 'Sala de Prensa' : 'Press Room'}</span>
+        <h1>{pressData.title}</h1>
+        <p class="qs-press-lead">{pressData.subtitle}</p>
+      </header>
+
+      <section class="qs-press-grid" aria-labelledby="factsheet-heading">
+        <Card surface="low">
+          <h2 id="factsheet-heading">{locale === 'es' ? 'Ficha del Estudio' : 'Studio Fact Sheet'}</h2>
+          <p>{pressData.boilerplate}</p>
+          <dl class="qs-facts">
+            {
+              pressData.factSheet.map((item) => (
+                <div class="qs-facts__row">
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </Card>
+
+        <Card surface="low">
+          <h2>{locale === 'es' ? 'Recursos de Marca' : 'Brand & Media Assets'}</h2>
+          <ul class="qs-assets-list">
+            {
+              pressData.brandAssets.map((asset) => (
+                <li>
+                  <strong>{asset.name}</strong> ({asset.format})
+                  <p>{asset.notes}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
+      </section>
+
+      <section id="inquiry" class="qs-press-inquiry" aria-labelledby="inquiry-heading">
+        <div class="qs-press-inquiry__intro">
+          <span class="qs-kicker">
+            {locale === 'es' ? 'Endpoint Seguro en el Borde' : 'Edge-Protected Press Desk'}
+          </span>
+          <h2 id="inquiry-heading">
+            {locale === 'es' ? 'Solicita claves de reseña o entrevistas' : 'Request Review Keys or Interviews'}
+          </h2>
+          <p>
+            {
+              locale === 'es'
+                ? 'Envía tu consulta directamente mediante nuestro endpoint en el borde con validación en servidor y protección antispam.'
+                : 'Submit your request directly through our edge endpoint with server-side validation, rate limiting, and spam protection.'
+            }
+          </p>
+        </div>
+
+        <Card surface="high">
+          <PressInquiryForm client:visible locale={locale} games={gameTitles} />
+        </Card>
+      </section>
+    </div>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-press-main {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .qs-press-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .qs-press-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 48rem;
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-press-lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-press-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .qs-facts__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-surface-container-high);
+  }
+
+  .qs-facts dt {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    color: var(--color-tertiary);
+  }
+
+  .qs-facts dd {
+    margin: 0;
+    color: var(--color-on-surface);
+  }
+
+  .qs-assets-list {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-press-inquiry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .qs-press-inquiry__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 46rem;
+  }
+</style>

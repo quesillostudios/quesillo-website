@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import GameDetailView from '../../../components/views/GameDetailView.astro';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games', ({ data }) => data.locale === 'es');
+  return games.map((game) => ({
+    params: { slug: game.data.slugKey },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+---
+
+<GameDetailView locale="es" game={game} />

@@ -1,0 +1,165 @@
+---
+import Link from './Link.astro';
+import LanguageSwitcher from './islands/LanguageSwitcher';
+import {
+  getGamesIndexPath,
+  getHomePath,
+  getNewsIndexPath,
+  getPressPath,
+  UI_COPY,
+  type Locale,
+  type RouteAlternates,
+} from '../lib/i18n';
+
+export interface Props {
+  locale: Locale;
+  alternates: RouteAlternates;
+  interactiveLanguageSwitcher?: boolean;
+}
+
+const { locale, alternates, interactiveLanguageSwitcher = false } = Astro.props;
+const copy = UI_COPY[locale];
+const homePath = getHomePath(locale);
+const gamesPath = getGamesIndexPath(locale);
+const newsPath = getNewsIndexPath(locale);
+const pressPath = getPressPath(locale);
+---
+
+<header class="qs-nav-wrap">
+  <nav class="qs-nav" aria-label={copy.nav.primaryLabel}>
+    <a class="qs-brand" href={homePath}>
+      <span class="qs-brand__mark" aria-hidden="true">Q</span>
+      <span class="qs-brand__name">{copy.siteName}</span>
+    </a>
+    <div class="qs-nav__right">
+      <ul class="qs-nav__links">
+        <li><Link href={gamesPath}>{copy.nav.games}</Link></li>
+        <li><Link href={newsPath}>{copy.nav.news}</Link></li>
+        <li><Link href={pressPath}>{copy.nav.press}</Link></li>
+      </ul>
+      {
+        interactiveLanguageSwitcher ? (
+          <LanguageSwitcher
+            client:idle
+            currentLocale={locale}
+            alternates={alternates}
+            label={copy.nav.switchLanguageLabel}
+          />
+        ) : (
+          <div class="qs-lang-switcher" role="group" aria-label={copy.nav.switchLanguageLabel}>
+            <a
+              href={alternates.en}
+              hreflang="en"
+              lang="en"
+              aria-current={locale === 'en' ? 'page' : undefined}
+              class={`qs-lang-switcher__link ${locale === 'en' ? 'qs-lang-switcher__link--active' : ''}`}
+            >
+              EN
+            </a>
+            <a
+              href={alternates.es}
+              hreflang="es"
+              lang="es"
+              aria-current={locale === 'es' ? 'page' : undefined}
+              class={`qs-lang-switcher__link ${locale === 'es' ? 'qs-lang-switcher__link--active' : ''}`}
+            >
+              ES
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </nav>
+</header>
+
+<style>
+  .qs-nav-wrap {
+    position: sticky;
+    top: var(--space-4);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .qs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 72rem;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .qs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-on-surface);
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-headline-sm);
+    letter-spacing: var(--font-letter-spacing-tight);
+    border-radius: var(--radius-sm);
+  }
+
+  .qs-brand__mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-default);
+    background-color: var(--component-cta-cobalt-bg);
+    color: var(--component-cta-cobalt-fg);
+    font-size: var(--font-size-body-md);
+  }
+
+  .qs-nav__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .qs-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 640px) {
+    .qs-nav {
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-3);
+    }
+
+    .qs-brand {
+      font-size: var(--font-size-body-md);
+    }
+
+    .qs-nav__links {
+      gap: var(--space-4);
+      font-size: var(--font-size-body-sm);
+    }
+  }
+
+  @media (max-height: 400px) {
+    .qs-nav-wrap {
+      position: static;
+    }
+  }
+</style>

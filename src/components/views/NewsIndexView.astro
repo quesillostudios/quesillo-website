@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import '../../styles/islands.css';
+import {
+  getNewsDetailPath,
+  getNewsIndexPath,
+  UI_COPY,
+  type Locale,
+} from '../../lib/i18n';
+import { buildOrganizationJsonLd } from '../../lib/seo';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = UI_COPY[locale];
+
+const articles = await getCollection('news', ({ data }) => data.locale === locale);
+articles.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+const alternates = {
+  en: getNewsIndexPath('en'),
+  es: getNewsIndexPath('es'),
+};
+
+const pageTitle =
+  locale === 'es' ? 'Noticias y Devlogs — Quesillo Studios' : 'News & Devlogs — Quesillo Studios';
+const pageDescription =
+  locale === 'es'
+    ? 'Anuncios del estudio, notas de ingeniería y actualizaciones de desarrollo de Quesillo Studios.'
+    : 'Studio announcements, engineering notes, and development updates from Quesillo Studios.';
+
+const dateFormatter = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang={locale}
+  canonicalPath={getNewsIndexPath(locale)}
+  alternates={alternates}
+  jsonLd={buildOrganizationJsonLd(locale)}
+>
+  <SiteHeader locale={locale} alternates={alternates} interactiveLanguageSwitcher={false} />
+
+  <main id="main-content" class="qs-news-main" tabindex="-1">
+    <div class="qs-news-container">
+      <header class="qs-news-header">
+        <span class="qs-kicker">{locale === 'es' ? 'Bitácora del Estudio' : 'Studio Dispatch'}</span>
+        <h1>{locale === 'es' ? 'Noticias y Devlogs' : 'News & Devlogs'}</h1>
+        <p class="qs-news-lead">{pageDescription}</p>
+      </header>
+
+      <div class="qs-catalog__grid">
+        {
+          articles.map((article) => {
+            const href = getNewsDetailPath(locale, article.data.slugKey);
+            return (
+              <article class="qs-game-card">
+                <a class="qs-game-card__media" href={href} tabindex="-1" aria-hidden="true">
+                  <Picture
+                    src={article.data.coverImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800]}
+                    sizes="(max-width: 768px) 100vw, 480px"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div class="qs-game-card__body">
+                  <div class="qs-game-card__meta">
+                    <span class="qs-badge">{copy.newsCategories[article.data.category]}</span>
+                    <time class="qs-game-card__year" datetime={article.data.publishedAt.toISOString()}>
+                      {dateFormatter.format(article.data.publishedAt)}
+                    </time>
+                  </div>
+                  <h2 class="qs-game-card__title">
+                    <a href={href}>{article.data.title}</a>
+                  </h2>
+                  <p class="qs-game-card__summary">{article.data.excerpt}</p>
+                  <div class="qs-game-card__actions">
+                    <a class="qs-game-card__cta" href={href}>
+                      {locale === 'es' ? 'Leer artículo' : 'Read article'}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-news-main {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .qs-news-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .qs-news-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 46rem;
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-news-lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+</style>

@@ -1,0 +1,32 @@
+{
+  "locale": "en",
+  "title": "Press Kit & Media Inquiries",
+  "subtitle": "Official factsheet, brand guidelines, and direct edge-routed press requests for journalists and creators.",
+  "mission": "Learn, teach, and produce videogames.",
+  "boilerplate": "Quesillo Studios is an independent videogame studio dedicated to learning, teaching, and producing tactile games and open-source developer tools across Android, PC, and Unity.",
+  "factSheet": [
+    { "label": "Studio Name", "value": "Quesillo Studios" },
+    { "label": "Mission", "value": "Learn, teach, and produce videogames" },
+    { "label": "Website", "value": "https://quesillostudios.com" },
+    { "label": "GitHub", "value": "https://github.com/quesillostudios" },
+    { "label": "Languages", "value": "English & Español" },
+    { "label": "Active Catalog", "value": "Punchball Street, Quesillo Quest, Corozo Toolkit, Orbital Drift" }
+  ],
+  "brandAssets": [
+    {
+      "name": "Cobalt Kinetic Palette & Tokens",
+      "format": "W3C DTCG JSON + CSS",
+      "notes": "Institutional deep blue (#131022), caramel cream (#e6ca86), institutional crimson (#9e2521), and sky cyan (#76bad7)."
+    },
+    {
+      "name": "Key Art & Game Covers",
+      "format": "AVIF / WebP (1200×675)",
+      "notes": "High-contrast 16:9 key art optimized for editorial articles and video thumbnails."
+    },
+    {
+      "name": "Review Keys & Interview Requests",
+      "format": "Direct Edge Inquiry",
+      "notes": "Use the inquiry form below to request PC/Android review keys or developer interviews."
+    }
+  ]
+}

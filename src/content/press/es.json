@@ -1,0 +1,32 @@
+{
+  "locale": "es",
+  "title": "Kit de Prensa y Consultas de Medios",
+  "subtitle": "Ficha oficial, guía de marca y formulario directo en el borde para periodistas y creadores de contenido.",
+  "mission": "Aprender, enseñar y producir videojuegos.",
+  "boilerplate": "Quesillo Studios es un estudio independiente dedicado a aprender, enseñar y producir videojuegos táctiles y herramientas de código abierto para Android, PC y Unity.",
+  "factSheet": [
+    { "label": "Estudio", "value": "Quesillo Studios" },
+    { "label": "Misión", "value": "Aprender, enseñar y producir videojuegos" },
+    { "label": "Sitio web", "value": "https://quesillostudios.com" },
+    { "label": "GitHub", "value": "https://github.com/quesillostudios" },
+    { "label": "Idiomas", "value": "Español e Inglés" },
+    { "label": "Catálogo activo", "value": "Punchball Street, Quesillo Quest, Corozo Toolkit, Orbital Drift" }
+  ],
+  "brandAssets": [
+    {
+      "name": "Paleta y Tokens Cobalt Kinetic",
+      "format": "W3C DTCG JSON + CSS",
+      "notes": "Azul profundo institucional (#131022), crema caramelo (#e6ca86), carmesí institucional (#9e2521) y azul cielo (#76bad7)."
+    },
+    {
+      "name": "Arte Principal y Portadas",
+      "format": "AVIF / WebP (1200×675)",
+      "notes": "Arte 16:9 de alto contraste optimizado para artículos editoriales y miniaturas de video."
+    },
+    {
+      "name": "Claves de Reseña y Entrevistas",
+      "format": "Consulta directa en el borde",
+      "notes": "Usa el formulario inferior para solicitar claves de PC/Android o entrevistas con el equipo."
+    }
+  ]
+}

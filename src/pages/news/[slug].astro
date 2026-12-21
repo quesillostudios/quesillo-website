@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import NewsDetailView from '../../components/views/NewsDetailView.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('news', ({ data }) => data.locale === 'en');
+  return articles.map((article) => ({
+    params: { slug: article.data.slugKey },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<NewsDetailView locale="en" article={article} />

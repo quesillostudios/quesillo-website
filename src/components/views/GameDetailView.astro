@@ -1,0 +1,225 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import Button from '../Button.astro';
+import Card from '../Card.astro';
+import '../../styles/islands.css';
+import {
+  getGameDetailPath,
+  getGamesIndexPath,
+  getPressPath,
+  toAbsoluteUrl,
+  UI_COPY,
+  type Locale,
+} from '../../lib/i18n';
+import { buildVideoGameJsonLd } from '../../lib/seo';
+
+export interface Props {
+  locale: Locale;
+  game: CollectionEntry<'games'>;
+}
+
+const { locale, game } = Astro.props;
+const copy = UI_COPY[locale];
+const { Content } = await render(game);
+
+const alternates = {
+  en: getGameDetailPath('en', game.data.slugKey),
+  es: getGameDetailPath('es', game.data.slugKey),
+};
+
+const canonicalPath = getGameDetailPath(locale, game.data.slugKey);
+const jsonLd = buildVideoGameJsonLd({
+  title: game.data.title,
+  description: game.data.summary,
+  url: toAbsoluteUrl(canonicalPath),
+  locale,
+  genre: copy.genres[game.data.genre],
+  platforms: game.data.platforms,
+  releaseYear: game.data.releaseYear,
+});
+---
+
+<BaseLayout
+  title={`${game.data.title} — Quesillo Studios`}
+  description={game.data.summary}
+  lang={locale}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <SiteHeader locale={locale} alternates={alternates} interactiveLanguageSwitcher={false} />
+
+  <main id="main-content" class="qs-detail-main" tabindex="-1">
+    <article class="qs-detail-container">
+      <div class="qs-breadcrumb">
+        <a href={getGamesIndexPath(locale)}>
+          &larr; {locale === 'es' ? 'Volver al catálogo' : 'Back to games catalog'}
+        </a>
+      </div>
+
+      <header class="qs-detail-header">
+        <div class="qs-detail-badges">
+          <span class="qs-badge">{copy.statuses[game.data.status]}</span>
+          <span class="qs-kicker">
+            {copy.genres[game.data.genre]} · {game.data.releaseYear}
+          </span>
+        </div>
+        <h1>{game.data.title}</h1>
+        <p class="qs-detail-tagline">{game.data.tagline}</p>
+        <ul class="qs-game-card__platforms" aria-label={locale === 'es' ? 'Plataformas' : 'Platforms'}>
+          {game.data.platforms.map((platform) => <li class="qs-platform-tag">{platform}</li>)}
+        </ul>
+      </header>
+
+      <div class="qs-detail-hero">
+        <Picture
+          src={game.data.coverImage}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 1100px"
+          alt={game.data.coverAlt}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="qs-detail-layout">
+        <div class="qs-prose">
+          <Content />
+        </div>
+
+        <aside class="qs-detail-sidebar">
+          <Card surface="low">
+            <h2>{locale === 'es' ? 'Resumen para prensa' : 'Press Highlights'}</h2>
+            <ul class="qs-highlights">
+              {game.data.pressKitHighlights.map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="qs-sidebar-actions">
+              <Button variant="primary" href={getPressPath(locale)}>
+                {locale === 'es' ? 'Solicitar clave de prensa' : 'Request Press Key'}
+              </Button>
+              {
+                game.data.repoUrl && (
+                  <Button variant="secondary" href={game.data.repoUrl}>
+                    {locale === 'es' ? 'Ver en GitHub' : 'View on GitHub'}
+                  </Button>
+                )
+              }
+            </div>
+          </Card>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-detail-main {
+    padding-block: var(--space-10) var(--space-16);
+  }
+
+  .qs-detail-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .qs-breadcrumb a {
+    color: var(--component-link-fg);
+    font-size: var(--font-size-body-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .qs-detail-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52rem;
+  }
+
+  .qs-detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-detail-tagline {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-detail-hero {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-detail-hero :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-detail-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .qs-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-prose :global(ul),
+  .qs-prose :global(ol) {
+    margin: 0;
+    padding-left: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-highlights {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-sidebar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+</style>

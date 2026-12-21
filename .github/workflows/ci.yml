@@ -29,14 +29,20 @@ jobs:
       - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
         run: npm run tokens:lint
 
-      - name: Run unit tests
-        run: npm test
+      - name: Run Astro & TypeScript checks
+        run: npm run check
 
-      - name: Build static Astro site
+      - name: Build hybrid Astro site
         run: npm run build
+
+      - name: Run unit and build verification tests
+        run: npm test
 
       - name: Verify self-hosted fonts and zero external font CDNs
         run: |
           test -n "$(find dist -name '*outfit*latin*.woff2')"
           test -n "$(find dist -name '*inter*latin*.woff2')"
           ! grep -rnE 'fonts\.googleapis\.com|fonts\.gstatic\.com' dist/
+
+      - name: Run Lighthouse CI verification
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.json --upload.target=filesystem --upload.outputDir=.lighthouseci

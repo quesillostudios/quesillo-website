@@ -1,0 +1,179 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import '../../styles/islands.css';
+import {
+  getNewsDetailPath,
+  getNewsIndexPath,
+  toAbsoluteUrl,
+  UI_COPY,
+  type Locale,
+} from '../../lib/i18n';
+import { buildArticleJsonLd } from '../../lib/seo';
+
+export interface Props {
+  locale: Locale;
+  article: CollectionEntry<'news'>;
+}
+
+const { locale, article } = Astro.props;
+const copy = UI_COPY[locale];
+const { Content } = await render(article);
+
+const alternates = {
+  en: getNewsDetailPath('en', article.data.slugKey),
+  es: getNewsDetailPath('es', article.data.slugKey),
+};
+
+const canonicalPath = getNewsDetailPath(locale, article.data.slugKey);
+const jsonLd = buildArticleJsonLd({
+  title: article.data.title,
+  description: article.data.excerpt,
+  url: toAbsoluteUrl(canonicalPath),
+  locale,
+  publishedAt: article.data.publishedAt,
+  author: article.data.author,
+});
+
+const dateFormatter = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${article.data.title} — Quesillo Studios`}
+  description={article.data.excerpt}
+  lang={locale}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <SiteHeader locale={locale} alternates={alternates} interactiveLanguageSwitcher={false} />
+
+  <main id="main-content" class="qs-article-main" tabindex="-1">
+    <article class="qs-article-container">
+      <div class="qs-breadcrumb">
+        <a href={getNewsIndexPath(locale)}>
+          &larr; {locale === 'es' ? 'Volver a noticias' : 'Back to news'}
+        </a>
+      </div>
+
+      <header class="qs-article-header">
+        <div class="qs-article-meta">
+          <span class="qs-badge">{copy.newsCategories[article.data.category]}</span>
+          <time class="qs-kicker" datetime={article.data.publishedAt.toISOString()}>
+            {dateFormatter.format(article.data.publishedAt)}
+          </time>
+          <span class="qs-kicker">· {article.data.author}</span>
+        </div>
+        <h1>{article.data.title}</h1>
+        <p class="qs-article-excerpt">{article.data.excerpt}</p>
+      </header>
+
+      <div class="qs-article-hero">
+        <Picture
+          src={article.data.coverImage}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 768px) 100vw, 900px"
+          alt={article.data.coverAlt}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="qs-article-body">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-article-main {
+    padding-block: var(--space-10) var(--space-16);
+  }
+
+  .qs-article-container {
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .qs-breadcrumb a {
+    color: var(--component-link-fg);
+    font-size: var(--font-size-body-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .qs-article-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-article-excerpt {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-article-hero {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-article-hero :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-article-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-article-body :global(ul),
+  .qs-article-body :global(ol) {
+    margin: 0;
+    padding-left: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+</style>

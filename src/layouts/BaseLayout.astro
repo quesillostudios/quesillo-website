@@ -2,25 +2,61 @@
 import '../styles/global.css';
 import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { SITE_ORIGIN, toAbsoluteUrl, type Locale, type RouteAlternates } from '../lib/i18n';
 
 export interface Props {
   title: string;
   description?: string;
+  lang?: Locale;
+  canonicalPath?: string;
+  alternates?: RouteAlternates;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'Quesillo Studios — Crafted interactive worlds built with Luminous Precision.',
+  description = 'Quesillo Studios — Learn, teach, and produce videogames.',
+  lang = 'en',
+  canonicalPath,
+  alternates,
+  ogType = 'website',
+  ogImage,
+  jsonLd,
 } = Astro.props;
+
+const siteOrigin = Astro.site?.toString() ?? SITE_ORIGIN;
+const resolvedPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = toAbsoluteUrl(resolvedPath, siteOrigin);
+const enUrl = alternates ? toAbsoluteUrl(alternates.en, siteOrigin) : toAbsoluteUrl('/', siteOrigin);
+const esUrl = alternates ? toAbsoluteUrl(alternates.es, siteOrigin) : toAbsoluteUrl('/es/', siteOrigin);
+const resolvedOgImage = ogImage ? toAbsoluteUrl(ogImage, siteOrigin) : undefined;
+const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:site_name" content="Quesillo Studios" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_ES'} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link
       rel="preload"
       href={outfitLatinWoff2}
@@ -36,11 +72,24 @@ const {
       crossorigin
     />
     <title>{title}</title>
+    {
+      jsonLdEntries.map((entry) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
+      ))
+    }
   </head>
   <body>
-    <nav class="qs-skip-nav" aria-label="Skip links">
-      <a class="qs-skip-link" href="#main-content">Skip to main content</a>
-    </nav>
+    {
+      lang === 'es' ? (
+        <nav class="qs-skip-nav" aria-label="Enlaces de salto">
+          <a class="qs-skip-link" href="#main-content">Ir al contenido principal</a>
+        </nav>
+      ) : (
+        <nav class="qs-skip-nav" aria-label="Skip links">
+          <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+        </nav>
+      )
+    }
     <slot />
   </body>
 </html>

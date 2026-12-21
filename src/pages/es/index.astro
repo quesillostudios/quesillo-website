@@ -1,0 +1,237 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import '../../styles/islands.css';
+import {
+  getGameDetailPath,
+  getGamesIndexPath,
+  getNewsDetailPath,
+  getNewsIndexPath,
+  getPressPath,
+  UI_COPY,
+} from '../../lib/i18n';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '../../lib/seo';
+
+const copy = UI_COPY.es;
+const featuredGames = (await getCollection('games', ({ data }) => data.locale === 'es' && data.featured))
+  .sort((a, b) => b.data.releaseYear - a.data.releaseYear)
+  .slice(0, 3);
+const latestNews = (await getCollection('news', ({ data }) => data.locale === 'es'))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 2);
+
+const alternates = { en: '/', es: '/es/' };
+---
+
+<BaseLayout
+  title="Quesillo Studios — Aprender, Enseñar y Producir Videojuegos"
+  description="Quesillo Studios crea videojuegos independientes y herramientas abiertas para Unity en Android, PC y web."
+  lang="es"
+  canonicalPath="/es/"
+  alternates={alternates}
+  jsonLd={[buildOrganizationJsonLd('es'), buildWebSiteJsonLd('es')]}
+>
+  <SiteHeader locale="es" alternates={alternates} interactiveLanguageSwitcher={false} />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-hero">
+      <div class="qs-hero__eyebrow">Aprender · Enseñar · Producir Videojuegos</div>
+      <h1 class="qs-hero__title">
+        Mundos editoriales diseñados para el juego táctil.
+      </h1>
+      <div class="qs-hero__body-row">
+        <p class="qs-hero__lead">
+          Quesillo Studios desarrolla videojuegos independientes, herramientas
+          abiertas para Unity y experiencias web veloces en el borde con tokens
+          W3C DTCG, fuentes variables autoalojadas y contraste WCAG 2.2 AA
+          verificado en cada compilación.
+        </p>
+        <div class="qs-hero__actions">
+          <Button variant="primary" href={getGamesIndexPath('es')}>Explorar Catálogo</Button>
+          <Button variant="cobalt" href={getPressPath('es')}>Kit de Prensa y Claves</Button>
+          <Button variant="secondary" href={getNewsIndexPath('es')}>Noticias y Devlogs</Button>
+        </div>
+      </div>
+    </section>
+
+    <section id="juegos" class="qs-section qs-section--tonal" aria-labelledby="juegos-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">Proyectos Destacados</span>
+          <h2 id="juegos-heading">Profundidad tonal sin ruido visual.</h2>
+        </div>
+
+        <div class="qs-grid">
+          {
+            featuredGames.map((game) => (
+              <Card interactive>
+                <div class="qs-card-media">
+                  <Picture
+                    src={game.data.coverImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800]}
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    alt={game.data.coverAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <span class="qs-kicker">
+                  {copy.genres[game.data.genre]} · {copy.statuses[game.data.status]} · {game.data.releaseYear}
+                </span>
+                <h3>{game.data.title}</h3>
+                <p>{game.data.summary}</p>
+                <div class="qs-card__actions">
+                  <Button variant="primary" href={getGameDetailPath('es', game.data.slugKey)}>
+                    Ver Proyecto
+                  </Button>
+                  <Button variant="tertiary" href={getPressPath('es')}>
+                    Prensa
+                  </Button>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="noticias" class="qs-section" aria-labelledby="noticias-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">Últimas Noticias</span>
+          <h2 id="noticias-heading">Notas de ingeniería, hitos y talleres.</h2>
+        </div>
+
+        <div class="qs-grid">
+          {
+            latestNews.map((article) => (
+              <Card surface="low" interactive>
+                <span class="qs-kicker">
+                  {copy.newsCategories[article.data.category]} · {article.data.author}
+                </span>
+                <h3>{article.data.title}</h3>
+                <p>{article.data.excerpt}</p>
+                <div class="qs-card__actions">
+                  <Button variant="secondary" href={getNewsDetailPath('es', article.data.slugKey)}>
+                    Leer Artículo
+                  </Button>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale="es" />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-container,
+  .qs-hero {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .qs-hero__eyebrow,
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-hero__title {
+    max-width: 18ch;
+  }
+
+  .qs-hero__body-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin-left: auto;
+    max-width: 44rem;
+  }
+
+  .qs-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    max-width: 42rem;
+  }
+
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-card-media {
+    border-radius: var(--radius-default);
+    overflow: hidden;
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-card-media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+</style>
