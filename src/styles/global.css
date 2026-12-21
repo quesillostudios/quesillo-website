@@ -72,3 +72,10 @@ p {
     outline-offset: var(--focus-ring-offset);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0.01ms;
+    --motion-duration-normal: 0.01ms;
+  }
+}
