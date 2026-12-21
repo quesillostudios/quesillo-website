@@ -246,6 +246,10 @@
       "$type": "dimension",
       "displayLg": { "$value": "clamp(2.5rem, 5vw, 3.5rem)" },
       "headlineLg": { "$value": "2rem" },
+      "metric": {
+        "$value": "clamp(1.375rem, 1.8vw, 1.625rem)",
+        "$description": "Fluid metric figure scale that keeps contrast ratios aligned on one line across desktop cards while preserving narrow-viewport reflow."
+      },
       "headlineMd": { "$value": "1.5rem" },
       "headlineSm": { "$value": "1.25rem" },
       "bodyLg": { "$value": "1.125rem" },
@@ -280,6 +284,13 @@
       "medium": { "$value": 500 },
       "semibold": { "$value": 600 },
       "bold": { "$value": 700 }
+    },
+    "variantNumeric": {
+      "$type": "string",
+      "tabular": {
+        "$value": "tabular-nums",
+        "$description": "Fixed-width tabular figures for aligned numeric metrics and contrast ratios."
+      }
     }
   },
   "radius": {
