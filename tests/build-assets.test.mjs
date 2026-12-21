@@ -4,12 +4,17 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import astroConfig from '../astro.config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const INDEX_HTML_PATH = path.join(DIST_DIR, 'index.html');
+const rawBase = astroConfig.base ?? '/';
+const BASE_PREFIX = rawBase === '/' ? '' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
+const ESCAPED_BASE_PREFIX = BASE_PREFIX.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ASTRO_WOFF2_PATTERN = new RegExp(`^${ESCAPED_BASE_PREFIX}\\/_astro\\/.+\\.woff2$`);
 
 test('static build inlines stylesheets and preloads matching hashed Outfit and Inter WOFF2 fonts', () => {
   execFileSync('npm', ['run', 'build'], {
@@ -58,13 +63,14 @@ test('static build inlines stylesheets and preloads matching hashed Outfit and I
     const href = hrefMatch[1];
     assert.match(
       href,
-      /^\/_astro\/.+\.woff2$/,
-      `Expected hashed /_astro/*.woff2 preload href, got: ${href}`,
+      ASTRO_WOFF2_PATTERN,
+      `Expected hashed ${BASE_PREFIX}/_astro/*.woff2 preload href, got: ${href}`,
     );
     preloadedHrefs.push(href);
 
     // Ensure the preloaded WOFF2 file exists on disk under dist/
-    const assetPath = path.join(DIST_DIR, href.replace(/^\//, ''));
+    const relativeAssetPath = href.slice(BASE_PREFIX.length).replace(/^\//, '');
+    const assetPath = path.join(DIST_DIR, relativeAssetPath);
     assert.equal(fs.existsSync(assetPath), true, `Expected preloaded font asset to exist: ${assetPath}`);
   }
 
