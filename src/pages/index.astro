@@ -36,8 +36,8 @@ import Link from '../components/Link.astro';
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href="#games">Play Latest Demo</Button>
-          <Button variant="accent" href="#contact">Press &amp; Newsletter</Button>
-          <Button variant="secondary" href="#craft">Inspect Tokens</Button>
+          <Button variant="secondary" href="#contact">Press &amp; Newsletter</Button>
+          <Button variant="tertiary" href="#craft">Inspect Tokens</Button>
         </div>
       </div>
     </section>
@@ -58,7 +58,7 @@ import Link from '../components/Link.astro';
               megastructures with zero-latency input handling.
             </p>
             <div class="qs-card__actions">
-              <Button variant="primary" href="#contact">Request Key</Button>
+              <Button variant="secondary" href="#contact">Request Key</Button>
               <Button variant="tertiary" href="#craft">Devlog</Button>
             </div>
           </Card>
@@ -71,7 +71,7 @@ import Link from '../components/Link.astro';
               precision timing and spatial rhythm.
             </p>
             <div class="qs-card__actions">
-              <Button variant="accent" href="#contact">Join Playtest</Button>
+              <Button variant="secondary" href="#contact">Join Playtest</Button>
               <Button variant="tertiary" href="#craft">Design Notes</Button>
             </div>
           </Card>
@@ -106,9 +106,9 @@ import Link from '../components/Link.astro';
           </Card>
 
           <Card surface="low">
-            <span class="qs-metric__label">Accent CTA Contrast</span>
-            <p class="qs-metric__value">7.42 : 1</p>
-            <p>Deep terracotta emphasis fill with crisp light-slate label.</p>
+            <span class="qs-metric__label">Secondary CTA Contrast</span>
+            <p class="qs-metric__value">13.25 : 1</p>
+            <p>Elevated deep-blue secondary fill with crisp light-slate label (WCAG SC 1.4.3).</p>
           </Card>
 
           <Card surface="low">
@@ -164,14 +164,14 @@ import Link from '../components/Link.astro';
               submitting personal details through a form.
             </p>
             <div class="qs-form__actions">
-              <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="accent"
+                variant="primary"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
               </Button>
-              <Button variant="secondary" type="reset">Clear Form</Button>
+              <Button variant="secondary" type="submit" disabled>Signup Unavailable</Button>
+              <Button variant="tertiary" type="reset">Clear Form</Button>
             </div>
           </form>
         </Card>
@@ -305,6 +305,7 @@ import Link from '../components/Link.astro';
   .qs-hero__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
   }
 
@@ -391,6 +392,7 @@ import Link from '../components/Link.astro';
   .qs-form__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
     padding-top: var(--space-2);
   }

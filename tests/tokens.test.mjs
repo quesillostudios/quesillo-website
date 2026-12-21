@@ -24,9 +24,12 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
 
   assert.equal(byId.get('cta-primary-text')?.rounded, 14.12);
   assert.equal(byId.get('cta-primary-hover-text')?.rounded, 15.95);
-  assert.equal(byId.get('cta-accent-text')?.rounded, 7.42);
-  assert.equal(byId.get('cta-accent-hover-text')?.rounded, 5.72);
-  assert.equal(byId.get('cta-accent-active-text')?.rounded, 9.4);
+  assert.equal(byId.get('cta-secondary-text')?.rounded, 13.25);
+  assert.equal(byId.get('cta-secondary-border-on-surface')?.rounded, 5.21);
+  assert.equal(byId.get('cta-secondary-border-on-secondary-bg')?.rounded, 4.39);
+  assert.equal(byId.get('cta-tertiary-on-surface')?.rounded, 8.69);
+  assert.equal(byId.get('cta-tertiary-on-surface-low')?.rounded, 7.32);
+  assert.equal(byId.get('cta-tertiary-on-card')?.rounded, 6.48);
   assert.equal(byId.get('brand-mark-text')?.rounded, 7.42);
   assert.equal(byId.get('input-label-on-surface')?.rounded, 10.98);
   assert.equal(byId.get('error-container-text')?.rounded, 7.2);
@@ -43,7 +46,8 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 6.48);
 
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
-  assert.match(css, /--component-cta-accent-bg:\s*var\(--color-primary-container\);/);
+  assert.match(css, /--component-cta-secondary-bg:\s*var\(--color-surface-container-low\);/);
+  assert.doesNotMatch(css, /--component-cta-accent-/);
   assert.match(css, /--component-brand-mark-bg:\s*var\(--color-primary-container\);/);
   assert.match(css, /--component-card-border:\s*var\(--border-interactive\);/);
   assert.match(css, /--component-card-border-hover:\s*var\(--color-outline\);/);
@@ -250,7 +254,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 133);
+  assert.equal(tokenMap.size, 130);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -265,7 +269,6 @@ test('pruned token build omits unused tokens while preserving transitive aliases
   assert.match(css, /--color-primary:\s*#ede0af;/);
   assert.match(css, /--color-primary-fixed:\s*#f6edd0;/);
   assert.match(css, /--color-primary-container:\s*#733a34;/);
-  assert.match(css, /--color-inverse-primary:\s*#8c4740;/);
   assert.match(css, /--color-surface-container-low:\s*#232038;/);
   assert.match(css, /--color-surface-container-high:\s*#2d2942;/);
   assert.match(css, /--color-surface-container-highest:\s*#38344e;/);
@@ -281,7 +284,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 133);
+  assert.equal(tokenMap.size, 130);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
@@ -526,7 +529,7 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
   );
 });
 
-test('src/ and tokens/ contain zero legacy cobalt references and use semantic accent and neutral surface borders', () => {
+test('src/ and tokens/ contain zero legacy cobalt references and enforce three-tier CTA hierarchy with neutral surface borders', () => {
   const dirsToScan = [path.join(ROOT, 'src'), path.join(ROOT, 'tokens')];
   const offenders = [];
 
@@ -555,8 +558,9 @@ test('src/ and tokens/ contain zero legacy cobalt references and use semantic ac
   );
 
   const buttonAstro = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
-  assert.match(buttonAstro, /variant\?:\s*'primary'\s*\|\s*'accent'\s*\|\s*'secondary'\s*\|\s*'tertiary';/);
-  assert.match(buttonAstro, /\.qs-button--accent\s*\{/);
+  assert.match(buttonAstro, /variant\?:\s*'primary'\s*\|\s*'secondary'\s*\|\s*'tertiary';/);
+  assert.doesNotMatch(buttonAstro, /\.qs-button--(?:accent|cobalt)\b/);
+  assert.doesNotMatch(buttonAstro, /#0332ff/i);
 
   const cardAstro = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
   assert.match(cardAstro, /border:\s*1px solid var\(--component-card-border\);/);
@@ -566,4 +570,24 @@ test('src/ and tokens/ contain zero legacy cobalt references and use semantic ac
   assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
+  assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);
+
+  // Verify three-tier CTA hierarchy per action group
+  const heroActions = indexAstro.match(/<div class="qs-hero__actions">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.equal((heroActions.match(/variant="primary"/g) ?? []).length, 1);
+  assert.equal((heroActions.match(/variant="secondary"/g) ?? []).length, 1);
+  assert.equal((heroActions.match(/variant="tertiary"/g) ?? []).length, 1);
+
+  const cardActionBlocks = [...indexAstro.matchAll(/<div class="qs-card__actions">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  assert.equal(cardActionBlocks.length, 3);
+  for (const block of cardActionBlocks) {
+    assert.equal((block.match(/variant="primary"/g) ?? []).length, 0);
+    assert.equal((block.match(/variant="secondary"/g) ?? []).length, 1);
+  }
+
+  const formActions = indexAstro.match(/<div class="qs-form__actions">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.equal((formActions.match(/variant="primary"/g) ?? []).length, 1);
+  assert.equal((formActions.match(/variant="secondary"/g) ?? []).length, 1);
+  assert.equal((formActions.match(/variant="tertiary"/g) ?? []).length, 1);
+  assert.match(formActions, /<Button\b[^>]*variant="secondary"[^>]*type="submit"[^>]*disabled[^>]*>/);
 });
