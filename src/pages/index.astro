@@ -189,6 +189,7 @@ import Link from '../components/Link.astro';
 
   .qs-nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-8);
@@ -217,6 +218,7 @@ import Link from '../components/Link.astro';
   .qs-brand__mark {
     display: inline-grid;
     place-items: center;
+    flex-shrink: 0;
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
@@ -227,6 +229,7 @@ import Link from '../components/Link.astro';
 
   .qs-nav__links {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
     list-style: none;
@@ -311,7 +314,7 @@ import Link from '../components/Link.astro';
 
   .qs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-6);
   }
 
@@ -326,7 +329,7 @@ import Link from '../components/Link.astro';
 
   .qs-metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--space-5);
   }
 
@@ -348,7 +351,7 @@ import Link from '../components/Link.astro';
 
   .qs-contact {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-10);
     align-items: start;
   }
@@ -396,16 +399,11 @@ import Link from '../components/Link.astro';
 
     .qs-brand {
       font-size: var(--font-size-body-md);
-      white-space: nowrap;
     }
 
     .qs-nav__links {
       gap: var(--space-4);
       font-size: var(--font-size-body-sm);
-    }
-
-    .qs-nav__links :global(a) {
-      white-space: nowrap;
     }
 
     .qs-container,

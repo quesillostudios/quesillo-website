@@ -23,6 +23,7 @@ body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   font-family: var(--font-family-body);
+  overflow-wrap: break-word;
 }
 
 h1,
