@@ -11,10 +11,10 @@ import { buildTokens, contrastRatio } from '../scripts/build-tokens.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
-const TOKENS_PATH = path.join(ROOT, 'tokens/cobalt-kinetic.tokens.json');
+const TOKENS_PATH = path.join(ROOT, 'tokens/quesillo-brand.tokens.json');
 const BUILD_SCRIPT = path.join(ROOT, 'scripts/build-tokens.mjs');
 
-test('canonical Cobalt Kinetic DTCG tokens compile and meet all WCAG 2.2 AA ratios', () => {
+test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ratios', () => {
   const { results, css, docs } = buildTokens({
     inputPath: TOKENS_PATH,
     checkOnly: true,
@@ -22,26 +22,99 @@ test('canonical Cobalt Kinetic DTCG tokens compile and meet all WCAG 2.2 AA rati
 
   const byId = new Map(results.map((r) => [r.id, r]));
 
-  assert.equal(byId.get('cta-primary-text')?.rounded, 7.72);
-  assert.equal(byId.get('cta-cobalt-text')?.rounded, 5.59);
-  assert.equal(byId.get('border-interactive-on-surface')?.rounded, 4.66);
-  assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.28);
-  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 4.09);
-  assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.6);
-  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 10.88);
-  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 8.41);
+  assert.equal(byId.get('cta-primary-text')?.rounded, 14.12);
+  assert.equal(byId.get('cta-primary-hover-text')?.rounded, 15.95);
+  assert.equal(byId.get('cta-accent-text')?.rounded, 7.42);
+  assert.equal(byId.get('cta-accent-hover-text')?.rounded, 5.72);
+  assert.equal(byId.get('input-label-on-surface')?.rounded, 10.98);
+  assert.equal(byId.get('error-container-text')?.rounded, 7.2);
+  assert.equal(byId.get('border-interactive-on-surface')?.rounded, 5.21);
+  assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.39);
+  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 3.89);
+  assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.89);
+  assert.equal(byId.get('border-interactive-on-surface-container-highest')?.rounded, 3.31);
+  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 8.69);
+  assert.equal(byId.get('focus-ring-on-surface-container-low')?.rounded, 7.32);
+  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 6.48);
 
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
-  assert.match(css, /--border-interactive:\s*#7c7e93;/);
-  assert.match(css, /--focus-ring-color:\s*var\(--color-primary\);/);
+  assert.match(css, /--border-interactive:\s*#8a8594;/);
+  assert.match(css, /--focus-ring-color:\s*var\(--color-secondary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
   assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(docs, /# Quesillo Studios — Generated Design Tokens/);
   assert.match(docs, /## Motion Tokens/);
   assert.match(docs, /`--motion-duration-fast`/);
   assert.match(docs, /`--motion-duration-normal`/);
   assert.match(docs, /`--motion-easing-standard`/);
   assert.match(docs, /## WCAG 2\.2 AA Contrast Verification/);
+});
+
+test('linter exits non-zero when failing caramel and slate pairs are introduced', () => {
+  const failingPairs = [
+    {
+      id: 'failing-light-text-on-caramel',
+      foreground: '#e9eced',
+      background: '#a8742a',
+      category: 'text',
+      wcag: 'SC 1.4.3',
+      expectedRatio: 3.4,
+    },
+    {
+      id: 'failing-caramel-text-on-surface-low',
+      foreground: '#a8742a',
+      background: '#232038',
+      category: 'text',
+      wcag: 'SC 1.4.3',
+      expectedRatio: 3.89,
+    },
+    {
+      id: 'failing-slate-border-on-surface',
+      foreground: '#45414d',
+      background: '#131022',
+      category: 'non-text',
+      wcag: 'SC 1.4.11',
+      expectedRatio: 1.88,
+    },
+  ];
+
+  for (const pair of failingPairs) {
+    const ratio = Math.round(contrastRatio(pair.foreground, pair.background) * 100) / 100;
+    assert.equal(ratio, pair.expectedRatio, `Unexpected ratio for ${pair.id}`);
+
+    const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+    doc.$extensions['quesillo.contrastPairs'].push({
+      id: pair.id,
+      foreground: pair.foreground,
+      background: pair.background,
+      category: pair.category,
+      wcag: pair.wcag,
+    });
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-brand-neg-'));
+    const tmpFile = path.join(tmpDir, `${pair.id}.tokens.json`);
+    fs.writeFileSync(tmpFile, JSON.stringify(doc, null, 2), 'utf8');
+
+    try {
+      let exitedNonZero = false;
+      let stderr = '';
+      try {
+        execFileSync(process.execPath, [BUILD_SCRIPT, '--check', '--input', tmpFile], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+      } catch (err) {
+        exitedNonZero = err.status !== 0;
+        stderr = err.stderr || '';
+      }
+      assert.equal(exitedNonZero, true, `Expected token linter to reject ${pair.id}`);
+      assert.match(stderr, new RegExp(pair.id));
+      assert.match(stderr, new RegExp(pair.expectedRatio.toFixed(2).replace('.', '\\.')));
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  }
 });
 
 test('linter exits non-zero when an intentionally failing text pair (#001998 on #0332ff) is introduced', () => {
@@ -167,19 +240,23 @@ test('pruned token build omits unused tokens while preserving transitive aliases
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
   // Unused tokens must be omitted from CSS
-  assert.doesNotMatch(css, /--color-secondary:/);
+  assert.doesNotMatch(css, /--color-secondary-container:/);
   assert.doesNotMatch(css, /--space-1:/);
   assert.doesNotMatch(css, /--color-surface-dim:/);
   assert.doesNotMatch(css, /--border-subtle:/);
 
   // Transitively referenced base tokens must remain in CSS
-  assert.match(css, /--color-on-primary:\s*#001998;/);
-  assert.match(css, /--color-inverse-primary:\s*#2140ff;/);
-  assert.match(css, /--color-primary-container:\s*#0332ff;/);
-  assert.match(css, /--color-surface-container-highest:\s*#32353c;/);
+  assert.match(css, /--color-on-primary:\s*#131022;/);
+  assert.match(css, /--color-primary:\s*#ede0af;/);
+  assert.match(css, /--color-primary-fixed:\s*#f6edd0;/);
+  assert.match(css, /--color-primary-container:\s*#733a34;/);
+  assert.match(css, /--color-inverse-primary:\s*#8c4740;/);
+  assert.match(css, /--color-surface-container-low:\s*#232038;/);
+  assert.match(css, /--color-surface-container-high:\s*#2d2942;/);
+  assert.match(css, /--color-surface-container-highest:\s*#38344e;/);
 
   // Full docs must still include unused tokens
-  assert.match(docs, /`--color-secondary`/);
+  assert.match(docs, /`--color-secondary-container`/);
 });
 
 test('pruneUnused: false emits all tokens including unused ones', () => {
@@ -193,8 +270,44 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
-  assert.match(css, /--color-secondary:\s*#9cccef;/);
+  assert.match(css, /--color-secondary:\s*#76bad7;/);
   assert.match(css, /--space-1:\s*0\.25rem;/);
+});
+
+test('Quesillo Studios institutional brand palette anchors are integrated across DTCG tokens', () => {
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  // Deep blues (#131022-#76bad7)
+  assert.equal(doc.color.surface.$value, '#131022');
+  assert.equal(doc.color.surfaceContainerLow.$value, '#232038');
+  assert.equal(doc.color.surfaceContainerHigh.$value, '#2d2942');
+  assert.equal(doc.color.surfaceContainerHighest.$value, '#38344e');
+  assert.equal(doc.color.secondary.$value, '#76bad7');
+  // Slate neutrals (#45414d-#e9eced)
+  assert.equal(doc.color.outlineVariant.$value, '#45414d');
+  assert.equal(doc.border.interactive.$value, '#8a8594');
+  assert.equal(doc.color.onSurfaceVariant.$value, '#c5c7cc');
+  assert.equal(doc.color.onSurface.$value, '#e9eced');
+  // Caramel & pastel cream (#a8742a-#ede0af)
+  assert.equal(doc.color.onPrimaryFixedVariant.$value, '#a8742a');
+  assert.equal(doc.color.primary.$value, '#ede0af');
+  assert.equal(doc.color.primaryFixed.$value, '#f6edd0');
+  // Terracottas (#733a34-#e4bfac)
+  assert.equal(doc.color.primaryContainer.$value, '#733a34');
+  assert.equal(doc.color.tertiary.$value, '#e4bfac');
+  // Error / crimson accents (#511214 & #f2a29b)
+  assert.equal(doc.color.errorContainer.$value, '#511214');
+  assert.equal(doc.color.error.$value, '#f2a29b');
+  assert.equal(doc.color.onErrorContainer.$value, '#f2a29b');
+});
+
+test('Button.astro supports accent variant alias alongside cobalt deprecation and index.astro has zero Cobalt Kinetic strings', () => {
+  const buttonSource = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
+  assert.match(buttonSource, /variant\?:\s*'primary'\s*\|\s*'accent'\s*\|\s*'cobalt'\s*\|\s*'secondary'\s*\|\s*'tertiary'/);
+  assert.match(buttonSource, /\.qs-button--accent,\s*\.qs-button--cobalt\s*\{/);
+
+  const indexSource = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+  assert.doesNotMatch(indexSource, /cobalt\s*kinetic/i);
+  assert.match(indexSource, /variant="accent"/);
 });
 
 test('missing sourceDir falls back to emitting all tokens', () => {
