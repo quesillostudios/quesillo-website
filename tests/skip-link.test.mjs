@@ -24,6 +24,7 @@ test('BaseLayout wraps the skip link in a uniquely labeled nav landmark with fix
 
 test('index page main landmark is programmatically focusable and offsets sticky header scroll', () => {
   const indexPage = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+  const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
 
   assert.match(
     indexPage,
@@ -35,10 +36,9 @@ test('index page main landmark is programmatically focusable and offsets sticky 
     /<nav\s+class="qs-nav"\s+aria-label="Primary navigation">/,
     'Expected primary nav landmark to retain a distinct aria-label',
   );
-  assert.match(indexPage, /\.qs-main\s*\{[^}]*scroll-margin-top:\s*[^;]+;/s);
   assert.match(
-    indexPage,
-    /@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*\.qs-main\s*\{[^}]*scroll-margin-top:\s*[^;]+;/,
-    'Expected mobile scroll-margin-top override for .qs-main',
+    globalCss,
+    /html\s*\{[^}]*scroll-padding-top:\s*var\(--nav-scroll-offset\);/s,
+    'Expected global scroll-padding-top on html to offset sticky header scroll without double-counting',
   );
 });
