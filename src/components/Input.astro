@@ -7,6 +7,7 @@ export interface Props {
   placeholder?: string;
   value?: string;
   required?: boolean;
+  requiredIndicator?: 'text' | 'asterisk';
   disabled?: boolean;
   autocomplete?: string;
   helperText?: string;
@@ -22,6 +23,7 @@ const {
   placeholder,
   value,
   required = false,
+  requiredIndicator = 'text',
   disabled = false,
   autocomplete,
   helperText,
@@ -40,7 +42,16 @@ const describedByIds = [
 <div class={['qs-field', className].filter(Boolean).join(' ')}>
   <label for={id} class="qs-field__label">
     {label}
-    {required && <span class="qs-field__required" aria-hidden="true"> *</span>}
+    {
+      required && (
+        <>
+          {' '}
+          <span class="qs-field__required" aria-hidden="true">
+            {requiredIndicator === 'asterisk' ? '*' : '(required)'}
+          </span>
+        </>
+      )
+    }
   </label>
 
   <input
@@ -92,7 +103,8 @@ const describedByIds = [
   }
 
   .qs-field__required {
-    color: var(--component-input-label);
+    color: var(--color-on-surface-variant);
+    text-transform: none;
   }
 
   .qs-field__input {
@@ -148,7 +160,8 @@ const describedByIds = [
   }
 
   @media (forced-colors: active) {
-    .qs-field__label {
+    .qs-field__label,
+    .qs-field__required {
       color: ButtonText;
     }
 
