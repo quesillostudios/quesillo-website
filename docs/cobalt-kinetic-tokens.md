@@ -38,6 +38,14 @@
 | `font.weight.semibold` | `--font-weight-semibold` | `600` |
 | `font.weight.bold` | `--font-weight-bold` | `700` |
 
+## Motion Tokens
+
+| Token | CSS Custom Property | Value | Description |
+| --- | --- | --- | --- |
+| `motion.duration.fast` | `--motion-duration-fast` | `150ms` | Fast interactive micro-transition duration for buttons, inputs, and links. |
+| `motion.duration.normal` | `--motion-duration-normal` | `180ms` | Standard interactive surface transition duration for cards and containers. |
+| `motion.easing.standard` | `--motion-easing-standard` | `ease` | Standard easing curve for UI state transitions. |
+
 ## Color, Surface & Semantic Tokens
 
 | Token | CSS Custom Property | Value | Description |
