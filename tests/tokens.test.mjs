@@ -22,17 +22,19 @@ test('canonical Cobalt Kinetic DTCG tokens compile and meet all WCAG 2.2 AA rati
 
   const byId = new Map(results.map((r) => [r.id, r]));
 
-  assert.equal(byId.get('cta-primary-text')?.rounded, 7.72);
-  assert.equal(byId.get('cta-cobalt-text')?.rounded, 5.59);
-  assert.equal(byId.get('border-interactive-on-surface')?.rounded, 4.66);
-  assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.28);
-  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 4.09);
-  assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.6);
-  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 10.88);
-  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 8.41);
+  assert.equal(byId.get('cta-primary-text')?.rounded, 11.7);
+  assert.equal(byId.get('cta-primary-hover-text')?.rounded, 14.12);
+  assert.equal(byId.get('cta-cobalt-text')?.rounded, 6.45);
+  assert.equal(byId.get('cta-cobalt-hover-text')?.rounded, 5.07);
+  assert.equal(byId.get('border-interactive-on-surface')?.rounded, 5.68);
+  assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 5.26);
+  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 4.85);
+  assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 4.33);
+  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 11.7);
+  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 8.93);
 
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
-  assert.match(css, /--border-interactive:\s*#7c7e93;/);
+  assert.match(css, /--border-interactive:\s*#8f8c9a;/);
   assert.match(css, /--focus-ring-color:\s*var\(--color-primary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
@@ -167,19 +169,19 @@ test('pruned token build omits unused tokens while preserving transitive aliases
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
   // Unused tokens must be omitted from CSS
-  assert.doesNotMatch(css, /--color-secondary:/);
+  assert.doesNotMatch(css, /--color-secondary-container:/);
   assert.doesNotMatch(css, /--space-1:/);
   assert.doesNotMatch(css, /--color-surface-dim:/);
   assert.doesNotMatch(css, /--border-subtle:/);
 
   // Transitively referenced base tokens must remain in CSS
-  assert.match(css, /--color-on-primary:\s*#001998;/);
-  assert.match(css, /--color-inverse-primary:\s*#2140ff;/);
-  assert.match(css, /--color-primary-container:\s*#0332ff;/);
-  assert.match(css, /--color-surface-container-highest:\s*#32353c;/);
+  assert.match(css, /--color-on-primary:\s*#131022;/);
+  assert.match(css, /--color-inverse-primary:\s*#bb2b25;/);
+  assert.match(css, /--color-primary-container:\s*#9e2521;/);
+  assert.match(css, /--color-surface-container-highest:\s*#363248;/);
 
   // Full docs must still include unused tokens
-  assert.match(docs, /`--color-secondary`/);
+  assert.match(docs, /`--color-secondary-container`/);
 });
 
 test('pruneUnused: false emits all tokens including unused ones', () => {
@@ -193,8 +195,27 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
-  assert.match(css, /--color-secondary:\s*#9cccef;/);
+  assert.match(css, /--color-secondary:\s*#76bad7;/);
   assert.match(css, /--space-1:\s*0\.25rem;/);
+});
+
+test('Quesillo Studios institutional brand palette anchors are integrated across DTCG tokens', () => {
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  // Deep blues (#131022-#76bad7)
+  assert.equal(doc.color.surface.$value, '#131022');
+  assert.equal(doc.color.secondary.$value, '#76bad7');
+  // Slate neutrals (#45414d-#e9eced)
+  assert.equal(doc.color.outlineVariant.$value, '#45414d');
+  assert.equal(doc.color.onSurface.$value, '#e9eced');
+  // Caramel & pastel cream (#a8742a-#ede0af)
+  assert.equal(doc.color.onPrimaryFixedVariant.$value, '#a8742a');
+  assert.equal(doc.color.primaryFixed.$value, '#ede0af');
+  // Terracottas (#733a34-#e4bfac)
+  assert.equal(doc.color.tertiaryContainer.$value, '#733a34');
+  assert.equal(doc.color.tertiary.$value, '#e4bfac');
+  // Accents (#511214-#bb2b25)
+  assert.equal(doc.color.errorContainer.$value, '#511214');
+  assert.equal(doc.color.inversePrimary.$value, '#bb2b25');
 });
 
 test('missing sourceDir falls back to emitting all tokens', () => {

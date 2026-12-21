@@ -6,23 +6,29 @@
 
 :root {
   /* color */
-  --color-surface: #10131a;
-  --color-surface-container-lowest: #0b0e14;
-  --color-surface-container-low: #191c22;
-  --color-surface-container-high: #272a31;
-  --color-surface-container-highest: #32353c;
-  --color-on-surface: #e1e2eb;
-  --color-on-surface-variant: #c4c5da;
-  --color-inverse-primary: #2140ff;
-  --color-primary: #bcc2ff;
-  --color-on-primary: #001998;
-  --color-primary-container: #0332ff;
-  --color-primary-fixed: #dfe0ff;
-  --color-tertiary: #dec486;
-  --color-error: #ffb4ab;
+  --color-surface: #131022;
+  --color-surface-container-lowest: #0d0b18;
+  --color-surface-container-low: #1b182c;
+  --color-surface-container: #221f35;
+  --color-surface-container-high: #2b283d;
+  --color-surface-container-highest: #363248;
+  --color-on-surface: #e9eced;
+  --color-on-surface-variant: #c8cdd2;
+  --color-inverse-primary: #bb2b25;
+  --color-primary: #e6ca86;
+  --color-on-primary: #131022;
+  --color-primary-container: #9e2521;
+  --color-on-primary-container: #e9eced;
+  --color-primary-fixed: #ede0af;
+  --color-primary-fixed-dim: #d8b768;
+  --color-secondary: #76bad7;
+  --color-secondary-fixed: #a5d5e9;
+  --color-tertiary: #e4bfac;
+  --color-tertiary-container: #733a34;
+  --color-error: #f0a69b;
 
   /* border */
-  --border-interactive: #7c7e93;
+  --border-interactive: #8f8c9a;
 
   /* focus */
   --focus-ring-color: var(--color-primary);
@@ -89,13 +95,13 @@
   --component-cta-primary-fg: var(--color-on-primary);
   --component-cta-cobalt-bg: var(--color-primary-container);
   --component-cta-cobalt-bg-hover: var(--color-inverse-primary);
-  --component-cta-cobalt-fg: var(--color-primary-fixed);
+  --component-cta-cobalt-fg: var(--color-on-primary-container);
   --component-cta-secondary-bg: var(--color-surface-container-high);
   --component-cta-secondary-bg-hover: var(--color-surface-container-highest);
   --component-cta-secondary-fg: var(--color-on-surface);
   --component-cta-secondary-border: var(--border-interactive);
-  --component-cta-tertiary-fg: var(--color-primary);
-  --component-cta-tertiary-fg-hover: var(--color-primary-fixed);
+  --component-cta-tertiary-fg: var(--color-secondary);
+  --component-cta-tertiary-fg-hover: var(--color-secondary-fixed);
   --component-input-bg: var(--color-surface-container-low);
   --component-input-fg: var(--color-on-surface);
   --component-input-placeholder: var(--color-on-surface-variant);
@@ -107,6 +113,6 @@
   --component-card-bg-hover: var(--color-surface-container-highest);
   --component-card-fg: var(--color-on-surface);
   --component-card-fg-muted: var(--color-on-surface-variant);
-  --component-link-fg: var(--color-primary);
-  --component-link-fg-hover: var(--color-primary-fixed);
+  --component-link-fg: var(--color-secondary);
+  --component-link-fg-hover: var(--color-secondary-fixed);
 }
