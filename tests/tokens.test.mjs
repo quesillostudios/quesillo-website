@@ -156,6 +156,63 @@ test('self-hosted fonts use font-display: swap and zero external font CDN refere
   assert.doesNotMatch(fontsCss, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });
 
+test('metric-adjusted fallback @font-face rules and token stacks guard against font-swap CLS', () => {
+  const fontsCss = fs.readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8');
+  const faceBlocks = [...fontsCss.matchAll(/@font-face\s*\{([\s\S]*?)\}/g)].map((m) => m[1]);
+
+  for (const family of ['Outfit Fallback', 'Inter Fallback']) {
+    const familyBlocks = faceBlocks.filter((block) =>
+      new RegExp(`font-family:\\s*['"]${family}['"]`).test(block),
+    );
+    assert.ok(
+      familyBlocks.length >= 2,
+      `Expected at least 2 @font-face rules (400 and 700) for ${family}`,
+    );
+
+    for (const weight of ['400', '700']) {
+      const weightBlocks = familyBlocks.filter((block) =>
+        new RegExp(`font-weight:\\s*${weight}\\b`).test(block),
+      );
+      assert.ok(
+        weightBlocks.length >= 1,
+        `Expected a font-weight: ${weight} @font-face rule for ${family}`,
+      );
+      for (const block of weightBlocks) {
+        assert.match(block, /size-adjust:\s*[\d.]+%/, `Missing size-adjust in ${family} (${weight})`);
+        assert.match(
+          block,
+          /ascent-override:\s*[\d.]+%/,
+          `Missing ascent-override in ${family} (${weight})`,
+        );
+        assert.match(
+          block,
+          /descent-override:\s*[\d.]+%/,
+          `Missing descent-override in ${family} (${weight})`,
+        );
+        assert.match(
+          block,
+          /line-gap-override:\s*[\d.]+%/,
+          `Missing line-gap-override in ${family} (${weight})`,
+        );
+      }
+    }
+  }
+
+  const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
+  const heading = doc.font.family.heading.$value;
+  const body = doc.font.family.body.$value;
+  const label = doc.font.family.label.$value;
+
+  assert.match(heading, /'Outfit Fallback'.*system-ui/);
+  assert.match(body, /'Inter Fallback'.*system-ui/);
+  assert.match(label, /'Inter Fallback'.*system-ui/);
+
+  const tokensCss = fs.readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
+  assert.match(tokensCss, /--font-family-heading:.*'Outfit Fallback'.*system-ui/);
+  assert.match(tokensCss, /--font-family-body:.*'Inter Fallback'.*system-ui/);
+  assert.match(tokensCss, /--font-family-label:.*'Inter Fallback'.*system-ui/);
+});
+
 test('global.css resets motion duration tokens under prefers-reduced-motion: reduce', () => {
   const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
   const reducedMotionMatch = globalCss.match(
