@@ -106,13 +106,10 @@
 | `component.cta.primary.bg` | `--component-cta-primary-bg` | `#ede0af` | Solid pastel-cream primary CTA fill (#ede0af). |
 | `component.cta.primary.bgHover` | `--component-cta-primary-bg-hover` | `#f6edd0` | Luminous pastel-cream hover fill for solid primary CTA (#f6edd0). |
 | `component.cta.primary.fg` | `--component-cta-primary-fg` | `#131022` | Deep midnight-blue primary CTA label text (14.12:1 default, 15.95:1 hover). |
-| `component.cta.accent.bg` | `--component-cta-accent-bg` | `#733a34` | High-emphasis deep terracotta secondary CTA fill (#733a34). |
-| `component.cta.accent.bgHover` | `--component-cta-accent-bg-hover` | `#8c4740` | Elevated terracotta hover fill for high-emphasis secondary CTA (#8c4740). |
-| `component.cta.accent.fg` | `--component-cta-accent-fg` | `#e9eced` | High-contrast light-slate label text on accent CTA (7.42:1 default, 5.72:1 hover). |
-| `component.cta.secondary.bg` | `--component-cta-secondary-bg` | `#232038` | Secondary button recessed surface fill (#232038). |
-| `component.cta.secondary.bgHover` | `--component-cta-secondary-bg-hover` | `#38344e` | Secondary button hover fill. |
-| `component.cta.secondary.fg` | `--component-cta-secondary-fg` | `#e9eced` | Secondary button label color. |
-| `component.cta.secondary.border` | `--component-cta-secondary-border` | `#8a8594` | Accessible interactive border on secondary button. |
+| `component.cta.secondary.bg` | `--component-cta-secondary-bg` | `#232038` | Elevated deep-blue secondary button surface fill (#232038). |
+| `component.cta.secondary.bgHover` | `--component-cta-secondary-bg-hover` | `#38344e` | Secondary button hover fill (#38344e). |
+| `component.cta.secondary.fg` | `--component-cta-secondary-fg` | `#e9eced` | Secondary button label color (#e9eced, 13.25:1 on #232038). |
+| `component.cta.secondary.border` | `--component-cta-secondary-border` | `#8a8594` | Accessible interactive border on secondary button (#8a8594, 4.39:1 on #232038, 5.21:1 on #131022). |
 | `component.cta.tertiary.fg` | `--component-cta-tertiary-fg` | `#76bad7` | Luminous sky-blue tertiary ghost link/button text color on dark surfaces. |
 | `component.cta.tertiary.fgHover` | `--component-cta-tertiary-fg-hover` | `#a5d5e9` | Light sky-blue tertiary hover text color. |
 | `component.input.bg` | `--component-input-bg` | `#232038` | Input field fill on dark canvas. |
@@ -140,14 +137,15 @@
 | `cta-primary-text` | `#131022` | `#ede0af` | **14.12:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-primary-hover-text` | `#131022` | `#f6edd0` | **15.95:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-primary-active-text` | `#131022` | `#e0cf94` | **12.02:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-accent-text` | `#e9eced` | `#733a34` | **7.42:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-accent-hover-text` | `#e9eced` | `#8c4740` | **5.72:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-accent-active-text` | `#e9eced` | `#5e2d28` | **9.40:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `brand-mark-text` | `#e9eced` | `#733a34` | **7.42:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-secondary-text` | `#e9eced` | `#232038` | **13.25:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-hover-text` | `#e9eced` | `#38344e` | **10.00:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-active-text` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-secondary-border-on-surface` | `#8a8594` | `#131022` | **5.21:1** | >= 3.0:1 | SC 1.4.11 | PASS |
+| `cta-secondary-border-on-secondary-bg` | `#8a8594` | `#232038` | **4.39:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `cta-tertiary-on-surface` | `#76bad7` | `#131022` | **8.69:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-tertiary-on-surface-low` | `#76bad7` | `#232038` | **7.32:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-tertiary-on-card` | `#76bad7` | `#2d2942` | **6.48:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-on-surface` | `#e9eced` | `#131022` | **15.72:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-variant-on-surface` | `#c5c7cc` | `#131022` | **11.04:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-on-card` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
