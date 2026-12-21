@@ -156,6 +156,135 @@ test('self-hosted fonts use font-display: swap and zero external font CDN refere
   assert.doesNotMatch(fontsCss, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });
 
+test('pruned token build omits unused tokens while preserving transitive aliases and full docs', () => {
+  const { css, docs, tokenMap, includedPaths } = buildTokens({
+    inputPath: TOKENS_PATH,
+    checkOnly: true,
+  });
+
+  assert.equal(tokenMap.size, 127);
+  assert.ok(includedPaths instanceof Set);
+  assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
+
+  // Unused tokens must be omitted from CSS
+  assert.doesNotMatch(css, /--color-secondary:/);
+  assert.doesNotMatch(css, /--space-1:/);
+  assert.doesNotMatch(css, /--color-surface-dim:/);
+  assert.doesNotMatch(css, /--border-subtle:/);
+
+  // Transitively referenced base tokens must remain in CSS
+  assert.match(css, /--color-on-primary:\s*#001998;/);
+  assert.match(css, /--color-inverse-primary:\s*#2140ff;/);
+  assert.match(css, /--color-primary-container:\s*#0332ff;/);
+  assert.match(css, /--color-surface-container-highest:\s*#32353c;/);
+
+  // Full docs must still include unused tokens
+  assert.match(docs, /`--color-secondary`/);
+});
+
+test('pruneUnused: false emits all tokens including unused ones', () => {
+  const { css, tokenMap, includedPaths } = buildTokens({
+    inputPath: TOKENS_PATH,
+    pruneUnused: false,
+    checkOnly: true,
+  });
+
+  assert.equal(tokenMap.size, 127);
+  assert.equal(includedPaths, null);
+  const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
+  assert.equal(emittedProps.length, tokenMap.size);
+  assert.match(css, /--color-secondary:\s*#9cccef;/);
+  assert.match(css, /--space-1:\s*0\.25rem;/);
+});
+
+test('missing sourceDir falls back to emitting all tokens', () => {
+  const missingDir = path.join(os.tmpdir(), 'cobalt-kinetic-nonexistent-dir-99999');
+  const { css, tokenMap, includedPaths } = buildTokens({
+    inputPath: TOKENS_PATH,
+    sourceDir: missingDir,
+    checkOnly: true,
+  });
+
+  assert.equal(includedPaths, null);
+  const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
+  assert.equal(emittedProps.length, tokenMap.size);
+});
+
+test('pruning excludes cssOutPath, omits empty group headers, and resolves inline var() dependencies', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cobalt-kinetic-prune-'));
+  const srcDir = path.join(tmpDir, 'src');
+  const cssOutPath = path.join(srcDir, 'tokens.css');
+  fs.mkdirSync(srcDir, { recursive: true });
+
+  // Stale tokens.css inside sourceDir must be excluded so unused tokens are not kept alive
+  fs.writeFileSync(
+    cssOutPath,
+    ':root { --color-secondary: #9cccef; --space-1: var(--color-secondary); }\n',
+    'utf8',
+  );
+  // Only reference --component-cta-primary-fg (alias -> color.onPrimary) and --shadow-ambient (inline var -> color.primaryContainer)
+  fs.writeFileSync(
+    path.join(srcDir, 'sample.astro'),
+    '<style>.btn { color: VAR(--Component-Cta-Primary-Fg); box-shadow: var(--shadow-ambient); }</style>\n',
+    'utf8',
+  );
+
+  try {
+    const { css, includedPaths, tokenMap } = buildTokens({
+      inputPath: TOKENS_PATH,
+      sourceDir: srcDir,
+      cssOutPath,
+      checkOnly: true,
+    });
+
+    assert.deepEqual(
+      [...includedPaths].sort(),
+      ['color.onPrimary', 'color.primaryContainer', 'component.cta.primary.fg', 'shadow.ambient'],
+    );
+    assert.match(css, /\/\* color \*\//);
+    assert.match(css, /\/\* shadow \*\//);
+    assert.match(css, /\/\* component \*\//);
+    // Empty groups must not emit comment headers
+    assert.doesNotMatch(css, /\/\* space \*\//);
+    assert.doesNotMatch(css, /\/\* radius \*\//);
+    assert.doesNotMatch(css, /\/\* font \*\//);
+    assert.doesNotMatch(css, /\/\* border \*\//);
+    assert.doesNotMatch(css, /\/\* focus \*\//);
+    assert.doesNotMatch(css, /\/\* motion \*\//);
+    assert.doesNotMatch(css, /--color-secondary:/);
+
+    // Verify CLI --no-prune and --source-dir flags
+    const noPruneCssOut = path.join(tmpDir, 'unpruned.css');
+    execFileSync(
+      process.execPath,
+      [BUILD_SCRIPT, '--no-prune', '--css-out', noPruneCssOut, '--docs-out', path.join(tmpDir, 'docs.md')],
+      { encoding: 'utf8' },
+    );
+    const unprunedContent = fs.readFileSync(noPruneCssOut, 'utf8');
+    assert.equal((unprunedContent.match(/^\s*--[a-z0-9-]+:/gm) ?? []).length, tokenMap.size);
+
+    const customPrunedCssOut = path.join(tmpDir, 'pruned.css');
+    fs.rmSync(cssOutPath);
+    execFileSync(
+      process.execPath,
+      [
+        BUILD_SCRIPT,
+        '--source-dir',
+        srcDir,
+        '--css-out',
+        customPrunedCssOut,
+        '--docs-out',
+        path.join(tmpDir, 'docs2.md'),
+      ],
+      { encoding: 'utf8' },
+    );
+    const customPrunedContent = fs.readFileSync(customPrunedCssOut, 'utf8');
+    assert.equal((customPrunedContent.match(/^\s*--[a-z0-9-]+:/gm) ?? []).length, 4);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('metric-adjusted fallback @font-face rules and token stacks guard against font-swap CLS', () => {
   const fontsCss = fs.readFileSync(path.join(ROOT, 'src/styles/fonts.css'), 'utf8');
   const faceBlocks = [...fontsCss.matchAll(/@font-face\s*\{([\s\S]*?)\}/g)].map((m) => m[1]);
