@@ -4,6 +4,7 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import ActionGroup from '../../components/ActionGroup.astro';
 import Button from '../../components/Button.astro';
 import Card from '../../components/Card.astro';
 import '../../styles/islands.css';
@@ -51,11 +52,11 @@ const alternates = { en: '/', es: '/es/' };
           W3C DTCG, fuentes variables autoalojadas y contraste WCAG 2.2 AA
           verificado en cada compilación.
         </p>
-        <div class="qs-hero__actions">
-          <Button variant="primary" href={getGamesIndexPath('es')}>Explorar Catálogo</Button>
-          <Button variant="secondary" href={getPressPath('es')}>Kit de Prensa y Claves</Button>
-          <Button variant="tertiary" href={getNewsIndexPath('es')}>Noticias y Devlogs</Button>
-        </div>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href={getGamesIndexPath('es')}>Explorar Catálogo</Button>
+          <Button slot="secondary" variant="secondary" href={getPressPath('es')}>Kit de Prensa y Claves</Button>
+          <Button slot="tertiary" variant="tertiary" href={getNewsIndexPath('es')}>Noticias y Devlogs</Button>
+        </ActionGroup>
       </div>
     </section>
 
@@ -86,14 +87,14 @@ const alternates = { en: '/', es: '/es/' };
                 </span>
                 <h3>{game.data.title}</h3>
                 <p>{game.data.summary}</p>
-                <div class="qs-card__actions">
-                  <Button variant="secondary" href={getGameDetailPath('es', game.data.slugKey)}>
+                <ActionGroup context="card">
+                  <Button slot="secondary" variant="secondary" href={getGameDetailPath('es', game.data.slugKey)}>
                     Ver Proyecto
                   </Button>
-                  <Button variant="tertiary" href={getPressPath('es')}>
+                  <Button slot="tertiary" variant="tertiary" href={getPressPath('es')}>
                     Prensa
                   </Button>
-                </div>
+                </ActionGroup>
               </Card>
             ))
           }
@@ -117,11 +118,11 @@ const alternates = { en: '/', es: '/es/' };
                 </span>
                 <h3>{article.data.title}</h3>
                 <p>{article.data.excerpt}</p>
-                <div class="qs-card__actions">
-                  <Button variant="secondary" href={getNewsDetailPath('es', article.data.slugKey)}>
+                <ActionGroup context="card">
+                  <Button slot="secondary" variant="secondary" href={getNewsDetailPath('es', article.data.slugKey)}>
                     Leer Artículo
                   </Button>
-                </div>
+                </ActionGroup>
               </Card>
             ))
           }
@@ -184,12 +185,6 @@ const alternates = { en: '/', es: '/es/' };
     color: var(--color-on-surface-variant);
   }
 
-  .qs-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
   .qs-section {
     padding-block: var(--space-12);
   }
@@ -224,14 +219,5 @@ const alternates = { en: '/', es: '/es/' };
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-  }
-
-  .qs-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: auto;
-    padding-top: var(--space-2);
   }
 </style>

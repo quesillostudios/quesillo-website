@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionGroup from '../components/ActionGroup.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import Input from '../components/Input.astro';
@@ -62,11 +63,11 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
           W3C DTCG token pipeline, self-hosted variable typography, and WCAG 2.2 AA
           contrast enforcement.
         </p>
-        <div class="qs-hero__actions">
-          <Button variant="primary" href={getGamesIndexPath('en')}>Explore Games Catalog</Button>
-          <Button variant="secondary" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
-          <Button variant="tertiary" href={getNewsIndexPath('en')}>Studio Devlogs</Button>
-        </div>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href={getGamesIndexPath('en')}>Explore Games Catalog</Button>
+          <Button slot="secondary" variant="secondary" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
+          <Button slot="tertiary" variant="tertiary" href={getNewsIndexPath('en')}>Studio Devlogs</Button>
+        </ActionGroup>
       </div>
     </section>
 
@@ -97,14 +98,14 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
                 </span>
                 <h3>{game.data.title}</h3>
                 <p>{game.data.summary}</p>
-                <div class="qs-card__actions">
-                  <Button variant="secondary" href={getGameDetailPath('en', game.data.slugKey)}>
+                <ActionGroup context="card">
+                  <Button slot="secondary" variant="secondary" href={getGameDetailPath('en', game.data.slugKey)}>
                     Inspect Project
                   </Button>
-                  <Button variant="tertiary" href={getPressPath('en')}>
+                  <Button slot="tertiary" variant="tertiary" href={getPressPath('en')}>
                     Press Kit
                   </Button>
-                </div>
+                </ActionGroup>
               </Card>
             ))
           }
@@ -128,11 +129,11 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
                 </span>
                 <h3>{article.data.title}</h3>
                 <p>{article.data.excerpt}</p>
-                <div class="qs-card__actions">
-                  <Button variant="secondary" href={getNewsDetailPath('en', article.data.slugKey)}>
+                <ActionGroup context="card">
+                  <Button slot="secondary" variant="secondary" href={getNewsDetailPath('en', article.data.slugKey)}>
                     Read Devlog
                   </Button>
-                </div>
+                </ActionGroup>
               </Card>
             ))
           }
@@ -186,9 +187,9 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
             control uses our WCAG 2.2 SC 1.4.11 compliant interactive border
             token and solid 2px keyboard focus ring.
           </p>
-          <div class="qs-hero__actions">
-            <Button variant="primary" href={getPressPath('en')}>Open Press Inquiry Form</Button>
-          </div>
+          <ActionGroup context="hero">
+            <Button slot="primary" variant="primary" href={getPressPath('en')}>Open Press Inquiry Form</Button>
+          </ActionGroup>
         </div>
 
         <Card surface="high" class="qs-contact__form-card">
@@ -216,16 +217,19 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
               inquiries use the edge-protected Press Kit page, or use the direct
               dispatch link below.
             </p>
-            <div class="qs-form__actions">
+            <ActionGroup context="form">
               <Button
+                slot="primary"
                 variant="primary"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
               </Button>
-              <Button variant="secondary" type="submit" disabled>Signup Unavailable</Button>
-              <Button variant="tertiary" type="reset">Clear Form</Button>
-            </div>
+              <Button slot="tertiary" variant="tertiary" type="reset">Clear Form</Button>
+              <Button slot="disabled-status" variant="secondary" type="submit" disabled>
+                Signup Unavailable
+              </Button>
+            </ActionGroup>
           </form>
         </Card>
       </div>
@@ -293,6 +297,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
+    border: 1px solid var(--component-card-border);
     background-color: var(--component-brand-mark-bg);
     color: var(--component-brand-mark-fg);
     font-size: var(--font-size-body-md);
@@ -403,13 +408,6 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
     color: var(--color-on-surface-variant);
   }
 
-  .qs-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
   .qs-section {
     padding-block: var(--space-12);
   }
@@ -430,15 +428,6 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-6);
-  }
-
-  .qs-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: auto;
-    padding-top: var(--space-2);
   }
 
   .qs-metrics {
@@ -488,14 +477,6 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
     font-size: var(--font-size-body-sm);
     line-height: var(--font-line-height-body-sm);
     color: var(--color-on-surface-variant);
-  }
-
-  .qs-form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
   }
 
   .qs-footer {
