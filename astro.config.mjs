@@ -5,6 +5,6 @@ export default defineConfig({
   base: '/quesillo-website',
   output: 'static',
   build: {
-    inlineStylesheets: 'never',
+    inlineStylesheets: 'always',
   },
 });
