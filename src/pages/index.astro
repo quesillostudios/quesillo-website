@@ -64,8 +64,8 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href={getGamesIndexPath('en')}>Explore Games Catalog</Button>
-          <Button variant="accent" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
-          <Button variant="secondary" href={getNewsIndexPath('en')}>Studio Devlogs</Button>
+          <Button variant="secondary" href={getPressPath('en')}>Press Kit &amp; Review Keys</Button>
+          <Button variant="tertiary" href={getNewsIndexPath('en')}>Studio Devlogs</Button>
         </div>
       </div>
     </section>
@@ -98,7 +98,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
                 <h3>{game.data.title}</h3>
                 <p>{game.data.summary}</p>
                 <div class="qs-card__actions">
-                  <Button variant="primary" href={getGameDetailPath('en', game.data.slugKey)}>
+                  <Button variant="secondary" href={getGameDetailPath('en', game.data.slugKey)}>
                     Inspect Project
                   </Button>
                   <Button variant="tertiary" href={getPressPath('en')}>
@@ -155,9 +155,9 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
           </Card>
 
           <Card surface="low">
-            <span class="qs-metric__label">Accent CTA Contrast</span>
-            <p class="qs-metric__value">7.42 : 1</p>
-            <p>Deep terracotta emphasis fill with crisp light-slate label.</p>
+            <span class="qs-metric__label">Secondary CTA Contrast</span>
+            <p class="qs-metric__value">13.25 : 1</p>
+            <p>Elevated deep-blue secondary fill with crisp light-slate label (WCAG SC 1.4.3).</p>
           </Card>
 
           <Card surface="low">
@@ -217,14 +217,14 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
               dispatch link below.
             </p>
             <div class="qs-form__actions">
-              <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="accent"
+                variant="primary"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
               </Button>
-              <Button variant="secondary" type="reset">Clear Form</Button>
+              <Button variant="secondary" type="submit" disabled>Signup Unavailable</Button>
+              <Button variant="tertiary" type="reset">Clear Form</Button>
             </div>
           </form>
         </Card>
@@ -406,6 +406,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
   .qs-hero__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
   }
 
@@ -492,6 +493,7 @@ const latestNews = (await getCollection('news', ({ data }) => data.locale === 'e
   .qs-form__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
     padding-top: var(--space-2);
   }

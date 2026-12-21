@@ -53,8 +53,8 @@ const alternates = { en: '/', es: '/es/' };
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href={getGamesIndexPath('es')}>Explorar Catálogo</Button>
-          <Button variant="accent" href={getPressPath('es')}>Kit de Prensa y Claves</Button>
-          <Button variant="secondary" href={getNewsIndexPath('es')}>Noticias y Devlogs</Button>
+          <Button variant="secondary" href={getPressPath('es')}>Kit de Prensa y Claves</Button>
+          <Button variant="tertiary" href={getNewsIndexPath('es')}>Noticias y Devlogs</Button>
         </div>
       </div>
     </section>
@@ -87,7 +87,7 @@ const alternates = { en: '/', es: '/es/' };
                 <h3>{game.data.title}</h3>
                 <p>{game.data.summary}</p>
                 <div class="qs-card__actions">
-                  <Button variant="primary" href={getGameDetailPath('es', game.data.slugKey)}>
+                  <Button variant="secondary" href={getGameDetailPath('es', game.data.slugKey)}>
                     Ver Proyecto
                   </Button>
                   <Button variant="tertiary" href={getPressPath('es')}>
