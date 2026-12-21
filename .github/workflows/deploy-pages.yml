@@ -33,6 +33,9 @@ jobs:
       - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
         run: npm run tokens:lint
 
+      - name: Type check Astro and Content Collections
+        run: npm run typecheck
+
       - name: Run unit tests
         run: npm test
 

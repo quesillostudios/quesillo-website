@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import { buildOrganizationJsonLd } from '../../lib/seo';
+import { formatDate, withBase } from '../../lib/urls';
+
+const posts = (await getCollection('news'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const orgJsonLd = buildOrganizationJsonLd(Astro.site);
+---
+
+<BaseLayout
+  title="News & Devlogs — Quesillo Studios"
+  description="Read development logs, engineering notes, and studio announcements from Quesillo Studios."
+  canonicalPath="/news/"
+  jsonLd={orgJsonLd}
+>
+  <SiteHeader current="news" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section class="qs-page-hero">
+      <div class="qs-container">
+        <span class="qs-kicker">News &amp; Devlogs</span>
+        <h1>Field notes from building games in the open.</h1>
+        <p class="qs-page-hero__lead">
+          Release milestones, design breakdowns, and engineering posts authored as typed Markdown
+          entries and validated in CI.
+        </p>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="news-list-heading">
+      <div class="qs-container">
+        <h2 id="news-list-heading" class="qs-sr-only">Published Devlogs and Announcements</h2>
+        <div class="qs-news-grid">
+          {
+            posts.map((post, index) => (
+              <Card interactive>
+                <div class="qs-card__media">
+                  <Picture
+                    src={post.data.heroImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800]}
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    alt={post.data.heroAlt}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                    decoding="async"
+                    class="qs-card__img"
+                  />
+                </div>
+                <span class="qs-kicker">
+                  {post.data.category} · {formatDate(post.data.pubDate)}
+                </span>
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <ul class="qs-tags" aria-label="Article tags">
+                  {post.data.tags.map((tag) => <li class="qs-tag">{tag}</li>)}
+                </ul>
+                <div class="qs-card__actions">
+                  <Button variant="primary" href={withBase(`/news/${post.id}/`)}>
+                    Read Devlog
+                  </Button>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-page-hero .qs-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .qs-page-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-card__media {
+    overflow: hidden;
+    border-radius: var(--radius-default);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .qs-tag {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-interactive);
+  }
+
+  .qs-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .qs-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,348 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import Link from '../../components/Link.astro';
+import { buildVideoGameJsonLd } from '../../lib/seo';
+import { formatDate, toAbsoluteUrl, withBase } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({
+    params: { slug: game.id },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+
+const canonicalPath = `/games/${game.id}/`;
+const absoluteUrl = toAbsoluteUrl(canonicalPath, Astro.site);
+const ogImageUrl = toAbsoluteUrl(game.data.coverImage.src, Astro.site);
+
+const videoGameJsonLd = buildVideoGameJsonLd({
+  title: game.data.title,
+  description: game.data.description,
+  genre: game.data.genre,
+  platforms: game.data.platforms,
+  releaseDate: game.data.releaseDate,
+  url: absoluteUrl,
+  imageUrl: ogImageUrl,
+  storeUrl: game.data.storeUrl,
+});
+---
+
+<BaseLayout
+  title={`${game.data.title} — Quesillo Studios`}
+  description={game.data.description}
+  canonicalPath={canonicalPath}
+  ogImage={game.data.coverImage.src}
+  ogImageAlt={game.data.coverAlt}
+  jsonLd={videoGameJsonLd}
+>
+  <SiteHeader current="games" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <article class="qs-game-article">
+      <header class="qs-container qs-game-hero">
+        <nav aria-label="Breadcrumb" class="qs-breadcrumb">
+          <Link href={withBase('/games/')}>← Back to Games</Link>
+        </nav>
+
+        <span class="qs-kicker">
+          {game.data.genre} · {game.data.status}
+        </span>
+        <h1>{game.data.title}</h1>
+        <p class="qs-game-hero__lead">{game.data.tagline}</p>
+
+        <div class="qs-game-hero__actions">
+          {game.data.storeUrl && (
+            <Button variant="primary" href={game.data.storeUrl}>
+              Visit Store Page
+            </Button>
+          )}
+          {game.data.discordUrl && (
+            <Button variant="cobalt" href={game.data.discordUrl}>
+              Join Community Discord
+            </Button>
+          )}
+          {game.data.repoUrl && (
+            <Button variant="secondary" href={game.data.repoUrl}>
+              View on GitHub
+            </Button>
+          )}
+        </div>
+
+        <div class="qs-game-hero__media">
+          <Picture
+            src={game.data.coverImage}
+            formats={['avif', 'webp']}
+            widths={[480, 960, 1440]}
+            sizes="(max-width: 768px) 100vw, 1152px"
+            alt={game.data.coverAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="qs-game-hero__img"
+          />
+        </div>
+      </header>
+
+      <section class="qs-section qs-section--tonal" aria-labelledby="facts-heading">
+        <div class="qs-container qs-details-layout">
+          <div class="qs-prose">
+            <Content />
+          </div>
+
+          <aside class="qs-sidebar" aria-labelledby="facts-heading">
+            <Card surface="high">
+              <h2 id="facts-heading" class="qs-sidebar__title">Project Facts</h2>
+              <dl class="qs-facts">
+                <div>
+                  <dt>Status</dt>
+                  <dd>{game.data.status}</dd>
+                </div>
+                <div>
+                  <dt>Genre</dt>
+                  <dd>{game.data.genre}</dd>
+                </div>
+                <div>
+                  <dt>Milestone Date</dt>
+                  <dd>{formatDate(game.data.releaseDate)}</dd>
+                </div>
+                <div>
+                  <dt>Platforms</dt>
+                  <dd>{game.data.platforms.join(', ')}</dd>
+                </div>
+              </dl>
+
+              <h3 class="qs-sidebar__subtitle">Key Highlights</h3>
+              <ul class="qs-highlights">
+                {game.data.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            </Card>
+          </aside>
+        </div>
+      </section>
+
+      {
+        game.data.screenshots.length > 0 && (
+          <section class="qs-section" aria-labelledby="gallery-heading">
+            <div class="qs-container">
+              <div class="qs-section__header">
+                <span class="qs-kicker">Media Gallery</span>
+                <h2 id="gallery-heading">Screenshots &amp; Visuals</h2>
+              </div>
+              <div class="qs-gallery">
+                {game.data.screenshots.map((shot) => (
+                  <figure class="qs-shot">
+                    <Picture
+                      src={shot.image}
+                      formats={['avif', 'webp']}
+                      widths={[480, 960]}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      alt={shot.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="qs-shot__img"
+                    />
+                    <figcaption class="qs-shot__caption">{shot.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-game-article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-game-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-game-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    max-width: 46rem;
+  }
+
+  .qs-game-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .qs-game-hero__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-ambient);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-game-hero__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .qs-details-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .qs-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-prose :global(h2),
+  .qs-prose :global(h3) {
+    margin-top: var(--space-3);
+  }
+
+  .qs-prose :global(ul),
+  .qs-prose :global(ol) {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-prose :global(a) {
+    color: var(--component-link-fg);
+  }
+
+  .qs-sidebar__title {
+    font-size: var(--font-size-headline-md);
+  }
+
+  .qs-sidebar__subtitle {
+    font-size: var(--font-size-headline-sm);
+    margin-top: var(--space-2);
+  }
+
+  .qs-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .qs-facts dt {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-facts dd {
+    margin: 0;
+    color: var(--color-on-surface);
+  }
+
+  .qs-highlights {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    background-color: var(--color-surface-container-low);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .qs-shot__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-default);
+  }
+
+  .qs-shot__caption {
+    font-size: var(--font-size-body-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

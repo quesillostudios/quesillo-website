@@ -1,0 +1,221 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Link from '../../components/Link.astro';
+import { buildArticleJsonLd } from '../../lib/seo';
+import { formatDate, toAbsoluteUrl, withBase } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('news')).filter((entry) => !entry.data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const canonicalPath = `/news/${post.id}/`;
+const absoluteUrl = toAbsoluteUrl(canonicalPath, Astro.site);
+const ogImageUrl = toAbsoluteUrl(post.data.heroImage.src, Astro.site);
+
+const articleJsonLd = buildArticleJsonLd({
+  title: post.data.title,
+  description: post.data.description,
+  author: post.data.author,
+  pubDate: post.data.pubDate,
+  updatedDate: post.data.updatedDate,
+  url: absoluteUrl,
+  imageUrl: ogImageUrl,
+  tags: post.data.tags,
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} — Quesillo Studios`}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={post.data.heroImage.src}
+  ogImageAlt={post.data.heroAlt}
+  publishedTime={post.data.pubDate.toISOString()}
+  jsonLd={articleJsonLd}
+>
+  <SiteHeader current="news" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <article class="qs-article">
+      <header class="qs-container qs-article__header">
+        <nav aria-label="Breadcrumb">
+          <Link href={withBase('/news/')}>← Back to News &amp; Devlogs</Link>
+        </nav>
+
+        <span class="qs-kicker">
+          {post.data.category} · <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time> · By {post.data.author}
+        </span>
+        <h1>{post.data.title}</h1>
+        <p class="qs-article__lead">{post.data.description}</p>
+
+        <ul class="qs-tags" aria-label="Article tags">
+          {post.data.tags.map((tag) => <li class="qs-tag">{tag}</li>)}
+        </ul>
+
+        <div class="qs-article__media">
+          <Picture
+            src={post.data.heroImage}
+            formats={['avif', 'webp']}
+            widths={[480, 960, 1440]}
+            sizes="(max-width: 768px) 100vw, 960px"
+            alt={post.data.heroAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="qs-article__img"
+          />
+        </div>
+      </header>
+
+      <div class="qs-container qs-article__body">
+        <div class="qs-prose">
+          <Content />
+        </div>
+
+        <footer class="qs-article__footer">
+          {post.data.relatedGame && (
+            <Button variant="primary" href={withBase(`/games/${post.data.relatedGame}/`)}>
+              View Related Project
+            </Button>
+          )}
+          <Button variant="secondary" href={withBase('/news/')}>
+            More Devlogs
+          </Button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 56rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-article__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-article__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+  }
+
+  .qs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .qs-tag {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-interactive);
+  }
+
+  .qs-article__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-ambient);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-article__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-article__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .qs-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-prose :global(h2),
+  .qs-prose :global(h3) {
+    margin-top: var(--space-3);
+  }
+
+  .qs-prose :global(ul),
+  .qs-prose :global(ol) {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-prose :global(a) {
+    color: var(--component-link-fg);
+  }
+
+  .qs-article__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-interactive);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

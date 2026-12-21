@@ -29,14 +29,21 @@ jobs:
       - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
         run: npm run tokens:lint
 
-      - name: Run unit tests
+      - name: Type check Astro and Content Collections
+        run: npm run typecheck
+
+      - name: Run unit and static build tests
         run: npm test
 
       - name: Build static Astro site
         run: npm run build
 
-      - name: Verify self-hosted fonts and zero external font CDNs
+      - name: Verify self-hosted fonts, zero legacy scripts, and zero external font CDNs
         run: |
           test -n "$(find dist -name '*outfit*latin*.woff2')"
           test -n "$(find dist -name '*inter*latin*.woff2')"
           ! grep -rnE 'fonts\.googleapis\.com|fonts\.gstatic\.com' dist/
+          ! grep -rniE '<(script|link|video|source)[^>]*(jquery|semantic|gsap|\.mp4)' dist/
+
+      - name: Run Lighthouse CI budgets
+        run: npm run lhci

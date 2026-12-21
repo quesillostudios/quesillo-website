@@ -1,0 +1,143 @@
+---
+import Link from './Link.astro';
+import { withBase } from '../lib/urls';
+
+export interface Props {
+  current?: 'home' | 'games' | 'news' | 'press';
+}
+
+const { current } = Astro.props;
+
+const navItems = [
+  { key: 'games', label: 'Games', href: withBase('/games/') },
+  { key: 'news', label: 'News', href: withBase('/news/') },
+  { key: 'press', label: 'Press Kit', href: withBase('/press/') },
+  { key: 'contact', label: 'Contact', href: `${withBase('/')}#contact` },
+] as const;
+---
+
+<header class="qs-nav-wrap">
+  <nav class="qs-nav" aria-label="Primary navigation">
+    <a class="qs-brand" href={withBase('/')} aria-current={current === 'home' ? 'page' : undefined}>
+      <span class="qs-brand__mark" aria-hidden="true">Q</span>
+      <span class="qs-brand__name">Quesillo Studios</span>
+    </a>
+    <ul class="qs-nav__links">
+      {
+        navItems.map((item) => (
+          <li>
+            <Link
+              href={item.href}
+              class={current === item.key ? 'qs-nav__link--active' : undefined}
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .qs-nav-wrap {
+    position: sticky;
+    top: var(--space-4);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .qs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 72rem;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-surface-container-low) 88%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .qs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-on-surface);
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-headline-sm);
+    letter-spacing: var(--font-letter-spacing-tight);
+    border-radius: var(--radius-sm);
+  }
+
+  .qs-brand__mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-default);
+    background-color: var(--component-cta-cobalt-bg);
+    color: var(--component-cta-cobalt-fg);
+    font-size: var(--font-size-body-md);
+  }
+
+  .qs-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .qs-nav__links :global(.qs-nav__link--active) {
+    color: var(--color-on-surface);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .qs-nav {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-3);
+    }
+
+    .qs-brand {
+      font-size: var(--font-size-body-md);
+    }
+
+    .qs-nav__links {
+      gap: var(--space-4);
+      font-size: var(--font-size-body-sm);
+    }
+  }
+
+  @media (max-height: 400px) {
+    .qs-nav-wrap {
+      position: static;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .qs-nav {
+      border: 1px solid ButtonText;
+    }
+
+    .qs-brand__mark {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+    }
+  }
+</style>

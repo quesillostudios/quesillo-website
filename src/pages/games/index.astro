@@ -1,0 +1,227 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import { buildOrganizationJsonLd } from '../../lib/seo';
+import { formatDate, withBase } from '../../lib/urls';
+
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const orgJsonLd = buildOrganizationJsonLd(Astro.site);
+---
+
+<BaseLayout
+  title="Games & Projects — Quesillo Studios"
+  description="Browse official Quesillo Studios titles and open-source tools including Punchball Street, QuesilloQuest, and Corozo Toolkit."
+  canonicalPath="/games/"
+  jsonLd={orgJsonLd}
+>
+  <SiteHeader current="games" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section class="qs-page-hero">
+      <div class="qs-container">
+        <span class="qs-kicker">Games &amp; Open Tools Catalog</span>
+        <h1>Projects built to learn, teach, and play.</h1>
+        <p class="qs-page-hero__lead">
+          Every title and toolkit entry is validated through typed Astro Content Collections and
+          delivered with optimized AVIF and WebP artwork.
+        </p>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="catalog-heading">
+      <div class="qs-container">
+        <h2 id="catalog-heading" class="qs-sr-only">All Games and Projects</h2>
+        <div class="qs-catalog-grid">
+          {
+            games.map((game, index) => (
+              <Card interactive>
+                <div class="qs-card__media">
+                  <Picture
+                    src={game.data.coverImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    alt={game.data.coverAlt}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                    decoding="async"
+                    class="qs-card__img"
+                  />
+                </div>
+                <div class="qs-meta-row">
+                  <span class="qs-kicker">{game.data.genre}</span>
+                  <span class="qs-badge">{game.data.status}</span>
+                </div>
+                <h3>{game.data.title}</h3>
+                <p>{game.data.description}</p>
+                <dl class="qs-facts-inline">
+                  <div>
+                    <dt>Platforms</dt>
+                    <dd>{game.data.platforms.join(', ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Milestone</dt>
+                    <dd>{formatDate(game.data.releaseDate)}</dd>
+                  </div>
+                </dl>
+                <div class="qs-card__actions">
+                  <Button variant="primary" href={withBase(`/games/${game.id}/`)}>
+                    Open Game Page
+                  </Button>
+                  {game.data.storeUrl && (
+                    <Button variant="cobalt" href={game.data.storeUrl}>
+                      Store
+                    </Button>
+                  )}
+                  {game.data.repoUrl && (
+                    <Button variant="secondary" href={game.data.repoUrl}>
+                      GitHub
+                    </Button>
+                  )}
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-page-hero .qs-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .qs-page-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-card__media {
+    overflow: hidden;
+    border-radius: var(--radius-default);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .qs-badge {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-on-surface);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-interactive);
+  }
+
+  .qs-facts-inline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding-top: var(--space-2);
+  }
+
+  .qs-facts-inline dt {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-facts-inline dd {
+    margin: 0;
+    font-size: var(--font-size-body-sm);
+    color: var(--color-on-surface);
+  }
+
+  .qs-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .qs-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

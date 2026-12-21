@@ -1,21 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import Input from '../components/Input.astro';
 import Link from '../components/Link.astro';
+import { buildOrganizationJsonLd } from '../lib/seo';
+import { formatDate, withBase } from '../lib/urls';
+
+const games = (await getCollection('games'))
+  .filter((entry) => entry.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const latestNews = (await getCollection('news'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+
+const orgJsonLd = buildOrganizationJsonLd(Astro.site);
 ---
 
-<BaseLayout title="Quesillo Studios — Cobalt Kinetic">
+<BaseLayout
+  title="Quesillo Studios — Indie Games, Open Tools & Devlogs"
+  description="Official website of Quesillo Studios. Explore Punchball Street, QuesilloQuest, Corozo Toolkit, studio devlogs, and press kit."
+  canonicalPath="/"
+  jsonLd={orgJsonLd}
+>
   <header class="qs-nav-wrap">
     <nav class="qs-nav" aria-label="Primary navigation">
-      <a class="qs-brand" href="#top">
+      <a class="qs-brand" href="#top" aria-current="page">
         <span class="qs-brand__mark" aria-hidden="true">Q</span>
         <span class="qs-brand__name">Quesillo Studios</span>
       </a>
       <ul class="qs-nav__links">
-        <li><Link href="#games">Games</Link></li>
-        <li><Link href="#craft">Design System</Link></li>
+        <li><Link href={withBase('/games/')}>Games</Link></li>
+        <li><Link href={withBase('/news/')}>News</Link></li>
+        <li><Link href={withBase('/press/')}>Press Kit</Link></li>
         <li><Link href="#contact">Contact</Link></li>
       </ul>
     </nav>
@@ -23,21 +44,19 @@ import Link from '../components/Link.astro';
 
   <main id="main-content" class="qs-main" tabindex="-1">
     <section id="top" class="qs-hero">
-      <div class="qs-hero__eyebrow">Luminous Precision · Cobalt Kinetic</div>
+      <div class="qs-hero__eyebrow">Quesillo Studios · Learn · Teach · Produce Videogames</div>
       <h1 class="qs-hero__title">
-        Editorial worlds engineered for tactile play.
+        Indie games and open tools crafted for tactile play.
       </h1>
       <div class="qs-hero__body-row">
         <p class="qs-hero__lead">
-          Quesillo Studios crafts responsive indie games and interactive web
-          experiences powered by a single-source W3C DTCG token pipeline,
-          self-hosted variable typography, and build-time WCAG 2.2 AA contrast
-          enforcement.
+          Quesillo Studios is an independent studio building arcade and adventure games like
+          Punchball Street and QuesilloQuest alongside open-source utilities in Corozo Toolkit.
         </p>
         <div class="qs-hero__actions">
-          <Button variant="primary" href="#games">Play Latest Demo</Button>
-          <Button variant="cobalt" href="#contact">Press &amp; Newsletter</Button>
-          <Button variant="secondary" href="#craft">Inspect Tokens</Button>
+          <Button variant="primary" href={withBase('/games/')}>Explore Games</Button>
+          <Button variant="cobalt" href="https://discord.gg/quesillostudios">Join Discord</Button>
+          <Button variant="secondary" href={withBase('/press/')}>Press Kit</Button>
         </div>
       </div>
     </section>
@@ -46,82 +65,77 @@ import Link from '../components/Link.astro';
       <div class="qs-container">
         <div class="qs-section__header">
           <span class="qs-kicker">Featured Projects</span>
-          <h2 id="games-heading">Built on tonal depth, not visual clutter.</h2>
+          <h2 id="games-heading">Games and open-source tools from Quesillo Studios.</h2>
         </div>
 
         <div class="qs-grid">
-          <Card interactive>
-            <span class="qs-kicker">Action Platformer · 2026</span>
-            <h3>Orbital Drift</h3>
-            <p>
-              High-velocity momentum platforming across luminous dark-space
-              megastructures with zero-latency input handling.
-            </p>
-            <div class="qs-card__actions">
-              <Button variant="primary" href="#contact">Request Key</Button>
-              <Button variant="tertiary" href="#craft">Devlog</Button>
-            </div>
-          </Card>
-
-          <Card interactive>
-            <span class="qs-kicker">Tactical Puzzle · Prototype</span>
-            <h3>Glass Meridian</h3>
-            <p>
-              Refract light beams across layered architectural planes using
-              precision timing and spatial rhythm.
-            </p>
-            <div class="qs-card__actions">
-              <Button variant="cobalt" href="#contact">Join Playtest</Button>
-              <Button variant="tertiary" href="#craft">Design Notes</Button>
-            </div>
-          </Card>
-
-          <Card interactive>
-            <span class="qs-kicker">Open Architecture · Design Ops</span>
-            <h3>Cobalt Kinetic Tokens</h3>
-            <p>
-              W3C DTCG JSON compiled at build time into zero-JS static CSS
-              custom properties and audited WCAG 2.2 AA documentation tables.
-            </p>
-            <div class="qs-card__actions">
-              <Button variant="secondary" href="#craft">Read Spec</Button>
-            </div>
-          </Card>
+          {
+            games.map((game) => (
+              <Card interactive>
+                <div class="qs-card__media">
+                  <Picture
+                    src={game.data.coverImage}
+                    formats={['avif', 'webp']}
+                    widths={[480, 800]}
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                    alt={game.data.coverAlt}
+                    loading="lazy"
+                    decoding="async"
+                    class="qs-card__img"
+                  />
+                </div>
+                <span class="qs-kicker">
+                  {game.data.genre} · {game.data.status}
+                </span>
+                <h3>{game.data.title}</h3>
+                <p>{game.data.description}</p>
+                <div class="qs-card__actions">
+                  <Button variant="primary" href={withBase(`/games/${game.id}/`)}>
+                    View Project
+                  </Button>
+                  {game.data.storeUrl ? (
+                    <Button variant="tertiary" href={game.data.storeUrl}>
+                      Store Page
+                    </Button>
+                  ) : game.data.repoUrl ? (
+                    <Button variant="tertiary" href={game.data.repoUrl}>
+                      GitHub
+                    </Button>
+                  ) : null}
+                </div>
+              </Card>
+            ))
+          }
         </div>
       </div>
     </section>
 
-    <section id="craft" class="qs-section" aria-labelledby="craft-heading">
+    <section id="news" class="qs-section" aria-labelledby="news-heading">
       <div class="qs-container">
         <div class="qs-section__header">
-          <span class="qs-kicker">Accessibility Guardrails</span>
-          <h2 id="craft-heading">Verified contrast baked into every build.</h2>
+          <span class="qs-kicker">Latest Devlogs &amp; Studio News</span>
+          <h2 id="news-heading">Updates from the workshop.</h2>
         </div>
 
         <div class="qs-metrics">
-          <Card surface="low">
-            <span class="qs-metric__label">Primary CTA Contrast</span>
-            <p class="qs-metric__value">7.72 : 1</p>
-            <p>Solid primary surface with deep cobalt text (WCAG SC 1.4.3 / G18).</p>
-          </Card>
+          {
+            latestNews.map((post) => (
+              <Card surface="low" interactive>
+                <span class="qs-metric__label">
+                  {post.data.category} · {formatDate(post.data.pubDate)}
+                </span>
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <div class="qs-card__actions">
+                  <Link href={withBase(`/news/${post.id}/`)}>Read article</Link>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
 
-          <Card surface="low">
-            <span class="qs-metric__label">Cobalt CTA Contrast</span>
-            <p class="qs-metric__value">5.59 : 1</p>
-            <p>Solid high-emphasis cobalt fill with primary-fixed label.</p>
-          </Card>
-
-          <Card surface="low">
-            <span class="qs-metric__label">Interactive Borders</span>
-            <p class="qs-metric__value">3.60–4.66 : 1</p>
-            <p>Dedicated border.interactive token clears SC 1.4.11 on every dark tier.</p>
-          </Card>
-
-          <Card surface="low">
-            <span class="qs-metric__label">Focus Indicator</span>
-            <p class="qs-metric__value">10.88 : 1</p>
-            <p>Solid 2px focus ring with forced-colors Highlight fallback (SC 2.4.7).</p>
-          </Card>
+        <div class="qs-section__footer">
+          <Button variant="secondary" href={withBase('/news/')}>All News &amp; Devlogs</Button>
         </div>
       </div>
     </section>
@@ -132,9 +146,9 @@ import Link from '../components/Link.astro';
           <span class="qs-kicker">Dispatch &amp; Press Kit</span>
           <h2 id="contact-heading">Stay in the loop with Quesillo Studios.</h2>
           <p>
-            Subscribe for playtest invitations, release milestones, and press
-            assets. Every form control uses the WCAG 2.2 SC 1.4.11 compliant
-            interactive border token and a solid 2px keyboard focus ring.
+            Looking for playtest announcements, press builds, or official studio logos?
+            Visit our <Link href={withBase('/press/')}>Press Kit</Link>, join the community on
+            <Link href="https://discord.gg/quesillostudios" external>Discord</Link>, or email us directly.
           </p>
         </div>
 
@@ -167,9 +181,9 @@ import Link from '../components/Link.astro';
               <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
                 variant="cobalt"
-                href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
+                href="mailto:press@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
-                Email Dispatch
+                Email Studio
               </Button>
               <Button variant="secondary" type="reset">Clear Form</Button>
             </div>
@@ -181,8 +195,13 @@ import Link from '../components/Link.astro';
 
   <footer class="qs-footer">
     <div class="qs-container qs-footer__inner">
-      <p>Quesillo Studios · Self-hosted Outfit &amp; Inter variable WOFF2 · Zero runtime JS</p>
-      <Link href="#top">Back to top</Link>
+      <p>Quesillo Studios · Learn, teach, and produce videogames · Zero runtime JS</p>
+      <div class="qs-footer__links">
+        <Link href={withBase('/games/')}>Games</Link>
+        <Link href={withBase('/news/')}>News</Link>
+        <Link href={withBase('/press/')}>Press Kit</Link>
+        <Link href="#top">Back to top</Link>
+      </div>
     </div>
   </footer>
 </BaseLayout>
@@ -323,10 +342,28 @@ import Link from '../components/Link.astro';
     max-width: 42rem;
   }
 
+  .qs-section__footer {
+    margin-top: var(--space-8);
+  }
+
   .qs-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-6);
+  }
+
+  .qs-card__media {
+    overflow: hidden;
+    border-radius: var(--radius-default);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   .qs-card__actions {
@@ -350,14 +387,6 @@ import Link from '../components/Link.astro';
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
-  }
-
-  .qs-metric__value {
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-headline-lg);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--font-line-height-headline-lg);
-    color: var(--color-on-surface);
   }
 
   .qs-contact {
@@ -403,6 +432,13 @@ import Link from '../components/Link.astro';
     justify-content: space-between;
     gap: var(--space-4);
     font-size: var(--font-size-body-sm);
+  }
+
+  .qs-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
   }
 
   @media (max-width: 640px) {

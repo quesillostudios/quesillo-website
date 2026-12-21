@@ -1,0 +1,292 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+import Link from '../../components/Link.astro';
+import { buildOrganizationJsonLd } from '../../lib/seo';
+import { formatDate, withBase } from '../../lib/urls';
+
+const pressEntries = await getCollection('press');
+const pressKit = pressEntries[0];
+if (!pressKit) {
+  throw new Error('Missing press kit entry in src/content/press/');
+}
+
+const { Content } = await render(pressKit);
+const games = (await getCollection('games')).sort((a, b) => a.data.order - b.data.order);
+const orgJsonLd = buildOrganizationJsonLd(Astro.site);
+---
+
+<BaseLayout
+  title={`${pressKit.data.title} — Quesillo Studios`}
+  description={pressKit.data.description}
+  canonicalPath="/press/"
+  ogImage={pressKit.data.heroImage.src}
+  ogImageAlt={pressKit.data.heroAlt}
+  jsonLd={orgJsonLd}
+>
+  <SiteHeader current="press" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section class="qs-container qs-press-hero">
+      <span class="qs-kicker">
+        Official Press Kit · Updated {formatDate(pressKit.data.lastUpdated)}
+      </span>
+      <h1>{pressKit.data.title}</h1>
+      <p class="qs-press-hero__lead">{pressKit.data.description}</p>
+
+      <div class="qs-press-hero__actions">
+        <Button
+          variant="primary"
+          href={`mailto:${pressKit.data.pressEmail}?subject=Press%20Inquiry%20%E2%80%94%20Quesillo%20Studios`}
+        >
+          Email Press Contact
+        </Button>
+        <Button variant="cobalt" href={pressKit.data.githubUrl}>
+          GitHub Organization
+        </Button>
+        <Button variant="secondary" href={pressKit.data.discordUrl}>
+          Join Discord
+        </Button>
+      </div>
+
+      <div class="qs-press-hero__media">
+        <Picture
+          src={pressKit.data.heroImage}
+          formats={['avif', 'webp']}
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 768px) 100vw, 1152px"
+          alt={pressKit.data.heroAlt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="qs-press-hero__img"
+        />
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="factsheet-heading">
+      <div class="qs-container qs-press-grid">
+        <Card surface="high">
+          <h2 id="factsheet-heading">Studio Factsheet</h2>
+          <dl class="qs-facts">
+            {
+              pressKit.data.facts.map((fact) => (
+                <div>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))
+            }
+            <div>
+              <dt>Target Platforms</dt>
+              <dd>{pressKit.data.platforms.join(', ')}</dd>
+            </div>
+          </dl>
+        </Card>
+
+        <div class="qs-prose">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section" aria-labelledby="assets-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">Downloadable Brand Assets</span>
+          <h2 id="assets-heading">Official logos, banners, and key art.</h2>
+        </div>
+
+        <div class="qs-assets-grid">
+          {
+            pressKit.data.brandAssets.map((asset) => (
+              <Card surface="low" interactive>
+                <span class="qs-kicker">{asset.format}</span>
+                <h3>{asset.name}</h3>
+                <p>{asset.description}</p>
+                <div class="qs-card__actions">
+                  <Button variant="primary" href={withBase(asset.filePath)}>
+                    Download Asset
+                  </Button>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="projects-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">Project Directory</span>
+          <h2 id="projects-heading">Games &amp; tools available for coverage.</h2>
+        </div>
+
+        <div class="qs-assets-grid">
+          {
+            games.map((game) => (
+              <Card surface="high">
+                <span class="qs-kicker">
+                  {game.data.genre} · {game.data.status}
+                </span>
+                <h3>{game.data.title}</h3>
+                <p>{game.data.tagline}</p>
+                <div class="qs-card__actions">
+                  <Link href={withBase(`/games/${game.id}/`)}>Open Project Page</Link>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-press-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-press-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    max-width: 48rem;
+  }
+
+  .qs-press-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .qs-press-hero__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-ambient);
+    background-color: var(--color-surface-container-lowest);
+  }
+
+  .qs-press-hero__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+  }
+
+  .qs-press-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .qs-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .qs-facts dt {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-facts dd {
+    margin: 0;
+    color: var(--color-on-surface);
+  }
+
+  .qs-prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-prose :global(h2),
+  .qs-prose :global(h3) {
+    margin-top: var(--space-3);
+  }
+
+  .qs-prose :global(ul) {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-assets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>
