@@ -28,8 +28,8 @@ const classes = ['qs-link', className].filter(Boolean).join(' ');
     text-decoration-thickness: 1px;
     border-radius: var(--radius-sm);
     transition:
-      color 150ms ease,
-      text-decoration-thickness 150ms ease;
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      text-decoration-thickness var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .qs-link:hover {
