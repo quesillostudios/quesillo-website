@@ -53,10 +53,10 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color 150ms ease,
-      color 150ms ease,
-      border-color 150ms ease,
-      transform 150ms ease;
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      color var(--motion-duration-fast) var(--motion-easing-standard),
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      transform var(--motion-duration-fast) var(--motion-easing-standard);
   }
 
   .qs-button:focus-visible {
