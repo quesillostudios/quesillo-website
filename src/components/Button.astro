@@ -1,7 +1,6 @@
 ---
 export interface Props {
-  /** 'cobalt' is a deprecated alias for 'accent'. */
-  variant?: 'primary' | 'accent' | 'cobalt' | 'secondary' | 'tertiary';
+  variant?: 'primary' | 'accent' | 'secondary' | 'tertiary';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
@@ -83,19 +82,16 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
     background-color: var(--color-primary-fixed-dim);
   }
 
-  .qs-button--accent,
-  .qs-button--cobalt {
-    background-color: var(--component-cta-cobalt-bg);
-    color: var(--component-cta-cobalt-fg);
+  .qs-button--accent {
+    background-color: var(--component-cta-accent-bg);
+    color: var(--component-cta-accent-fg);
   }
 
-  .qs-button--accent:hover:not(:disabled),
-  .qs-button--cobalt:hover:not(:disabled) {
-    background-color: var(--component-cta-cobalt-bg-hover);
+  .qs-button--accent:hover:not(:disabled) {
+    background-color: var(--component-cta-accent-bg-hover);
   }
 
-  .qs-button--accent:active:not(:disabled),
-  .qs-button--cobalt:active:not(:disabled) {
+  .qs-button--accent:active:not(:disabled) {
     background-color: var(--color-tertiary-container);
   }
 
