@@ -139,7 +139,7 @@ import Link from '../components/Link.astro';
         </div>
 
         <Card surface="high" class="qs-contact__form-card">
-          <form class="qs-form" method="get" action="#contact">
+          <form class="qs-form" method="post" aria-describedby="dispatch-status">
             <Input
               id="visitor-name"
               name="name"
@@ -158,9 +158,20 @@ import Link from '../components/Link.astro';
               helperText="Zero third-party trackers. Unsubscribe anytime."
               required
             />
+            <p id="dispatch-status" class="qs-form__notice" role="status">
+              Online dispatch signup is currently unavailable on this static site.
+              Use the email link below to reach Quesillo Studios directly without
+              submitting personal details through a form.
+            </p>
             <div class="qs-form__actions">
-              <Button variant="primary" type="submit">Join Dispatch</Button>
-              <Button variant="cobalt" type="reset">Clear Form</Button>
+              <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
+              <Button
+                variant="cobalt"
+                href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
+              >
+                Email Dispatch
+              </Button>
+              <Button variant="secondary" type="reset">Clear Form</Button>
             </div>
           </form>
         </Card>
@@ -366,6 +377,12 @@ import Link from '../components/Link.astro';
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+  }
+
+  .qs-form__notice {
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-height-body-sm);
+    color: var(--color-on-surface-variant);
   }
 
   .qs-form__actions {
