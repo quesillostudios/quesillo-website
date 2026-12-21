@@ -70,16 +70,16 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
                   </div>
                 </dl>
                 <div class="qs-card__actions">
-                  <Button variant="primary" href={withBase(`/games/${game.id}/`)}>
+                  <Button variant="secondary" href={withBase(`/games/${game.id}/`)}>
                     Open Game Page
                   </Button>
                   {game.data.storeUrl && (
-                    <Button variant="accent" href={game.data.storeUrl}>
+                    <Button variant="tertiary" href={game.data.storeUrl}>
                       Store
                     </Button>
                   )}
                   {game.data.repoUrl && (
-                    <Button variant="secondary" href={game.data.repoUrl}>
+                    <Button variant="tertiary" href={game.data.repoUrl}>
                       GitHub
                     </Button>
                   )}

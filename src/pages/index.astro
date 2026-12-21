@@ -55,8 +55,8 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href={withBase('/games/')}>Explore Games</Button>
-          <Button variant="accent" href="https://discord.gg/quesillostudios">Join Discord</Button>
-          <Button variant="secondary" href={withBase('/press/')}>Press Kit</Button>
+          <Button variant="secondary" href="https://discord.gg/quesillostudios">Join Discord</Button>
+          <Button variant="tertiary" href={withBase('/press/')}>Press Kit</Button>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
                 <h3>{game.data.title}</h3>
                 <p>{game.data.description}</p>
                 <div class="qs-card__actions">
-                  <Button variant="primary" href={withBase(`/games/${game.id}/`)}>
+                  <Button variant="secondary" href={withBase(`/games/${game.id}/`)}>
                     View Project
                   </Button>
                   {game.data.storeUrl ? (
@@ -127,7 +127,9 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
                 <h3>{post.data.title}</h3>
                 <p>{post.data.description}</p>
                 <div class="qs-card__actions">
-                  <Link href={withBase(`/news/${post.id}/`)}>Read article</Link>
+                  <Button variant="secondary" href={withBase(`/news/${post.id}/`)}>
+                    Read Article
+                  </Button>
                 </div>
               </Card>
             ))
@@ -178,14 +180,14 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
               submitting personal details through a form.
             </p>
             <div class="qs-form__actions">
-              <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="accent"
+                variant="primary"
                 href="mailto:press@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Studio
               </Button>
-              <Button variant="secondary" type="reset">Clear Form</Button>
+              <Button variant="secondary" type="submit" disabled>Signup Unavailable</Button>
+              <Button variant="tertiary" type="reset">Clear Form</Button>
             </div>
           </form>
         </Card>
@@ -324,6 +326,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
   .qs-hero__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
   }
 
@@ -427,6 +430,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
   .qs-form__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
     padding-top: var(--space-2);
   }

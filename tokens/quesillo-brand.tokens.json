@@ -364,43 +364,26 @@
           "$description": "Deep midnight-blue primary CTA label text (14.12:1 default, 15.95:1 hover)."
         }
       },
-      "accent": {
-        "bg": {
-          "$type": "color",
-          "$value": "{color.primaryContainer}",
-          "$description": "High-emphasis deep terracotta secondary CTA fill (#733a34)."
-        },
-        "bgHover": {
-          "$type": "color",
-          "$value": "{color.inversePrimary}",
-          "$description": "Elevated terracotta hover fill for high-emphasis secondary CTA (#8c4740)."
-        },
-        "fg": {
-          "$type": "color",
-          "$value": "{color.onPrimaryContainer}",
-          "$description": "High-contrast light-slate label text on accent CTA (7.42:1 default, 5.72:1 hover)."
-        }
-      },
       "secondary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.surfaceContainerHigh}",
-          "$description": "Secondary button surface fill."
+          "$value": "{color.surfaceContainerLow}",
+          "$description": "Elevated deep-blue secondary button surface fill (#232038)."
         },
         "bgHover": {
           "$type": "color",
           "$value": "{color.surfaceContainerHighest}",
-          "$description": "Secondary button hover fill."
+          "$description": "Secondary button hover fill (#38344e)."
         },
         "fg": {
           "$type": "color",
           "$value": "{color.onSurface}",
-          "$description": "Secondary button label color."
+          "$description": "Secondary button label color (#e9eced, 13.25:1 on #232038)."
         },
         "border": {
           "$type": "color",
           "$value": "{border.interactive}",
-          "$description": "Accessible interactive border on secondary button."
+          "$description": "Accessible interactive border on secondary button (#8a8594, 4.39:1 on #232038, 5.21:1 on #131022)."
         }
       },
       "tertiary": {
@@ -537,30 +520,6 @@
         "description": "Solid primary CTA label (#131022) on active pressed pastel-cream fill (#e0cf94)"
       },
       {
-        "id": "cta-accent-text",
-        "foreground": "{component.cta.accent.fg}",
-        "background": "{component.cta.accent.bg}",
-        "category": "text",
-        "wcag": "SC 1.4.3 / G18",
-        "description": "High-emphasis accent CTA label (#e9eced) on deep terracotta fill (#733a34)"
-      },
-      {
-        "id": "cta-accent-hover-text",
-        "foreground": "{component.cta.accent.fg}",
-        "background": "{component.cta.accent.bgHover}",
-        "category": "text",
-        "wcag": "SC 1.4.3 / G18",
-        "description": "High-emphasis accent CTA label (#e9eced) on elevated terracotta hover fill (#8c4740)"
-      },
-      {
-        "id": "cta-accent-active-text",
-        "foreground": "{component.cta.accent.fg}",
-        "background": "{color.tertiaryContainer}",
-        "category": "text",
-        "wcag": "SC 1.4.3 / G18",
-        "description": "High-emphasis accent CTA label (#e9eced) on active roasted terracotta fill (#5e2d28)"
-      },
-      {
         "id": "brand-mark-text",
         "foreground": "{component.brandMark.fg}",
         "background": "{component.brandMark.bg}",
@@ -574,7 +533,7 @@
         "background": "{component.cta.secondary.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Secondary button label (#e9eced) on surface_container_high (#2d2942)"
+        "description": "Secondary button label (#e9eced) on surface_container_low (#232038)"
       },
       {
         "id": "cta-secondary-hover-text",
@@ -593,12 +552,44 @@
         "description": "Secondary button label (#e9eced) on active surface_container (#2d2942)"
       },
       {
+        "id": "cta-secondary-border-on-surface",
+        "foreground": "{component.cta.secondary.border}",
+        "background": "{color.surface}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Secondary button interactive border (#8a8594) on canvas surface (#131022)"
+      },
+      {
+        "id": "cta-secondary-border-on-secondary-bg",
+        "foreground": "{component.cta.secondary.border}",
+        "background": "{component.cta.secondary.bg}",
+        "category": "non-text",
+        "wcag": "SC 1.4.11",
+        "description": "Secondary button interactive border (#8a8594) on secondary fill (#232038)"
+      },
+      {
         "id": "cta-tertiary-on-surface",
         "foreground": "{component.cta.tertiary.fg}",
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
         "description": "Tertiary button/link text (#76bad7) on surface (#131022)"
+      },
+      {
+        "id": "cta-tertiary-on-surface-low",
+        "foreground": "{component.cta.tertiary.fg}",
+        "background": "{color.surfaceContainerLow}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Tertiary button/link text (#76bad7) on surface_container_low (#232038)"
+      },
+      {
+        "id": "cta-tertiary-on-card",
+        "foreground": "{component.cta.tertiary.fg}",
+        "background": "{component.card.bg}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Tertiary button/link text (#76bad7) on card surface_container_high (#2d2942)"
       },
       {
         "id": "body-on-surface",
