@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - stitch/dtcg-token-pipeline-solid-cta-outfit-jm1-89a3f468-ecc7-47d1-9b49-f2bf4ccece97
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
+        run: npm run tokens:lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build static Astro site
+        run: npm run build
+
+      - name: Verify self-hosted fonts and zero external font CDNs
+        run: |
+          test -n "$(find dist -name '*outfit*latin*.woff2')"
+          test -n "$(find dist -name '*inter*latin*.woff2')"
+          ! grep -rnE 'fonts\.googleapis\.com|fonts\.gstatic\.com' dist/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
