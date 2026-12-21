@@ -230,15 +230,15 @@
     "family": {
       "$type": "fontFamily",
       "heading": {
-        "$value": "'Outfit', system-ui, -apple-system, sans-serif",
+        "$value": "'Outfit', 'Outfit Fallback', system-ui, -apple-system, sans-serif",
         "$description": "Editorial geometric heading font (self-hosted variable WOFF2)."
       },
       "body": {
-        "$value": "'Inter', system-ui, -apple-system, sans-serif",
+        "$value": "'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif",
         "$description": "Neutral legible body copy font (self-hosted variable WOFF2)."
       },
       "label": {
-        "$value": "'Inter', system-ui, -apple-system, sans-serif",
+        "$value": "'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif",
         "$description": "Technical UI label and metadata font (self-hosted variable WOFF2)."
       }
     },

@@ -7,9 +7,9 @@
 
 | Token | CSS Custom Property | Value |
 | --- | --- | --- |
-| `font.family.heading` | `--font-family-heading` | `'Outfit', system-ui, -apple-system, sans-serif` |
-| `font.family.body` | `--font-family-body` | `'Inter', system-ui, -apple-system, sans-serif` |
-| `font.family.label` | `--font-family-label` | `'Inter', system-ui, -apple-system, sans-serif` |
+| `font.family.heading` | `--font-family-heading` | `'Outfit', 'Outfit Fallback', system-ui, -apple-system, sans-serif` |
+| `font.family.body` | `--font-family-body` | `'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif` |
+| `font.family.label` | `--font-family-label` | `'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif` |
 | `font.size.displayLg` | `--font-size-display-lg` | `clamp(2.5rem, 5vw, 3.5rem)` |
 | `font.size.headlineLg` | `--font-size-headline-lg` | `2rem` |
 | `font.size.headlineMd` | `--font-size-headline-md` | `1.5rem` |
