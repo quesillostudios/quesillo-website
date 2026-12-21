@@ -6,7 +6,7 @@ import Input from '../components/Input.astro';
 import Link from '../components/Link.astro';
 ---
 
-<BaseLayout title="Quesillo Studios — Cobalt Kinetic">
+<BaseLayout title="Quesillo Studios — Institutional Design System">
   <header class="qs-nav-wrap">
     <nav class="qs-nav" aria-label="Primary navigation">
       <a class="qs-brand" href="#top">
@@ -23,7 +23,7 @@ import Link from '../components/Link.astro';
 
   <main id="main-content" class="qs-main" tabindex="-1">
     <section id="top" class="qs-hero">
-      <div class="qs-hero__eyebrow">Luminous Precision · Cobalt Kinetic</div>
+      <div class="qs-hero__eyebrow">Quesillo Studios · Institutional Palette</div>
       <h1 class="qs-hero__title">
         Editorial worlds engineered for tactile play.
       </h1>
@@ -36,7 +36,7 @@ import Link from '../components/Link.astro';
         </p>
         <div class="qs-hero__actions">
           <Button variant="primary" href="#games">Play Latest Demo</Button>
-          <Button variant="cobalt" href="#contact">Press &amp; Newsletter</Button>
+          <Button variant="accent" href="#contact">Press &amp; Newsletter</Button>
           <Button variant="secondary" href="#craft">Inspect Tokens</Button>
         </div>
       </div>
@@ -71,14 +71,14 @@ import Link from '../components/Link.astro';
               precision timing and spatial rhythm.
             </p>
             <div class="qs-card__actions">
-              <Button variant="cobalt" href="#contact">Join Playtest</Button>
+              <Button variant="accent" href="#contact">Join Playtest</Button>
               <Button variant="tertiary" href="#craft">Design Notes</Button>
             </div>
           </Card>
 
           <Card interactive>
             <span class="qs-kicker">Open Architecture · Design Ops</span>
-            <h3>Cobalt Kinetic Tokens</h3>
+            <h3>Quesillo Brand Tokens</h3>
             <p>
               W3C DTCG JSON compiled at build time into zero-JS static CSS
               custom properties and audited WCAG 2.2 AA documentation tables.
@@ -101,26 +101,26 @@ import Link from '../components/Link.astro';
         <div class="qs-metrics">
           <Card surface="low">
             <span class="qs-metric__label">Primary CTA Contrast</span>
-            <p class="qs-metric__value">11.70 : 1</p>
-            <p>Solid caramel-cream primary surface with deep-blue text (WCAG SC 1.4.3 / G18).</p>
+            <p class="qs-metric__value">14.12 : 1</p>
+            <p>Pastel-cream primary surface with deep midnight-blue text (WCAG SC 1.4.3 / G18).</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Accent CTA Contrast</span>
-            <p class="qs-metric__value">6.45 : 1</p>
-            <p>Solid high-emphasis institutional crimson fill with slate-neutral label.</p>
+            <p class="qs-metric__value">7.42 : 1</p>
+            <p>Deep terracotta emphasis fill with crisp light-slate label.</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Interactive Borders</span>
-            <p class="qs-metric__value">4.33–5.68 : 1</p>
-            <p>Dedicated border.interactive token clears SC 1.4.11 on every dark tier.</p>
+            <p class="qs-metric__value">4.39–5.21 : 1</p>
+            <p>Dedicated border.interactive token clears SC 1.4.11 across canvas and tonal surfaces.</p>
           </Card>
 
           <Card surface="low">
             <span class="qs-metric__label">Focus Indicator</span>
-            <p class="qs-metric__value">11.70 : 1</p>
-            <p>Solid 2px caramel-cream focus ring with forced-colors Highlight fallback (SC 2.4.7).</p>
+            <p class="qs-metric__value">8.69 : 1</p>
+            <p>Solid 2px sky-blue focus ring with forced-colors Highlight fallback (SC 2.4.7).</p>
           </Card>
         </div>
       </div>
@@ -166,7 +166,7 @@ import Link from '../components/Link.astro';
             <div class="qs-form__actions">
               <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
               <Button
-                variant="cobalt"
+                variant="accent"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
@@ -233,8 +233,8 @@ import Link from '../components/Link.astro';
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
-    background-color: var(--component-cta-cobalt-bg);
-    color: var(--component-cta-cobalt-fg);
+    background-color: var(--component-cta-primary-bg);
+    color: var(--component-cta-primary-fg);
     font-size: var(--font-size-body-md);
   }
 
