@@ -1,0 +1,157 @@
+---
+export interface Props {
+  context: 'hero' | 'card' | 'form';
+  class?: string;
+}
+
+const { context, class: className = '' } = Astro.props;
+
+const hasPrimary = Astro.slots.has('primary');
+const hasSecondary = Astro.slots.has('secondary');
+const hasTertiary = Astro.slots.has('tertiary');
+const hasDisabledStatus = Astro.slots.has('disabled-status');
+const hasSupporting = hasSecondary || hasTertiary;
+
+const classes = ['qs-action-group', `qs-action-group--${context}`, className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={classes} data-context={context}>
+  <div class="qs-action-group__row">
+    {
+      hasPrimary && (
+        <div class="qs-action-group__primary">
+          <slot name="primary" />
+        </div>
+      )
+    }
+    {
+      context === 'hero' && hasPrimary && hasSupporting && (
+        <span class="qs-action-group__divider" aria-hidden="true" />
+      )
+    }
+    {
+      hasSupporting && (
+        <div class="qs-action-group__supporting">
+          {hasSecondary && (
+            <div class="qs-action-group__secondary">
+              <slot name="secondary" />
+            </div>
+          )}
+          {hasTertiary && (
+            <div class="qs-action-group__tertiary">
+              <slot name="tertiary" />
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+  {
+    hasDisabledStatus && (
+      <div class="qs-action-group__disabled-status">
+        <slot name="disabled-status" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .qs-action-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .qs-action-group__row,
+  .qs-action-group__supporting,
+  .qs-action-group__primary,
+  .qs-action-group__secondary,
+  .qs-action-group__tertiary,
+  .qs-action-group__disabled-status {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .qs-action-group__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .qs-action-group__supporting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .qs-action-group__primary,
+  .qs-action-group__secondary,
+  .qs-action-group__tertiary {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .qs-action-group__divider {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1px;
+    height: 1.5rem;
+    background-color: color-mix(in srgb, var(--border-interactive) 55%, transparent);
+  }
+
+  .qs-action-group--card {
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+
+  .qs-action-group--card .qs-action-group__row {
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .qs-action-group--card .qs-action-group__supporting {
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .qs-action-group--form {
+    padding-top: var(--space-2);
+  }
+
+  .qs-action-group__disabled-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid color-mix(in srgb, var(--border-interactive) 40%, transparent);
+  }
+
+  @media (max-width: 640px) {
+    .qs-action-group__divider {
+      display: none;
+    }
+
+    .qs-action-group__row,
+    .qs-action-group__supporting {
+      gap: var(--space-3);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .qs-action-group__divider {
+      background-color: ButtonText;
+    }
+
+    .qs-action-group__disabled-status {
+      border-top-color: ButtonText;
+    }
+  }
+</style>

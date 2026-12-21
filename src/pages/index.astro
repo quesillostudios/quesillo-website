@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionGroup from '../components/ActionGroup.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import Input from '../components/Input.astro';
@@ -34,11 +35,11 @@ import Link from '../components/Link.astro';
           self-hosted variable typography, and build-time WCAG 2.2 AA contrast
           enforcement.
         </p>
-        <div class="qs-hero__actions">
-          <Button variant="primary" href="#games">Play Latest Demo</Button>
-          <Button variant="accent" href="#contact">Press &amp; Newsletter</Button>
-          <Button variant="secondary" href="#craft">Inspect Tokens</Button>
-        </div>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href="#games">Play Latest Demo</Button>
+          <Button slot="secondary" variant="secondary" href="#contact">Press &amp; Newsletter</Button>
+          <Button slot="tertiary" variant="tertiary" href="#craft">Inspect Tokens</Button>
+        </ActionGroup>
       </div>
     </section>
 
@@ -57,10 +58,10 @@ import Link from '../components/Link.astro';
               High-velocity momentum platforming across luminous dark-space
               megastructures with zero-latency input handling.
             </p>
-            <div class="qs-card__actions">
-              <Button variant="primary" href="#contact">Request Key</Button>
-              <Button variant="tertiary" href="#craft">Devlog</Button>
-            </div>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#contact">Request Key</Button>
+              <Button slot="tertiary" variant="tertiary" href="#craft">Devlog</Button>
+            </ActionGroup>
           </Card>
 
           <Card interactive>
@@ -70,10 +71,10 @@ import Link from '../components/Link.astro';
               Refract light beams across layered architectural planes using
               precision timing and spatial rhythm.
             </p>
-            <div class="qs-card__actions">
-              <Button variant="accent" href="#contact">Join Playtest</Button>
-              <Button variant="tertiary" href="#craft">Design Notes</Button>
-            </div>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#contact">Join Playtest</Button>
+              <Button slot="tertiary" variant="tertiary" href="#craft">Design Notes</Button>
+            </ActionGroup>
           </Card>
 
           <Card interactive>
@@ -83,9 +84,9 @@ import Link from '../components/Link.astro';
               W3C DTCG JSON compiled at build time into zero-JS static CSS
               custom properties and audited WCAG 2.2 AA documentation tables.
             </p>
-            <div class="qs-card__actions">
-              <Button variant="secondary" href="#craft">Read Spec</Button>
-            </div>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#craft">Read Spec</Button>
+            </ActionGroup>
           </Card>
         </div>
       </div>
@@ -163,16 +164,19 @@ import Link from '../components/Link.astro';
               Use the email link below to reach Quesillo Studios directly without
               submitting personal details through a form.
             </p>
-            <div class="qs-form__actions">
-              <Button variant="primary" type="submit" disabled>Signup Unavailable</Button>
+            <ActionGroup context="form">
               <Button
-                variant="accent"
+                slot="primary"
+                variant="primary"
                 href="mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch"
               >
                 Email Dispatch
               </Button>
-              <Button variant="secondary" type="reset">Clear Form</Button>
-            </div>
+              <Button slot="tertiary" variant="tertiary" type="reset">Clear Form</Button>
+              <Button slot="disabled-status" variant="secondary" type="submit" disabled>
+                Signup Unavailable
+              </Button>
+            </ActionGroup>
           </form>
         </Card>
       </div>
@@ -234,6 +238,7 @@ import Link from '../components/Link.astro';
     width: 2rem;
     height: 2rem;
     border-radius: var(--radius-default);
+    border: 1px solid var(--component-card-border);
     background-color: var(--component-brand-mark-bg);
     color: var(--component-brand-mark-fg);
     font-size: var(--font-size-body-md);
@@ -302,12 +307,6 @@ import Link from '../components/Link.astro';
     color: var(--color-on-surface-variant);
   }
 
-  .qs-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
   .qs-section {
     padding-block: var(--space-12);
   }
@@ -328,15 +327,6 @@ import Link from '../components/Link.astro';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-6);
-  }
-
-  .qs-card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: auto;
-    padding-top: var(--space-2);
   }
 
   .qs-metrics {
@@ -386,13 +376,6 @@ import Link from '../components/Link.astro';
     font-size: var(--font-size-body-sm);
     line-height: var(--font-line-height-body-sm);
     color: var(--color-on-surface-variant);
-  }
-
-  .qs-form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
   }
 
   .qs-footer {

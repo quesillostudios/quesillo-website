@@ -384,8 +384,8 @@
       "secondary": {
         "bg": {
           "$type": "color",
-          "$value": "{color.surfaceContainerHigh}",
-          "$description": "Secondary button surface fill."
+          "$value": "{color.surfaceContainerLow}",
+          "$description": "Secondary button recessed surface fill (#232038)."
         },
         "bgHover": {
           "$type": "color",
@@ -574,7 +574,7 @@
         "background": "{component.cta.secondary.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Secondary button label (#e9eced) on surface_container_high (#2d2942)"
+        "description": "Secondary button label (#e9eced) on surface_container_low (#232038)"
       },
       {
         "id": "cta-secondary-hover-text",

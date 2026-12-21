@@ -109,7 +109,7 @@
 | `component.cta.accent.bg` | `--component-cta-accent-bg` | `#733a34` | High-emphasis deep terracotta secondary CTA fill (#733a34). |
 | `component.cta.accent.bgHover` | `--component-cta-accent-bg-hover` | `#8c4740` | Elevated terracotta hover fill for high-emphasis secondary CTA (#8c4740). |
 | `component.cta.accent.fg` | `--component-cta-accent-fg` | `#e9eced` | High-contrast light-slate label text on accent CTA (7.42:1 default, 5.72:1 hover). |
-| `component.cta.secondary.bg` | `--component-cta-secondary-bg` | `#2d2942` | Secondary button surface fill. |
+| `component.cta.secondary.bg` | `--component-cta-secondary-bg` | `#232038` | Secondary button recessed surface fill (#232038). |
 | `component.cta.secondary.bgHover` | `--component-cta-secondary-bg-hover` | `#38344e` | Secondary button hover fill. |
 | `component.cta.secondary.fg` | `--component-cta-secondary-fg` | `#e9eced` | Secondary button label color. |
 | `component.cta.secondary.border` | `--component-cta-secondary-border` | `#8a8594` | Accessible interactive border on secondary button. |
@@ -144,7 +144,7 @@
 | `cta-accent-hover-text` | `#e9eced` | `#8c4740` | **5.72:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `cta-accent-active-text` | `#e9eced` | `#5e2d28` | **9.40:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
 | `brand-mark-text` | `#e9eced` | `#733a34` | **7.42:1** | >= 4.5:1 | SC 1.4.3 / G18 | PASS |
-| `cta-secondary-text` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-secondary-text` | `#e9eced` | `#232038` | **13.25:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-hover-text` | `#e9eced` | `#38344e` | **10.00:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-active-text` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-tertiary-on-surface` | `#76bad7` | `#131022` | **8.69:1** | >= 4.5:1 | SC 1.4.3 | PASS |
