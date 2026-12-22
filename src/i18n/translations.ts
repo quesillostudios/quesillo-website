@@ -112,8 +112,8 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: 'Quesillo Studios · Paleta Institucional',
-      title: 'Mundos editoriales diseñados para el juego táctil.',
-      lead: 'Quesillo Studios crea videojuegos independientes responsivos y experiencias web interactivas impulsadas por un flujo de tokens W3C DTCG de fuente única, tipografía variable autohospedada y verificación de contraste WCAG 2.2 AA en tiempo de compilación.',
+      title: 'Mundos editoriales diseñados para el juego táctil',
+      lead: 'Quesillo Studios crea videojuegos independientes de respuesta ágil y experiencias web interactivas pensadas para sentirse precisas y accesibles.',
       primaryCta: 'Jugar última demo',
       secondaryCta: 'Prensa y boletín',
       tertiaryCta: 'Explorar tokens',
@@ -123,13 +123,13 @@ export const translations: Record<Locale, Translation> = {
     },
     games: {
       kicker: 'Proyectos destacados',
-      heading: 'Construido sobre profundidad tonal, no ruido visual.',
+      heading: 'Juegos y herramientas del estudio',
       cards: {
         orbitalDrift: {
           kicker: 'Plataformas de acción · 2026',
           title: 'Orbital Drift',
           description:
-            'Plataformas de impulso a alta velocidad a través de megaestructuras luminosas en el espacio profundo con respuesta de entrada sin latencia.',
+            'Plataformas de impulso a alta velocidad a través de megaestructuras luminosas en el espacio profundo con controles responsivos.',
           secondaryCta: 'Solicitar clave',
           tertiaryCta: 'Diario de desarrollo',
         },
@@ -152,7 +152,7 @@ export const translations: Record<Locale, Translation> = {
     },
     craft: {
       kicker: 'Garantías de accesibilidad',
-      heading: 'Contraste verificado integrado en cada compilación.',
+      heading: 'Contraste verificado integrado en cada compilación',
       metrics: {
         primaryCta: {
           label: 'Contraste CTA primario',
@@ -182,8 +182,8 @@ export const translations: Record<Locale, Translation> = {
     },
     contact: {
       kicker: 'Boletín y kit de prensa',
-      heading: 'Mantente al tanto con Quesillo Studios.',
-      lead: 'Suscríbete para recibir invitaciones a pruebas de juego, hitos de lanzamiento y recursos de prensa. Cada control del formulario utiliza el token de borde interactivo compatible con WCAG 2.2 SC 1.4.11 y un anillo de foco de teclado sólido de 2px.',
+      heading: 'Mantente al tanto con Quesillo Studios',
+      lead: 'Suscríbete para recibir invitaciones a pruebas de juego, hitos de lanzamiento y recursos de prensa.',
       nameLabel: 'Tu nombre',
       namePlaceholder: 'Alex Rivera',
       emailLabel: 'Correo electrónico',
@@ -198,8 +198,7 @@ export const translations: Record<Locale, Translation> = {
       submitDisabledCta: 'Registro no disponible',
     },
     footer: {
-      summary:
-        'Quesillo Studios · Fuentes variables Outfit e Inter autohospedadas WOFF2 · Cero JS en ejecución',
+      summary: 'Quesillo Studios · Estudio independiente de videojuegos',
       backToTop: 'Volver arriba',
     },
   },
@@ -226,8 +225,8 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: 'Quesillo Studios · Institutional Palette',
-      title: 'Editorial worlds engineered for tactile play.',
-      lead: 'Quesillo Studios crafts responsive indie games and interactive web experiences powered by a single-source W3C DTCG token pipeline, self-hosted variable typography, and build-time WCAG 2.2 AA contrast enforcement.',
+      title: 'Editorial worlds engineered for tactile play',
+      lead: 'Quesillo Studios crafts responsive indie games and interactive web experiences designed to feel tactile, clear, and accessible.',
       primaryCta: 'Play Latest Demo',
       secondaryCta: 'Press & Newsletter',
       tertiaryCta: 'Inspect Tokens',
@@ -237,13 +236,13 @@ export const translations: Record<Locale, Translation> = {
     },
     games: {
       kicker: 'Featured Projects',
-      heading: 'Built on tonal depth, not visual clutter.',
+      heading: 'Games and tools from the studio',
       cards: {
         orbitalDrift: {
           kicker: 'Action Platformer · 2026',
           title: 'Orbital Drift',
           description:
-            'High-velocity momentum platforming across luminous dark-space megastructures with zero-latency input handling.',
+            'High-velocity momentum platforming across luminous dark-space megastructures with responsive input.',
           secondaryCta: 'Request Key',
           tertiaryCta: 'Devlog',
         },
@@ -266,7 +265,7 @@ export const translations: Record<Locale, Translation> = {
     },
     craft: {
       kicker: 'Accessibility Guardrails',
-      heading: 'Verified contrast baked into every build.',
+      heading: 'Verified contrast baked into every build',
       metrics: {
         primaryCta: {
           label: 'Primary CTA Contrast',
@@ -296,8 +295,8 @@ export const translations: Record<Locale, Translation> = {
     },
     contact: {
       kicker: 'Dispatch & Press Kit',
-      heading: 'Stay in the loop with Quesillo Studios.',
-      lead: 'Subscribe for playtest invitations, release milestones, and press assets. Every form control uses the WCAG 2.2 SC 1.4.11 compliant interactive border token and a solid 2px keyboard focus ring.',
+      heading: 'Stay in the loop with Quesillo Studios',
+      lead: 'Subscribe for playtest invitations, release milestones, and press assets.',
       nameLabel: 'Your Name',
       namePlaceholder: 'Alex Rivera',
       emailLabel: 'Email Address',
@@ -312,7 +311,7 @@ export const translations: Record<Locale, Translation> = {
       submitDisabledCta: 'Signup Unavailable',
     },
     footer: {
-      summary: 'Quesillo Studios · Self-hosted Outfit & Inter variable WOFF2 · Zero runtime JS',
+      summary: 'Quesillo Studios · Independent game studio',
       backToTop: 'Back to top',
     },
   },
