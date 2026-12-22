@@ -64,11 +64,11 @@ test('LandingPage.astro uses ActionGroup for hero, game cards, and direct contac
     );
   }
 
-  // Hero group: primary, secondary, tertiary slots
+  // Hero group: two-CTA hierarchy (primary + secondary, no tertiary)
   const heroBody = groups[0][2];
   assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>\{t\.hero\.primaryCta\}<\/Button>/);
   assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
-  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>\{t\.hero\.tertiaryCta\}<\/Button>/);
+  assert.doesNotMatch(heroBody, /slot="tertiary"/, 'Expected hero ActionGroup to omit tertiary CTA');
 
   // Contact card group: playtest mailto primary, press mailto secondary, zero disabled submit or reset controls
   const contactBody = groups[4][2];

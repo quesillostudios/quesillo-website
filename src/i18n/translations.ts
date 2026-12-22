@@ -44,6 +44,8 @@ export interface Translation {
     primaryCta: string;
     secondaryCta: string;
     tertiaryCta: string;
+    showcaseAlt: string;
+    showcaseCaption: string;
   };
   games: {
     kicker: string;
@@ -113,6 +115,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Jugar última demo',
       secondaryCta: 'Prensa y boletín',
       tertiaryCta: 'Explorar tokens',
+      showcaseAlt:
+        'Vista previa atmosférica de Orbital Drift con megaestructuras orbitales azul medianoche y haces de luz crema cálido.',
+      showcaseCaption: 'Orbital Drift · Demo 2026 · 60 FPS',
     },
     games: {
       kicker: 'Proyectos destacados',
@@ -223,6 +228,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Play Latest Demo',
       secondaryCta: 'Press & Newsletter',
       tertiaryCta: 'Inspect Tokens',
+      showcaseAlt:
+        'Atmospheric Orbital Drift studio preview featuring deep midnight-indigo orbital megastructures and warm cream light beams.',
+      showcaseCaption: 'Orbital Drift · Demo 2026 · 60 FPS',
     },
     games: {
       kicker: 'Featured Projects',
