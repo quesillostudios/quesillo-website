@@ -14,6 +14,7 @@
   --color-surface-container-highest: #38344e;
   --color-on-surface: #e9eced;
   --color-on-surface-variant: #c5c7cc;
+  --color-on-surface-muted: #a0a2ad;
   --color-primary: #ede0af;
   --color-on-primary: #131022;
   --color-primary-container: #733a34;
@@ -22,7 +23,6 @@
   --color-primary-fixed-dim: #e0cf94;
   --color-secondary: #76bad7;
   --color-secondary-fixed: #a5d5e9;
-  --color-tertiary: #e4bfac;
   --color-error: #f2a29b;
   --color-outline: #8a8594;
 
@@ -30,7 +30,7 @@
   --border-interactive: #8a8594;
 
   /* focus */
-  --focus-ring-color: var(--color-secondary);
+  --focus-ring-color: var(--color-primary);
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
@@ -98,12 +98,12 @@
   --component-cta-secondary-bg-hover: var(--color-surface-container-highest);
   --component-cta-secondary-fg: var(--color-on-surface);
   --component-cta-secondary-border: var(--border-interactive);
-  --component-cta-tertiary-fg: var(--color-secondary);
-  --component-cta-tertiary-fg-hover: var(--color-secondary-fixed);
+  --component-cta-tertiary-fg: var(--color-on-surface-variant);
+  --component-cta-tertiary-fg-hover: var(--color-on-surface);
   --component-input-bg: var(--color-surface-container-low);
   --component-input-fg: var(--color-on-surface);
   --component-input-placeholder: var(--color-on-surface-variant);
-  --component-input-label: var(--color-tertiary);
+  --component-input-label: var(--color-on-surface-muted);
   --component-input-border: var(--border-interactive);
   --component-input-border-focus: var(--focus-ring-color);
   --component-input-error: var(--color-error);
