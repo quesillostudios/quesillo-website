@@ -121,3 +121,36 @@ test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and bu
     }
   }
 });
+
+test('LandingPage.astro aligns project card action rows with CSS subgrid', () => {
+  const landingSource = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+
+  assert.match(
+    landingSource,
+    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s*>\s*:global\(\.qs-card\)\s*\{[^}]*display:\s*grid;[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*span\s+4;[^}]*row-gap:\s*var\(--space-4\);/s,
+    'Expected .qs-grid > :global(.qs-card) inside @supports (grid-template-rows: subgrid) to define 4-row subgrid tracks',
+  );
+
+  assert.match(
+    landingSource,
+    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s+:global\(\.qs-action-group--card\)\s*\{[^}]*margin-top:\s*0;[^}]*align-self:\s*start;/s,
+    'Expected .qs-grid :global(.qs-action-group--card) inside @supports (grid-template-rows: subgrid) to reset margin-top and align-self: start',
+  );
+});
+
+test('ActionGroup.astro aligns card tertiary links flush without reducing Button.astro 44px touch target', () => {
+  const actionGroupSource = fs.readFileSync(path.join(ROOT, 'src/components/ActionGroup.astro'), 'utf8');
+  const buttonSource = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
+
+  assert.match(
+    actionGroupSource,
+    /\.qs-action-group--card\s+\.qs-action-group__tertiary\s+:global\(\.qs-button--tertiary\)\s*\{[^}]*padding-inline:\s*0;[^}]*justify-content:\s*flex-start;/s,
+    'Expected card tertiary links in ActionGroup.astro to set padding-inline: 0 and justify-content: flex-start',
+  );
+
+  assert.match(
+    buttonSource,
+    /\.qs-button\s*\{[^}]*min-height:\s*2\.75rem;/s,
+    'Expected Button.astro to preserve min-height: 2.75rem (44px touch target)',
+  );
+});

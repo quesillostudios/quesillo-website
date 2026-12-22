@@ -350,6 +350,20 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     gap: var(--space-6);
   }
 
+  @supports (grid-template-rows: subgrid) {
+    .qs-grid > :global(.qs-card) {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+      row-gap: var(--space-4);
+    }
+
+    .qs-grid :global(.qs-action-group--card) {
+      margin-top: 0;
+      align-self: start;
+    }
+  }
+
   .qs-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
