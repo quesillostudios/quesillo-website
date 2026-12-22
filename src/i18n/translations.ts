@@ -46,6 +46,8 @@ export interface Translation {
     primaryCta: string;
     secondaryCta: string;
     tertiaryCta: string;
+    showcaseAlt: string;
+    showcaseCaption: string;
   };
   games: {
     kicker: string;
@@ -128,6 +130,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Explorar juegos',
       secondaryCta: 'Unirse a Discord',
       tertiaryCta: 'Kit de prensa',
+      showcaseAlt:
+        'Arte destacado de Punchball Street, brawler arcade deportivo de Quesillo Studios con acción callejera de alto contraste.',
+      showcaseCaption: 'Punchball Street · Brawler Arcade · 60 FPS',
     },
     games: {
       kicker: 'Proyectos destacados',
@@ -250,6 +255,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Explore Games',
       secondaryCta: 'Join Discord',
       tertiaryCta: 'Press Kit',
+      showcaseAlt:
+        'Featured key art for Punchball Street, an arcade street-sports brawler by Quesillo Studios.',
+      showcaseCaption: 'Punchball Street · Arcade Brawler · 60 FPS',
     },
     games: {
       kicker: 'Featured Projects',

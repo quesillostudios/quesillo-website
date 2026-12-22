@@ -37,6 +37,7 @@ const alternates: AlternateLink[] = [
 
 const canonicalPath = locale === DEFAULT_LOCALE ? '/' : `/${locale}/`;
 const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.contact.mailtoSubject)}`;
+const flagshipGame = games[0];
 ---
 
 <BaseLayout
@@ -70,20 +71,45 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   <main id="main-content" class="qs-main" tabindex="-1">
     <section id="top" class="qs-hero">
-      <div class="qs-hero__eyebrow">{t.hero.eyebrow}</div>
-      <h1 class="qs-hero__title">
-        {t.hero.title}
-      </h1>
-      <div class="qs-hero__body-row">
-        <p class="qs-hero__lead">
-          {t.hero.lead}
-        </p>
+      <div class="qs-hero__content">
+        <div class="qs-hero__intro">
+          <div class="qs-hero__eyebrow">{t.hero.eyebrow}</div>
+          <h1 class="qs-hero__title">
+            {t.hero.title}
+          </h1>
+          <p class="qs-hero__lead">
+            {t.hero.lead}
+          </p>
+        </div>
         <ActionGroup context="hero">
           <Button slot="primary" variant="primary" href={withBase('/games/')}>{t.hero.primaryCta}</Button>
           <Button slot="secondary" variant="secondary" href="https://discord.gg/quesillostudios">{t.hero.secondaryCta}</Button>
-          <Button slot="tertiary" variant="tertiary" href={withBase('/press/')}>{t.hero.tertiaryCta}</Button>
         </ActionGroup>
       </div>
+
+      <figure class="qs-hero__showcase">
+        <div class="qs-hero__showcase-media">
+          {
+            flagshipGame && (
+              <Picture
+                src={flagshipGame.data.coverImage}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[800]}
+                sizes="(max-width: 52em) 100vw, 45vw"
+                alt={t.hero.showcaseAlt}
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            )
+          }
+        </div>
+        <figcaption class="qs-hero__showcase-caption">
+          <span>{t.hero.showcaseCaption}</span>
+          <span class="qs-hero__showcase-dot" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="games" class="qs-section qs-section--tonal" aria-labelledby="games-heading">
@@ -95,42 +121,50 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
         <div class="qs-grid">
           {
-            games.map((game) => (
-              <Card interactive>
-                <div class="qs-card__media">
-                  <Picture
-                    src={game.data.coverImage}
-                    formats={['avif', 'webp']}
-                    fallbackFormat="webp"
-                    widths={[480, 800]}
-                    sizes="(max-width: 640px) 100vw, 33vw"
-                    alt={game.data.coverAlt}
-                    loading="lazy"
-                    decoding="async"
-                    class="qs-card__img"
-                  />
-                </div>
-                <span class="qs-kicker">
-                  {game.data.genre} · {game.data.status}
-                </span>
-                <h3>{game.data.title}</h3>
-                <p>{game.data.description}</p>
-                <ActionGroup context="card">
-                  <Button slot="secondary" variant="secondary" href={withBase(`/games/${game.id}/`)}>
-                    {t.games.viewProject}
-                  </Button>
-                  {game.data.storeUrl ? (
-                    <Button slot="tertiary" variant="tertiary" href={game.data.storeUrl}>
-                      {t.games.storePage}
-                    </Button>
-                  ) : game.data.repoUrl ? (
-                    <Button slot="tertiary" variant="tertiary" href={game.data.repoUrl}>
-                      {t.games.github}
-                    </Button>
-                  ) : null}
-                </ActionGroup>
-              </Card>
-            ))
+            games.map((game, index) => {
+              const isFlagship = index === 0;
+              return (
+                <Card
+                  interactive
+                  class={isFlagship ? 'qs-project--flagship' : 'qs-project--secondary'}
+                >
+                  <div class={isFlagship ? 'qs-project__media' : 'qs-card__media'}>
+                    <Picture
+                      src={game.data.coverImage}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="webp"
+                      widths={[800]}
+                      sizes={isFlagship ? '(max-width: 52em) 100vw, 55vw' : '(max-width: 52em) 100vw, 45vw'}
+                      alt={game.data.coverAlt}
+                      loading="lazy"
+                      decoding="async"
+                      class={isFlagship ? 'qs-project__img' : 'qs-card__img'}
+                    />
+                  </div>
+                  <div class={isFlagship ? 'qs-project__body' : 'qs-card__body'}>
+                    <span class="qs-kicker">
+                      {game.data.genre} · {game.data.status}
+                    </span>
+                    <h3>{game.data.title}</h3>
+                    <p>{game.data.description}</p>
+                    <ActionGroup context="card">
+                      <Button slot="secondary" variant="secondary" href={withBase(`/games/${game.id}/`)}>
+                        {t.games.viewProject}
+                      </Button>
+                      {game.data.storeUrl ? (
+                        <Button slot="tertiary" variant="tertiary" href={game.data.storeUrl}>
+                          {t.games.storePage}
+                        </Button>
+                      ) : game.data.repoUrl ? (
+                        <Button slot="tertiary" variant="tertiary" href={game.data.repoUrl}>
+                          {t.games.github}
+                        </Button>
+                      ) : null}
+                    </ActionGroup>
+                  </div>
+                </Card>
+              );
+            })
           }
         </div>
       </div>
@@ -145,8 +179,12 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
         <div class="qs-metrics">
           {
-            latestNews.map((post) => (
-              <Card surface="low" interactive>
+            latestNews.map((post, index) => (
+              <Card
+                surface={index === 0 ? 'high' : 'low'}
+                interactive
+                class={index === 0 ? 'qs-metric--featured' : 'qs-metric--row'}
+              >
                 <span class="qs-metric__label">
                   {post.data.category} · {formatDate(post.data.pubDate)}
                 </span>
@@ -249,7 +287,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     width: 100%;
     max-width: 72rem;
     padding: var(--space-3) var(--space-6);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--component-card-border);
     background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
     backdrop-filter: blur(20px);
@@ -275,7 +313,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     flex-shrink: 0;
     width: 2rem;
     height: 2rem;
-    border-radius: var(--radius-default);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--component-card-border);
     background-color: var(--component-brand-mark-bg);
     color: var(--component-brand-mark-fg);
@@ -312,37 +350,95 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     max-width: 72rem;
     margin-inline: auto;
     padding-inline: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .qs-hero__content {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    align-items: flex-start;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  .qs-hero__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
   }
 
   .qs-hero__eyebrow,
   .qs-kicker {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
     font-weight: var(--font-weight-medium);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
   }
 
   .qs-hero__title {
-    max-width: 18ch;
-  }
-
-  .qs-hero__body-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    margin-left: auto;
-    max-width: 44rem;
+    max-width: 16ch;
   }
 
   .qs-hero__lead {
+    max-width: 36rem;
     font-size: var(--font-size-body-lg);
     line-height: var(--font-line-height-body-lg);
     color: var(--color-on-surface-variant);
+  }
+
+  .qs-hero__showcase {
+    margin: 0;
+    min-width: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--component-card-border);
+    background-color: var(--color-surface-container-low);
+    box-shadow: var(--shadow-ambient);
+    overflow: hidden;
+  }
+
+  .qs-hero__showcase-media {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    overflow: hidden;
+  }
+
+  .qs-hero__showcase-media picture,
+  .qs-hero__showcase-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .qs-hero__showcase-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--component-card-border);
+    background-color: var(--color-surface-container-lowest);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label-md);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-hero__showcase-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
   }
 
   .qs-section {
@@ -367,13 +463,13 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   .qs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
   .qs-card__media {
     overflow: hidden;
-    border-radius: var(--radius-default);
+    border-radius: var(--qs-inner-radius, var(--radius-default));
     background-color: var(--color-surface-container-lowest);
   }
 
@@ -385,15 +481,57 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     object-fit: cover;
   }
 
+  .qs-card__body,
+  .qs-project__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .qs-project__body {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .qs-grid :global(.qs-project--flagship) {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .qs-project__media {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    overflow: hidden;
+  }
+
+  .qs-project__media picture,
+  .qs-project__media img,
+  .qs-project__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .qs-metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
+  .qs-metrics :global(.qs-metric--featured) {
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
   .qs-metric__label {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
@@ -407,6 +545,70 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     letter-spacing: var(--font-letter-spacing-tight);
     line-height: var(--font-line-height-headline-lg);
     color: var(--color-on-surface);
+  }
+
+  .qs-metrics :global(.qs-metric--row) {
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  @media (min-width: 52em) {
+    .qs-hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-10);
+    }
+
+    .qs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .qs-grid :global(.qs-project--flagship) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .qs-project__media {
+      aspect-ratio: auto;
+      min-height: 21rem;
+      height: 100%;
+    }
+
+    .qs-project__body {
+      padding: var(--space-8);
+    }
+
+    .qs-metrics {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-6);
+      align-items: stretch;
+    }
+
+    .qs-metrics :global(.qs-metric--featured) {
+      grid-row: span 2;
+    }
+
+    .qs-metrics :global(.qs-metric--row) {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .qs-hero__showcase {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .qs-hero__showcase-caption {
+      border-top-color: ButtonText;
+    }
+
+    .qs-hero__showcase-dot {
+      background-color: ButtonText;
+    }
   }
 
   .qs-contact {
