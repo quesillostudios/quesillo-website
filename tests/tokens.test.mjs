@@ -591,3 +591,81 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.equal((formActions.match(/variant="tertiary"/g) ?? []).length, 1);
   assert.match(formActions, /<Button\b[^>]*variant="secondary"[^>]*type="submit"[^>]*disabled[^>]*>/);
 });
+
+test('BaseLayout.astro and LandingPage.astro declare forced-colors rules, browser chrome meta tags, and token-based brand/locale styling', () => {
+  const layoutAstro = fs.readFileSync(path.join(ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+  const landingAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+
+  // Browser chrome meta tags in BaseLayout.astro
+  assert.match(
+    layoutAstro,
+    /<meta\s+name="theme-color"\s+content="#131022"\s*\/>/,
+    'Expected <meta name="theme-color" content="#131022" /> in BaseLayout.astro',
+  );
+  assert.match(
+    layoutAstro,
+    /<meta\s+name="color-scheme"\s+content="dark"\s*\/>/,
+    'Expected <meta name="color-scheme" content="dark" /> in BaseLayout.astro',
+  );
+
+  const extractMediaBlock = (source, query) => {
+    const start = source.indexOf(query);
+    if (start === -1) return null;
+    const openBrace = source.indexOf('{', start);
+    if (openBrace === -1) return null;
+    let depth = 0;
+    for (let i = openBrace; i < source.length; i += 1) {
+      if (source[i] === '{') depth += 1;
+      else if (source[i] === '}') {
+        depth -= 1;
+        if (depth === 0) return source.slice(start, i + 1);
+      }
+    }
+    return null;
+  };
+
+  // Forced-colors support in BaseLayout.astro
+  const layoutForcedColors = extractMediaBlock(layoutAstro, '@media (forced-colors: active)');
+  assert.ok(layoutForcedColors, 'Expected @media (forced-colors: active) block in BaseLayout.astro');
+  assert.match(layoutForcedColors, /\.qs-skip-link\b/);
+  assert.match(layoutForcedColors, /\bButtonText\b/);
+  assert.match(layoutForcedColors, /\bHighlight\b/);
+
+  // Zero hardcoded hex colors in LandingPage.astro
+  const hexMatches = landingAstro.match(/#[0-9a-fA-F]{3,8}\b/g) ?? [];
+  assert.deepEqual(
+    hexMatches,
+    [],
+    `Expected zero hardcoded hex values in LandingPage.astro, found: ${hexMatches.join(', ')}`,
+  );
+
+  // Inline geometric Q emblem SVG using CSS custom properties
+  assert.match(landingAstro, /<svg\b[^>]*class="qs-brand__emblem"[^>]*viewBox="0 0 64 64"/s);
+  assert.match(landingAstro, /fill="var\(--component-brand-mark-bg\)"/);
+  assert.match(landingAstro, /stroke="var\(--component-brand-mark-fg\)"/);
+  assert.match(landingAstro, /stroke="var\(--color-primary\)"/);
+
+  // Forced-colors support in LandingPage.astro
+  const landingForcedColors = extractMediaBlock(landingAstro, '@media (forced-colors: active)');
+  assert.ok(landingForcedColors, 'Expected @media (forced-colors: active) block in LandingPage.astro');
+  assert.match(landingForcedColors, /\.qs-nav\b/);
+  assert.match(landingForcedColors, /\.qs-brand__mark\b/);
+  assert.match(landingForcedColors, /\.qs-nav__lang\b/);
+  assert.match(landingForcedColors, /\bButtonText\b/);
+  assert.match(landingForcedColors, /\bHighlight\b/);
+
+  // .qs-nav__lang pill styling tokens without primary CTA fill
+  const langRuleMatch = landingAstro.match(/\.qs-nav\s*:global\(\.qs-nav__lang\)\s*\{([^}]*)\}/s);
+  assert.ok(langRuleMatch, 'Expected .qs-nav :global(.qs-nav__lang) rule in LandingPage.astro');
+  assert.match(langRuleMatch[1], /background-color:\s*var\(--color-surface-container-low\);/);
+  assert.match(langRuleMatch[1], /color:\s*var\(--color-on-surface\);/);
+  assert.match(langRuleMatch[1], /border:\s*1px solid var\(--border-interactive\);/);
+  assert.match(langRuleMatch[1], /border-radius:\s*var\(--radius-full\);/);
+  assert.match(langRuleMatch[1], /text-decoration:\s*none;/);
+  assert.doesNotMatch(langRuleMatch[1], /background-color:\s*var\(--color-primary\)/);
+  assert.match(
+    landingAstro,
+    /\.qs-nav\s*:global\(\.qs-nav__lang:hover\)\s*\{[^}]*background-color:\s*var\(--color-surface-container-highest\);/s,
+    'Expected distinct hover background on .qs-nav__lang',
+  );
+});
