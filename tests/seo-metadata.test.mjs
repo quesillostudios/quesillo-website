@@ -132,15 +132,36 @@ function assertLocaleSeoMetadata({
   assert.equal(twitterImage, ogImage, `Expected twitter:image to match og:image in ${label}`);
   assert.equal(twitterImageAlt, expectedOgImageAlt, `Expected localized twitter:image:alt in ${label}`);
 
-  // Zero executable scripts — only application/ld+json allowed
+  // Only application/ld+json and the single inline nav-offset guard script are allowed (no external JS bundles)
   const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  assert.equal(scriptTags.length, 1, `Expected exactly 1 <script> (JSON-LD) in ${label}, found ${scriptTags.length}`);
-  const [scriptAttrs, scriptBody] = [scriptTags[0][1], scriptTags[0][2]];
-  assert.match(
-    scriptAttrs,
-    /\btype=["']application\/ld\+json["']/i,
-    `Expected the only <script> tag to be type="application/ld+json" in ${label}`,
+  const jsonLdScripts = scriptTags.filter((m) => /\btype=["']application\/ld\+json["']/i.test(m[1]));
+  const executableScripts = scriptTags.filter((m) => !/\btype=["']application\/ld\+json["']/i.test(m[1]));
+  assert.equal(
+    jsonLdScripts.length,
+    1,
+    `Expected exactly 1 JSON-LD <script> in ${label}, found ${jsonLdScripts.length}`,
   );
+  assert.equal(
+    executableScripts.length,
+    1,
+    `Expected exactly 1 inline nav-offset <script> in ${label}, found ${executableScripts.length}`,
+  );
+  assert.doesNotMatch(
+    executableScripts[0][1],
+    /\bsrc=/i,
+    `Expected zero external <script src=...> bundles in ${label}`,
+  );
+  assert.match(
+    executableScripts[0][2],
+    /ResizeObserver/,
+    `Expected the sole inline script to use ResizeObserver in ${label}`,
+  );
+  assert.match(
+    executableScripts[0][2],
+    /data-nav-unstick/,
+    `Expected the sole inline script to toggle data-nav-unstick in ${label}`,
+  );
+  const scriptBody = jsonLdScripts[0][2];
 
   // Parse and validate Schema.org Organization + WebSite JSON-LD
   const jsonLd = JSON.parse(scriptBody);
@@ -252,7 +273,7 @@ test('static build outputs valid robots.txt, bilingual hreflang sitemap, favicon
   assertValidSocialCard('og-card-en.png');
 });
 
-test('dist/index.html renders localized Spanish Open Graph, Twitter Cards, and valid JSON-LD with zero runtime JS', () => {
+test('dist/index.html renders localized Spanish Open Graph, Twitter Cards, and valid JSON-LD with zero external JS bundles', () => {
   assertLocaleSeoMetadata({
     htmlPath: INDEX_HTML_PATH,
     expectedLang: 'es',
@@ -264,7 +285,7 @@ test('dist/index.html renders localized Spanish Open Graph, Twitter Cards, and v
   });
 });
 
-test('dist/en/index.html renders localized English Open Graph, Twitter Cards, and valid JSON-LD with zero runtime JS', () => {
+test('dist/en/index.html renders localized English Open Graph, Twitter Cards, and valid JSON-LD with zero external JS bundles', () => {
   assertLocaleSeoMetadata({
     htmlPath: EN_INDEX_HTML_PATH,
     expectedLang: 'en',
