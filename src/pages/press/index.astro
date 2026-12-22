@@ -58,6 +58,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
         <Picture
           src={pressKit.data.heroImage}
           formats={['avif', 'webp']}
+          fallbackFormat="webp"
           widths={[480, 960, 1440]}
           sizes="(max-width: 768px) 100vw, 1152px"
           alt={pressKit.data.heroAlt}

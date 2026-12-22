@@ -82,6 +82,7 @@ const videoGameJsonLd = buildVideoGameJsonLd({
           <Picture
             src={game.data.coverImage}
             formats={['avif', 'webp']}
+            fallbackFormat="webp"
             widths={[480, 960, 1440]}
             sizes="(max-width: 768px) 100vw, 1152px"
             alt={game.data.coverAlt}
@@ -144,6 +145,7 @@ const videoGameJsonLd = buildVideoGameJsonLd({
                     <Picture
                       src={shot.image}
                       formats={['avif', 'webp']}
+                      fallbackFormat="webp"
                       widths={[480, 960]}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       alt={shot.alt}

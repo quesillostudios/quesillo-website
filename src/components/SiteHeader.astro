@@ -106,7 +106,7 @@ const navItems = [
     text-decoration-thickness: 2px;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 52em) {
     .qs-nav-wrap {
       position: static;
     }
@@ -129,9 +129,13 @@ const navItems = [
     }
   }
 
-  @media (max-height: 400px) {
+  @media (max-height: 30em) {
     .qs-nav-wrap {
       position: static;
+    }
+
+    .qs-nav {
+      border-radius: var(--radius-lg);
     }
   }
 

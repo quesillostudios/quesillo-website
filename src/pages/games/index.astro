@@ -44,6 +44,7 @@ const orgJsonLd = buildOrganizationJsonLd(Astro.site);
                   <Picture
                     src={game.data.coverImage}
                     formats={['avif', 'webp']}
+                    fallbackFormat="webp"
                     widths={[480, 800, 1200]}
                     sizes="(max-width: 640px) 100vw, 50vw"
                     alt={game.data.coverAlt}

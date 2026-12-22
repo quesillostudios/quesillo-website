@@ -69,6 +69,7 @@ const articleJsonLd = buildArticleJsonLd({
           <Picture
             src={post.data.heroImage}
             formats={['avif', 'webp']}
+            fallbackFormat="webp"
             widths={[480, 960, 1440]}
             sizes="(max-width: 768px) 100vw, 960px"
             alt={post.data.heroAlt}
