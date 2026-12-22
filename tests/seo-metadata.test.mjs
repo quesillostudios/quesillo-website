@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import test, { before } from 'node:test';
+import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import astroConfig from '../astro.config.mjs';
 
@@ -27,15 +26,13 @@ function getMetaContent(html, attrName, attrValue) {
   return match ? (match[1] ?? match[2]) : null;
 }
 
-before(() => {
-  execFileSync('npm', ['run', 'build'], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-});
-
 test('static build outputs valid robots.txt, sitemap, favicons, and 1200x630 og-card.png', () => {
+  assert.equal(
+    fs.existsSync(INDEX_HTML_PATH),
+    true,
+    'Expected dist/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
+
   // robots.txt
   const robotsPath = path.join(DIST_DIR, 'robots.txt');
   assert.equal(fs.existsSync(robotsPath), true, 'Expected dist/robots.txt to exist');
@@ -99,7 +96,11 @@ test('static build outputs valid robots.txt, sitemap, favicons, and 1200x630 og-
 });
 
 test('dist/index.html renders favicons, canonical link, Open Graph, Twitter Cards, and valid JSON-LD with zero runtime JS', () => {
-  assert.equal(fs.existsSync(INDEX_HTML_PATH), true, 'Expected dist/index.html to exist');
+  assert.equal(
+    fs.existsSync(INDEX_HTML_PATH),
+    true,
+    'Expected dist/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
   const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 
   // Base-aware favicon links (both SVG and ICO)

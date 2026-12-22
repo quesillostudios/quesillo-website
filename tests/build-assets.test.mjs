@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import astroConfig from '../astro.config.mjs';
@@ -18,7 +17,11 @@ const ASTRO_WOFF2_PATTERN = new RegExp(`^${ESCAPED_BASE_PREFIX}\\/_astro\\/.+\\.
 
 function assertBuiltLocalePage({ htmlPath, expectedLang, expectedSwitchHref, expectedSwitchLang, expectedSwitchLabel }) {
   const label = path.relative(ROOT, htmlPath);
-  assert.equal(fs.existsSync(htmlPath), true, `Expected ${label} to be generated`);
+  assert.equal(
+    fs.existsSync(htmlPath),
+    true,
+    `Expected ${label} to exist; run \`npm run build\` (or \`npm test\`) first`,
+  );
   const html = fs.readFileSync(htmlPath, 'utf8');
 
   // Correct <html lang="..."> attribute
@@ -145,12 +148,6 @@ test('static build emits Spanish (/) and English (/en/) pages with hreflang, inl
     routing: {
       prefixDefaultLocale: false,
     },
-  });
-
-  execFileSync('npm', ['run', 'build'], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
   });
 
   assertBuiltLocalePage({
