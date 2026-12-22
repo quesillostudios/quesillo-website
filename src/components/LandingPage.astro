@@ -9,7 +9,6 @@ import Card from './Card.astro';
 import Input from './Input.astro';
 import Link from './Link.astro';
 import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
-import { buildOrganizationJsonLd } from '../lib/seo';
 import { formatDate, withBase } from '../lib/urls';
 
 export interface Props {
@@ -37,7 +36,6 @@ const alternates: AlternateLink[] = [
 ];
 
 const canonicalPath = locale === DEFAULT_LOCALE ? '/' : `/${locale}/`;
-const orgJsonLd = buildOrganizationJsonLd(Astro.site);
 const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.contact.mailtoSubject)}`;
 ---
 
@@ -49,7 +47,6 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
   skipNavLabel={t.skipNav.navLabel}
   skipLinkLabel={t.skipNav.linkLabel}
   alternates={alternates}
-  jsonLd={orgJsonLd}
 >
   <header class="qs-nav-wrap">
     <nav class="qs-nav" aria-label={t.nav.ariaLabel}>
@@ -457,6 +454,10 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
   }
 
   @media (max-width: 640px) {
+    .qs-nav-wrap {
+      position: static;
+    }
+
     .qs-nav {
       flex-wrap: wrap;
       justify-content: space-between;

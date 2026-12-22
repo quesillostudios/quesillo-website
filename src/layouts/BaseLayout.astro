@@ -24,7 +24,13 @@ export interface Props {
   ogImageAlt?: string;
   publishedTime?: string;
   jsonLd?: JsonLdObject | JsonLdObject[];
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
+
+const SITE_NAME = 'Quesillo Studios';
+const DEFAULT_OG_IMAGE = '/og-card.png';
+const DEFAULT_OG_IMAGE_ALT =
+  'Quesillo Studios — Learn, teach, and produce videogames';
 
 const {
   title,
@@ -35,10 +41,11 @@ const {
   alternates = [],
   canonicalPath,
   ogType = 'website',
-  ogImage = '/press/quesillo-studios-banner.png',
-  ogImageAlt = 'Quesillo Studios — Learn, teach, and produce videogames',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
   publishedTime,
   jsonLd,
+  structuredData,
 } = Astro.props;
 
 const t = getTranslations(lang);
@@ -46,13 +53,51 @@ const resolvedDescription = description ?? t.meta.description;
 const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
 const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
 
+const siteRootUrl = toAbsoluteUrl('/', Astro.site);
 const canonicalUrl = canonicalPath
   ? toAbsoluteUrl(canonicalPath, Astro.site)
   : new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 
-const resolvedOgImage = toAbsoluteUrl(ogImage, Astro.site);
-const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
+const ogImageUrl = toAbsoluteUrl(ogImage, Astro.site);
+const faviconSvgHref = withBase('/favicon.svg');
+const faviconIcoHref = withBase('/favicon.ico');
+
+const defaultStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteRootUrl}#organization`,
+      name: SITE_NAME,
+      url: siteRootUrl,
+      logo: ogImageUrl,
+      description: resolvedDescription,
+      email: 'mailto:dispatch@quesillostudios.com',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteRootUrl}#website`,
+      name: SITE_NAME,
+      url: siteRootUrl,
+      description: resolvedDescription,
+      inLanguage: lang,
+      publisher: {
+        '@id': `${siteRootUrl}#organization`,
+      },
+    },
+  ],
+};
+
+const customStructuredData = jsonLd ?? structuredData;
+const jsonLdPayload = customStructuredData
+  ? Array.isArray(customStructuredData)
+    ? { '@context': 'https://schema.org', '@graph': customStructuredData }
+    : '@context' in customStructuredData
+      ? customStructuredData
+      : { '@context': 'https://schema.org', ...customStructuredData }
+  : defaultStructuredData;
+
+const serializedJsonLd = JSON.stringify(jsonLdPayload).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -62,8 +107,9 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href={faviconSvgHref} type="image/svg+xml" />
+    <link rel="icon" href={faviconIcoHref} sizes="any" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
     {
       alternates.map((alt) => (
         <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
@@ -71,12 +117,12 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     }
 
     <!-- Open Graph -->
-    <meta property="og:site_name" content="Quesillo Studios" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
@@ -84,7 +130,7 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={resolvedDescription} />
-    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link
       rel="preload"
@@ -100,13 +146,8 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
       type="font/woff2"
       crossorigin
     />
+    <script type="application/ld+json" set:html={serializedJsonLd} />
     <title>{title}</title>
-
-    {
-      jsonLdBlocks.map((block) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
-      ))
-    }
   </head>
   <body>
     <nav class="qs-skip-nav" aria-label={resolvedSkipNavLabel}>

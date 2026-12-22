@@ -37,7 +37,10 @@ function extractJsonLdBlocks(html) {
   const matches = [
     ...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi),
   ];
-  return matches.map((m) => JSON.parse(m[1]));
+  return matches.flatMap((m) => {
+    const parsed = JSON.parse(m[1]);
+    return Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+  });
 }
 
 test('all core routes build statically with zero client JavaScript and zero legacy libraries', () => {
