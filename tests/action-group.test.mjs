@@ -39,17 +39,17 @@ test('ActionGroup.astro defines hero/card/form contexts, named slots, zero runti
   assert.match(source, /max-width:\s*100%;/);
 });
 
-test('index.astro uses ActionGroup for hero, cards, and contact form with at most one primary slot per group', () => {
-  const indexSource = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with at most one primary slot per group', () => {
+  const landingSource = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
-  assert.match(indexSource, /import ActionGroup from '\.\.\/components\/ActionGroup\.astro';/);
-  assert.doesNotMatch(indexSource, /qs-hero__actions|qs-card__actions|qs-form__actions/);
+  assert.match(landingSource, /import ActionGroup from '\.\/ActionGroup\.astro';/);
+  assert.doesNotMatch(landingSource, /qs-hero__actions|qs-card__actions|qs-form__actions/);
 
-  const groups = [...indexSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
+  const groups = [...landingSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
   assert.equal(groups.length, 5, `Expected 5 ActionGroup instances (1 hero, 3 cards, 1 form), found ${groups.length}`);
 
   const contexts = groups.map((m) => m[1].match(/context="([^"]+)"/)?.[1]);
-  assert.deepEqual(contexts, ['hero', 'card', 'card', 'hero', 'form']);
+  assert.deepEqual(contexts, ['hero', 'card', 'card', 'card', 'form']);
 
   for (const [, attrs, body] of groups) {
     const primarySlots = body.match(/slot="primary"/g) ?? [];
@@ -64,19 +64,19 @@ test('index.astro uses ActionGroup for hero, cards, and contact form with at mos
     );
   }
 
-  // Hero group: primary Explore Games Catalog, secondary Press Kit & Review Keys, tertiary Studio Devlogs
+  // Hero group: primary, secondary, tertiary slots
   const heroBody = groups[0][2];
-  assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>Explore Games Catalog<\/Button>/);
-  assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>Press Kit &amp; Review Keys<\/Button>/);
-  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>Studio Devlogs<\/Button>/);
+  assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>\{t\.hero\.primaryCta\}<\/Button>/);
+  assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
+  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>\{t\.hero\.tertiaryCta\}<\/Button>/);
 
-  // Form group: Email Dispatch in primary, Clear Form in tertiary, disabled Signup Unavailable in disabled-status
+  // Form group: mailto primary, reset tertiary, disabled submit in disabled-status
   const formBody = groups[4][2];
-  assert.match(formBody, /slot="primary"[\s\S]*?variant="primary"[\s\S]*?href="mailto:[\s\S]*?Email Dispatch/);
-  assert.match(formBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*type="reset"[^>]*>Clear Form<\/Button>/);
+  assert.match(formBody, /slot="primary"[\s\S]*?variant="primary"[\s\S]*?href=\{mailtoHref\}[\s\S]*?\{t\.contact\.emailCta\}/);
+  assert.match(formBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*type="reset"[^>]*>\{t\.contact\.resetCta\}<\/Button>/);
   assert.match(
     formBody,
-    /slot="disabled-status"[^>]*type="submit"[^>]*disabled[^>]*>[\s\S]*?Signup Unavailable/,
+    /slot="disabled-status"[^>]*type="submit"[^>]*disabled[^>]*>[\s\S]*?\{t\.contact\.submitDisabledCta\}/,
   );
 });
 

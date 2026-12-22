@@ -1,0 +1,444 @@
+---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout, { type AlternateLink } from '../layouts/BaseLayout.astro';
+import ActionGroup from './ActionGroup.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import Input from './Input.astro';
+import Link from './Link.astro';
+import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const switchLocale = t.nav.languageSwitcher.targetLocale;
+const switchHref = getRelativeLocaleUrl(switchLocale);
+const alternates: AlternateLink[] = [
+  { hreflang: 'es', href: getAbsoluteLocaleUrl('es') },
+  { hreflang: 'en', href: getAbsoluteLocaleUrl('en') },
+  { hreflang: 'x-default', href: getAbsoluteLocaleUrl(DEFAULT_LOCALE) },
+];
+
+const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.contact.mailtoSubject)}`;
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  lang={locale}
+  skipNavLabel={t.skipNav.navLabel}
+  skipLinkLabel={t.skipNav.linkLabel}
+  alternates={alternates}
+>
+  <header class="qs-nav-wrap">
+    <nav class="qs-nav" aria-label={t.nav.ariaLabel}>
+      <a class="qs-brand" href="#top">
+        <span class="qs-brand__mark" aria-hidden="true">Q</span>
+        <span class="qs-brand__name">{t.nav.brandName}</span>
+      </a>
+      <ul class="qs-nav__links">
+        <li><Link href="#games">{t.nav.games}</Link></li>
+        <li><Link href="#craft">{t.nav.craft}</Link></li>
+        <li><Link href="#contact">{t.nav.contact}</Link></li>
+        <li>
+          <Link href={switchHref} lang={switchLocale} hreflang={switchLocale} class="qs-nav__lang">
+            {t.nav.languageSwitcher.label}
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-hero">
+      <div class="qs-hero__eyebrow">{t.hero.eyebrow}</div>
+      <h1 class="qs-hero__title">
+        {t.hero.title}
+      </h1>
+      <div class="qs-hero__body-row">
+        <p class="qs-hero__lead">
+          {t.hero.lead}
+        </p>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href="#games">{t.hero.primaryCta}</Button>
+          <Button slot="secondary" variant="secondary" href="#contact">{t.hero.secondaryCta}</Button>
+          <Button slot="tertiary" variant="tertiary" href="#craft">{t.hero.tertiaryCta}</Button>
+        </ActionGroup>
+      </div>
+    </section>
+
+    <section id="games" class="qs-section qs-section--tonal" aria-labelledby="games-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.games.kicker}</span>
+          <h2 id="games-heading">{t.games.heading}</h2>
+        </div>
+
+        <div class="qs-grid">
+          <Card interactive>
+            <span class="qs-kicker">{t.games.cards.orbitalDrift.kicker}</span>
+            <h3>{t.games.cards.orbitalDrift.title}</h3>
+            <p>{t.games.cards.orbitalDrift.description}</p>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#contact">
+                {t.games.cards.orbitalDrift.secondaryCta}
+              </Button>
+              <Button slot="tertiary" variant="tertiary" href="#craft">
+                {t.games.cards.orbitalDrift.tertiaryCta}
+              </Button>
+            </ActionGroup>
+          </Card>
+
+          <Card interactive>
+            <span class="qs-kicker">{t.games.cards.glassMeridian.kicker}</span>
+            <h3>{t.games.cards.glassMeridian.title}</h3>
+            <p>{t.games.cards.glassMeridian.description}</p>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#contact">
+                {t.games.cards.glassMeridian.secondaryCta}
+              </Button>
+              <Button slot="tertiary" variant="tertiary" href="#craft">
+                {t.games.cards.glassMeridian.tertiaryCta}
+              </Button>
+            </ActionGroup>
+          </Card>
+
+          <Card interactive>
+            <span class="qs-kicker">{t.games.cards.brandTokens.kicker}</span>
+            <h3>{t.games.cards.brandTokens.title}</h3>
+            <p>{t.games.cards.brandTokens.description}</p>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href="#craft">
+                {t.games.cards.brandTokens.secondaryCta}
+              </Button>
+            </ActionGroup>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="qs-section" aria-labelledby="craft-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.craft.kicker}</span>
+          <h2 id="craft-heading">{t.craft.heading}</h2>
+        </div>
+
+        <div class="qs-metrics">
+          <Card surface="low">
+            <span class="qs-metric__label">{t.craft.metrics.primaryCta.label}</span>
+            <p class="qs-metric__value">{t.craft.metrics.primaryCta.value}</p>
+            <p>{t.craft.metrics.primaryCta.description}</p>
+          </Card>
+
+          <Card surface="low">
+            <span class="qs-metric__label">{t.craft.metrics.secondaryCta.label}</span>
+            <p class="qs-metric__value">{t.craft.metrics.secondaryCta.value}</p>
+            <p>{t.craft.metrics.secondaryCta.description}</p>
+          </Card>
+
+          <Card surface="low">
+            <span class="qs-metric__label">{t.craft.metrics.interactiveBorders.label}</span>
+            <p class="qs-metric__value">{t.craft.metrics.interactiveBorders.value}</p>
+            <p>{t.craft.metrics.interactiveBorders.description}</p>
+          </Card>
+
+          <Card surface="low">
+            <span class="qs-metric__label">{t.craft.metrics.focusIndicator.label}</span>
+            <p class="qs-metric__value">{t.craft.metrics.focusIndicator.value}</p>
+            <p>{t.craft.metrics.focusIndicator.description}</p>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="qs-section qs-section--tonal" aria-labelledby="contact-heading">
+      <div class="qs-container qs-contact">
+        <div class="qs-contact__copy">
+          <span class="qs-kicker">{t.contact.kicker}</span>
+          <h2 id="contact-heading">{t.contact.heading}</h2>
+          <p>{t.contact.lead}</p>
+        </div>
+
+        <Card surface="high" class="qs-contact__form-card">
+          <form class="qs-form" method="post" aria-describedby="dispatch-status">
+            <Input
+              id="visitor-name"
+              name="name"
+              label={t.contact.nameLabel}
+              placeholder={t.contact.namePlaceholder}
+              autocomplete="name"
+              required
+              requiredText={t.contact.requiredText}
+            />
+            <Input
+              id="visitor-email"
+              name="email"
+              type="email"
+              label={t.contact.emailLabel}
+              placeholder={t.contact.emailPlaceholder}
+              autocomplete="email"
+              helperText={t.contact.emailHelperText}
+              required
+              requiredText={t.contact.requiredText}
+            />
+            <p id="dispatch-status" class="qs-form__notice" role="status">
+              {t.contact.notice}
+            </p>
+            <ActionGroup context="form">
+              <Button slot="primary" variant="primary" href={mailtoHref}>
+                {t.contact.emailCta}
+              </Button>
+              <Button slot="tertiary" variant="tertiary" type="reset">{t.contact.resetCta}</Button>
+              <Button slot="disabled-status" variant="secondary" type="submit" disabled>
+                {t.contact.submitDisabledCta}
+              </Button>
+            </ActionGroup>
+          </form>
+        </Card>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qs-footer">
+    <div class="qs-container qs-footer__inner">
+      <p>{t.footer.summary}</p>
+      <Link href="#top">{t.footer.backToTop}</Link>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  .qs-nav-wrap {
+    position: sticky;
+    top: var(--space-4);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .qs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: 72rem;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--component-card-border);
+    background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-ambient);
+  }
+
+  .qs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-on-surface);
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-headline-sm);
+    letter-spacing: var(--font-letter-spacing-tight);
+    border-radius: var(--radius-sm);
+  }
+
+  .qs-brand__mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-default);
+    border: 1px solid var(--component-card-border);
+    background-color: var(--component-brand-mark-bg);
+    color: var(--component-brand-mark-fg);
+    font-size: var(--font-size-body-md);
+  }
+
+  .qs-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-hero {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .qs-hero__eyebrow,
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-hero__title {
+    max-width: 18ch;
+  }
+
+  .qs-hero__body-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin-left: auto;
+    max-width: 44rem;
+  }
+
+  .qs-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    max-width: 42rem;
+  }
+
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .qs-metric__label {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-metric__value {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-metric);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-tight);
+    line-height: var(--font-line-height-headline-lg);
+    color: var(--color-on-surface);
+  }
+
+  .qs-contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .qs-contact__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .qs-form__notice {
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-height-body-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-footer {
+    padding-block: var(--space-8);
+  }
+
+  .qs-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--font-size-body-sm);
+  }
+
+  @media (max-width: 640px) {
+    .qs-nav {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-3);
+    }
+
+    .qs-brand {
+      font-size: var(--font-size-body-md);
+    }
+
+    .qs-nav__links {
+      gap: var(--space-4);
+      font-size: var(--font-size-body-sm);
+    }
+
+    .qs-container,
+    .qs-hero {
+      padding-inline: var(--space-4);
+    }
+  }
+
+  @media (max-height: 400px) {
+    .qs-nav-wrap {
+      position: static;
+    }
+  }
+</style>

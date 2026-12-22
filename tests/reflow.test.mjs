@@ -8,8 +8,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-test('responsive grid tracks in index.astro clamp rem minimums with min(100%, ...)', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+test('responsive grid tracks in LandingPage.astro clamp rem minimums with min(100%, ...)', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(
     indexAstro,
@@ -33,8 +33,8 @@ test('responsive grid tracks in index.astro clamp rem minimums with min(100%, ..
   );
 });
 
-test('navigation containers in index.astro allow flex wrapping without nowrap locks', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+test('navigation containers in LandingPage.astro allow flex wrapping without nowrap locks', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(
     indexAstro,
@@ -89,8 +89,8 @@ test('global body styles enable overflow-wrap: break-word for narrow 200% text r
   );
 });
 
-test('metric values in index.astro use fluid metric sizing and tabular-nums without nowrap locks', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+test('metric values in LandingPage.astro use fluid metric sizing and tabular-nums without nowrap locks', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
   const tokensCss = fs.readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
 
   assert.match(

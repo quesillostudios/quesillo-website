@@ -47,7 +47,7 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US
   description={pageDescription}
   lang={locale}
   canonicalPath={getNewsIndexPath(locale)}
-  alternates={alternates}
+  routeAlternates={alternates}
   jsonLd={buildOrganizationJsonLd(locale)}
 >
   <SiteHeader locale={locale} alternates={alternates} interactiveLanguageSwitcher={false} />

@@ -566,7 +566,7 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.match(cardAstro, /border:\s*1px solid var\(--component-card-border\);/);
   assert.match(cardAstro, /border-color:\s*var\(--component-card-border-hover\);/);
 
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
   assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);

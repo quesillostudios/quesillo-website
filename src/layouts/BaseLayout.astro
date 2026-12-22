@@ -2,14 +2,23 @@
 import '../styles/global.css';
 import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { SITE_ORIGIN, toAbsoluteUrl, type Locale, type RouteAlternates } from '../lib/i18n';
+import { SITE_ORIGIN, toAbsoluteUrl, type RouteAlternates } from '../lib/i18n';
+import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
+
+export interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
 
 export interface Props {
   title: string;
   description?: string;
   lang?: Locale;
+  skipNavLabel?: string;
+  skipLinkLabel?: string;
+  alternates?: AlternateLink[];
+  routeAlternates?: RouteAlternates;
   canonicalPath?: string;
-  alternates?: RouteAlternates;
   ogType?: 'website' | 'article';
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -17,20 +26,36 @@ export interface Props {
 
 const {
   title,
-  description = 'Quesillo Studios — Learn, teach, and produce videogames.',
-  lang = 'en',
+  lang = DEFAULT_LOCALE,
+  description,
+  skipNavLabel,
+  skipLinkLabel,
+  alternates = [],
+  routeAlternates,
   canonicalPath,
-  alternates,
   ogType = 'website',
   ogImage,
   jsonLd,
 } = Astro.props;
 
+const t = getTranslations(lang);
+const resolvedDescription = description ?? t.meta.description;
+const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
+const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
+
 const siteOrigin = Astro.site?.toString() ?? SITE_ORIGIN;
 const resolvedPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = toAbsoluteUrl(resolvedPath, siteOrigin);
-const enUrl = alternates ? toAbsoluteUrl(alternates.en, siteOrigin) : toAbsoluteUrl('/', siteOrigin);
-const esUrl = alternates ? toAbsoluteUrl(alternates.es, siteOrigin) : toAbsoluteUrl('/es/', siteOrigin);
+const resolvedAlternates: AlternateLink[] =
+  alternates.length > 0
+    ? alternates
+    : routeAlternates
+      ? [
+          { hreflang: 'en', href: toAbsoluteUrl(routeAlternates.en, siteOrigin) },
+          { hreflang: 'es', href: toAbsoluteUrl(routeAlternates.es, siteOrigin) },
+          { hreflang: 'x-default', href: toAbsoluteUrl(routeAlternates.en, siteOrigin) },
+        ]
+      : [];
 const resolvedOgImage = ogImage ? toAbsoluteUrl(ogImage, siteOrigin) : undefined;
 const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -40,15 +65,17 @@ const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {
+      resolvedAlternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
     <meta property="og:site_name" content="Quesillo Studios" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
@@ -56,7 +83,7 @@ const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
     <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <link
       rel="preload"
       href={outfitLatinWoff2}
@@ -79,17 +106,9 @@ const jsonLdEntries = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     }
   </head>
   <body>
-    {
-      lang === 'es' ? (
-        <nav class="qs-skip-nav" aria-label="Enlaces de salto">
-          <a class="qs-skip-link" href="#main-content">Ir al contenido principal</a>
-        </nav>
-      ) : (
-        <nav class="qs-skip-nav" aria-label="Skip links">
-          <a class="qs-skip-link" href="#main-content">Skip to main content</a>
-        </nav>
-      )
-    }
+    <nav class="qs-skip-nav" aria-label={resolvedSkipNavLabel}>
+      <a class="qs-skip-link" href="#main-content">{resolvedSkipLinkLabel}</a>
+    </nav>
     <slot />
   </body>
 </html>

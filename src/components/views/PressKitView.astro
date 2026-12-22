@@ -39,7 +39,7 @@ const canonicalPath = getPressPath(locale);
   description={pressData.subtitle}
   lang={locale}
   canonicalPath={canonicalPath}
-  alternates={alternates}
+  routeAlternates={alternates}
   jsonLd={[
     buildOrganizationJsonLd(locale),
     buildContactPageJsonLd(locale, toAbsoluteUrl(canonicalPath)),

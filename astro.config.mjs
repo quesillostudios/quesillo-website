@@ -13,17 +13,17 @@ export default defineConfig({
     preact(),
     sitemap({
       i18n: {
-        defaultLocale: 'en',
+        defaultLocale: 'es',
         locales: {
-          en: 'en',
           es: 'es',
+          en: 'en',
         },
       },
     }),
   ],
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'es'],
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },

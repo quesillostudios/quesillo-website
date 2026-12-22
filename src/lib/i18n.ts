@@ -10,7 +10,7 @@ export interface RouteAlternates {
 }
 
 export function getHomePath(locale: Locale): string {
-  return locale === 'es' ? '/es/' : '/';
+  return locale === 'en' ? '/en/' : '/';
 }
 
 export function getGamesIndexPath(locale: Locale): string {

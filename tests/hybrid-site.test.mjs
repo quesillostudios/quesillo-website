@@ -33,6 +33,7 @@ function walkFiles(dir) {
 test('hybrid build pre-renders bilingual routes, edge worker, XML sitemap, and AVIF/WebP media', () => {
   const expectedRoutes = [
     'index.html',
+    'en/index.html',
     'es/index.html',
     'games/index.html',
     'es/juegos/index.html',
@@ -73,8 +74,22 @@ test('hybrid build pre-renders bilingual routes, edge worker, XML sitemap, and A
 });
 
 test('bilingual pages emit reciprocal hreflang, canonical, Open Graph, and valid JSON-LD metadata', () => {
+  // Landing pages (/ is Spanish default, /en/ is English) emit reciprocal hreflang, canonical, and Open Graph
+  const landingEnHtml = readDistHtml('en/index.html');
+  const landingEsHtml = readDistHtml('index.html');
+  assert.match(landingEnHtml, /<html\s+lang="en"/i);
+  assert.match(landingEsHtml, /<html\s+lang="es"/i);
+  assert.ok(landingEnHtml.includes('<link rel="canonical" href="https://quesillostudios.com/en/"'));
+  assert.ok(landingEsHtml.includes('<link rel="canonical" href="https://quesillostudios.com/"'));
+  for (const html of [landingEnHtml, landingEsHtml]) {
+    assert.ok(html.includes('<link rel="alternate" hreflang="es" href="https://quesillostudios.com/"'));
+    assert.ok(html.includes('<link rel="alternate" hreflang="en" href="https://quesillostudios.com/en/"'));
+    assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://quesillostudios.com/"'));
+    assert.match(html, /<meta\s+property="og:title"/i);
+    assert.match(html, /<meta\s+property="og:locale"/i);
+  }
+
   const pairs = [
-    ['index.html', 'es/index.html', 'https://quesillostudios.com/', 'https://quesillostudios.com/es/'],
     [
       'games/index.html',
       'es/juegos/index.html',
@@ -125,6 +140,7 @@ test('bilingual pages emit reciprocal hreflang, canonical, Open Graph, and valid
 test('non-interactive pages ship zero Preact runtime bytes and interactive pages use deferred hydration <= 75 KB gzipped', () => {
   const nonInteractivePages = [
     'index.html',
+    'en/index.html',
     'es/index.html',
     'games/punchball-street/index.html',
     'es/juegos/punchball-street/index.html',
