@@ -27,7 +27,7 @@ const classes = ['qs-action-group', `qs-action-group--${context}`, className]
       )
     }
     {
-      context === 'hero' && hasPrimary && hasSupporting && (
+      context === 'hero' && hasPrimary && hasSecondary && hasTertiary && (
         <span class="qs-action-group__divider" aria-hidden="true" />
       )
     }
@@ -61,7 +61,7 @@ const classes = ['qs-action-group', `qs-action-group--${context}`, className]
   .qs-action-group {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-5);
     min-width: 0;
     max-width: 100%;
   }
@@ -87,7 +87,7 @@ const classes = ['qs-action-group', `qs-action-group--${context}`, className]
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .qs-action-group__primary,

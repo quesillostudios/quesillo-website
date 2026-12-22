@@ -64,11 +64,11 @@ test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with 
     );
   }
 
-  // Hero group: primary, secondary, tertiary slots
+  // Hero group: two-CTA hierarchy (primary + secondary, no tertiary)
   const heroBody = groups[0][2];
   assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>\{t\.hero\.primaryCta\}<\/Button>/);
   assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
-  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>\{t\.hero\.tertiaryCta\}<\/Button>/);
+  assert.doesNotMatch(heroBody, /slot="tertiary"/, 'Expected hero ActionGroup to omit tertiary CTA');
 
   // Form group: mailto primary, reset tertiary, disabled submit in disabled-status
   const formBody = groups[4][2];
@@ -122,19 +122,19 @@ test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and bu
   }
 });
 
-test('LandingPage.astro aligns project card action rows with CSS subgrid', () => {
+test('LandingPage.astro aligns secondary project card action rows with CSS subgrid', () => {
   const landingSource = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(
     landingSource,
-    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s*>\s*:global\(\.qs-card\)\s*\{[^}]*display:\s*grid;[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*span\s+4;[^}]*row-gap:\s*var\(--space-4\);/s,
-    'Expected .qs-grid > :global(.qs-card) inside @supports (grid-template-rows: subgrid) to define 4-row subgrid tracks',
+    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s*>\s*:global\(\.qs-project--secondary\)\s*\{[^}]*display:\s*grid;[^}]*grid-template-rows:\s*subgrid;[^}]*grid-row:\s*span\s+4;[^}]*row-gap:\s*var\(--space-4\);/s,
+    'Expected .qs-grid > :global(.qs-project--secondary) inside @supports (grid-template-rows: subgrid) to define 4-row subgrid tracks',
   );
 
   assert.match(
     landingSource,
-    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s+:global\(\.qs-action-group--card\)\s*\{[^}]*margin-top:\s*0;[^}]*align-self:\s*start;/s,
-    'Expected .qs-grid :global(.qs-action-group--card) inside @supports (grid-template-rows: subgrid) to reset margin-top and align-self: start',
+    /@supports\s*\(\s*grid-template-rows:\s*subgrid\s*\)\s*\{[\s\S]*?\.qs-grid\s+:global\(\.qs-project--secondary\s+\.qs-action-group--card\)\s*\{[^}]*margin-top:\s*0;[^}]*align-self:\s*start;/s,
+    'Expected .qs-grid :global(.qs-project--secondary .qs-action-group--card) inside @supports (grid-template-rows: subgrid) to reset margin-top and align-self: start',
   );
 });
 

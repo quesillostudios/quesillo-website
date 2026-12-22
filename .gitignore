@@ -4,6 +4,7 @@ node_modules/
 # Build output
 dist/
 .astro/
+.lighthouseci/
 
 # Logs
 npm-debug.log*
