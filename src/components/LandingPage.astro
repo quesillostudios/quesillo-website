@@ -24,6 +24,8 @@ const alternates: AlternateLink[] = [
 ];
 
 const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.contact.mailtoSubject)}`;
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+const showcaseSrc = `${basePrefix}/orbital-drift-showcase.svg`;
 ---
 
 <BaseLayout
@@ -88,20 +90,38 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   <main id="main-content" class="qs-main" tabindex="-1">
     <section id="top" class="qs-hero">
-      <div class="qs-hero__eyebrow">{t.hero.eyebrow}</div>
-      <h1 class="qs-hero__title">
-        {t.hero.title}
-      </h1>
-      <div class="qs-hero__body-row">
-        <p class="qs-hero__lead">
-          {t.hero.lead}
-        </p>
+      <div class="qs-hero__content">
+        <div class="qs-hero__intro">
+          <div class="qs-hero__eyebrow">{t.hero.eyebrow}</div>
+          <h1 class="qs-hero__title">
+            {t.hero.title}
+          </h1>
+          <p class="qs-hero__lead">
+            {t.hero.lead}
+          </p>
+        </div>
         <ActionGroup context="hero">
           <Button slot="primary" variant="primary" href="#games">{t.hero.primaryCta}</Button>
           <Button slot="secondary" variant="secondary" href="#contact">{t.hero.secondaryCta}</Button>
-          <Button slot="tertiary" variant="tertiary" href="#craft">{t.hero.tertiaryCta}</Button>
         </ActionGroup>
       </div>
+
+      <figure class="qs-hero__showcase">
+        <div class="qs-hero__showcase-media">
+          <img
+            src={showcaseSrc}
+            alt={t.hero.showcaseAlt}
+            width="800"
+            height="500"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="qs-hero__showcase-caption">
+          <span>{t.hero.showcaseCaption}</span>
+          <span class="qs-hero__showcase-dot" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
     </section>
 
     <section id="games" class="qs-section qs-section--tonal" aria-labelledby="games-heading">
@@ -112,21 +132,35 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
         </div>
 
         <div class="qs-grid">
-          <Card interactive>
-            <span class="qs-kicker">{t.games.cards.orbitalDrift.kicker}</span>
-            <h3>{t.games.cards.orbitalDrift.title}</h3>
-            <p>{t.games.cards.orbitalDrift.description}</p>
-            <ActionGroup context="card">
-              <Button slot="secondary" variant="secondary" href="#contact">
-                {t.games.cards.orbitalDrift.secondaryCta}
-              </Button>
-              <Button slot="tertiary" variant="tertiary" href="#craft">
-                {t.games.cards.orbitalDrift.tertiaryCta}
-              </Button>
-            </ActionGroup>
+          <Card interactive class="qs-project--flagship">
+            <div class="qs-project__media">
+              <img
+                src={showcaseSrc}
+                alt={t.hero.showcaseAlt}
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="qs-project__body">
+              <div class="qs-project__copy">
+                <span class="qs-kicker">{t.games.cards.orbitalDrift.kicker}</span>
+                <h3>{t.games.cards.orbitalDrift.title}</h3>
+                <p>{t.games.cards.orbitalDrift.description}</p>
+              </div>
+              <ActionGroup context="card">
+                <Button slot="secondary" variant="secondary" href="#contact">
+                  {t.games.cards.orbitalDrift.secondaryCta}
+                </Button>
+                <Button slot="tertiary" variant="tertiary" href="#craft">
+                  {t.games.cards.orbitalDrift.tertiaryCta}
+                </Button>
+              </ActionGroup>
+            </div>
           </Card>
 
-          <Card interactive>
+          <Card interactive class="qs-project--secondary">
             <span class="qs-kicker">{t.games.cards.glassMeridian.kicker}</span>
             <h3>{t.games.cards.glassMeridian.title}</h3>
             <p>{t.games.cards.glassMeridian.description}</p>
@@ -140,7 +174,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
             </ActionGroup>
           </Card>
 
-          <Card interactive>
+          <Card interactive class="qs-project--secondary">
             <span class="qs-kicker">{t.games.cards.brandTokens.kicker}</span>
             <h3>{t.games.cards.brandTokens.title}</h3>
             <p>{t.games.cards.brandTokens.description}</p>
@@ -162,29 +196,40 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
         </div>
 
         <div class="qs-metrics">
-          <Card surface="low">
-            <span class="qs-metric__label">{t.craft.metrics.primaryCta.label}</span>
-            <p class="qs-metric__value">{t.craft.metrics.primaryCta.value}</p>
+          <Card surface="high" class="qs-metric--featured">
+            <div class="qs-metric__head">
+              <span class="qs-metric__label">{t.craft.metrics.primaryCta.label}</span>
+              <p class="qs-metric__value qs-metric__value--featured">{t.craft.metrics.primaryCta.value}</p>
+            </div>
             <p>{t.craft.metrics.primaryCta.description}</p>
+            <span class="qs-metric__meta">WCAG 2.2 AA · SC 1.4.3 / G18</span>
           </Card>
 
-          <Card surface="low">
-            <span class="qs-metric__label">{t.craft.metrics.secondaryCta.label}</span>
-            <p class="qs-metric__value">{t.craft.metrics.secondaryCta.value}</p>
-            <p>{t.craft.metrics.secondaryCta.description}</p>
-          </Card>
+          <div class="qs-metrics__stack">
+            <Card surface="low" class="qs-metric--row">
+              <div class="qs-metric__row-stat">
+                <span class="qs-metric__label">{t.craft.metrics.secondaryCta.label}</span>
+                <p class="qs-metric__value">{t.craft.metrics.secondaryCta.value}</p>
+              </div>
+              <p class="qs-metric__row-desc">{t.craft.metrics.secondaryCta.description}</p>
+            </Card>
 
-          <Card surface="low">
-            <span class="qs-metric__label">{t.craft.metrics.interactiveBorders.label}</span>
-            <p class="qs-metric__value">{t.craft.metrics.interactiveBorders.value}</p>
-            <p>{t.craft.metrics.interactiveBorders.description}</p>
-          </Card>
+            <Card surface="low" class="qs-metric--row">
+              <div class="qs-metric__row-stat">
+                <span class="qs-metric__label">{t.craft.metrics.interactiveBorders.label}</span>
+                <p class="qs-metric__value">{t.craft.metrics.interactiveBorders.value}</p>
+              </div>
+              <p class="qs-metric__row-desc">{t.craft.metrics.interactiveBorders.description}</p>
+            </Card>
 
-          <Card surface="low">
-            <span class="qs-metric__label">{t.craft.metrics.focusIndicator.label}</span>
-            <p class="qs-metric__value">{t.craft.metrics.focusIndicator.value}</p>
-            <p>{t.craft.metrics.focusIndicator.description}</p>
-          </Card>
+            <Card surface="low" class="qs-metric--row">
+              <div class="qs-metric__row-stat">
+                <span class="qs-metric__label">{t.craft.metrics.focusIndicator.label}</span>
+                <p class="qs-metric__value">{t.craft.metrics.focusIndicator.value}</p>
+              </div>
+              <p class="qs-metric__row-desc">{t.craft.metrics.focusIndicator.description}</p>
+            </Card>
+          </div>
         </div>
       </div>
     </section>
@@ -265,7 +310,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     width: 100%;
     max-width: 72rem;
     padding: var(--space-3) var(--space-6);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--component-card-border);
     background-color: color-mix(in srgb, var(--color-surface-container-low) 85%, transparent);
     backdrop-filter: blur(20px);
@@ -356,37 +401,94 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     max-width: 72rem;
     margin-inline: auto;
     padding-inline: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .qs-hero__content {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    align-items: flex-start;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  .qs-hero__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
   }
 
   .qs-hero__eyebrow,
   .qs-kicker {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
     font-weight: var(--font-weight-medium);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
   }
 
   .qs-hero__title {
-    max-width: 18ch;
-  }
-
-  .qs-hero__body-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    margin-left: auto;
-    max-width: 44rem;
+    max-width: 16ch;
   }
 
   .qs-hero__lead {
+    max-width: 36rem;
     font-size: var(--font-size-body-lg);
     line-height: var(--font-line-height-body-lg);
     color: var(--color-on-surface-variant);
+  }
+
+  .qs-hero__showcase {
+    margin: 0;
+    min-width: 0;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--component-card-border);
+    background-color: var(--color-surface-container-low);
+    box-shadow: var(--shadow-ambient);
+    overflow: hidden;
+  }
+
+  .qs-hero__showcase-media {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    overflow: hidden;
+  }
+
+  .qs-hero__showcase-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .qs-hero__showcase-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--component-card-border);
+    background-color: var(--color-surface-container-lowest);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label-md);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-hero__showcase-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
   }
 
   .qs-section {
@@ -407,19 +509,67 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   .qs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
+  }
+
+  .qs-grid :global(.qs-project--flagship) {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .qs-project__media {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    overflow: hidden;
+  }
+
+  .qs-project__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .qs-project__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    min-width: 0;
+  }
+
+  .qs-project__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
   }
 
   .qs-metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
+  .qs-metrics :global(.qs-metric--featured) {
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .qs-metric__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
   .qs-metric__label {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
@@ -433,6 +583,86 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     letter-spacing: var(--font-letter-spacing-tight);
     line-height: var(--font-line-height-headline-lg);
     color: var(--color-on-surface);
+  }
+
+  .qs-metric__value--featured {
+    font-size: var(--font-size-display-lg);
+    line-height: var(--font-line-height-display-lg);
+    color: var(--color-primary);
+  }
+
+  .qs-metric__meta {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--component-card-border);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label-sm);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-metrics__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .qs-metrics :global(.qs-metric--row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .qs-metric__row-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .qs-metric__row-desc {
+    min-width: 0;
+  }
+
+  @media (min-width: 52em) {
+    .qs-hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-10);
+    }
+
+    .qs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .qs-grid :global(.qs-project--flagship) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .qs-project__media {
+      aspect-ratio: auto;
+      min-height: 21rem;
+      height: 100%;
+    }
+
+    .qs-project__body {
+      padding: var(--space-8);
+    }
+
+    .qs-metrics {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-6);
+      align-items: stretch;
+    }
+
+    .qs-metrics :global(.qs-metric--row) {
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--space-5);
+    }
   }
 
   .qs-contact {
@@ -473,7 +703,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     font-size: var(--font-size-body-sm);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 52em) {
     .qs-nav-wrap {
       position: static;
     }
@@ -509,10 +739,22 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     }
   }
 
-  @media (max-height: 400px) {
+  @media (max-height: 30em) {
     .qs-nav-wrap {
       position: static;
     }
+
+    .qs-nav {
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .qs-nav-wrap[data-nav-unstick='true'] {
+    position: static;
+  }
+
+  .qs-nav-wrap[data-nav-unstick='true'] .qs-nav {
+    border-radius: var(--radius-lg);
   }
 
   @media (forced-colors: active) {
@@ -545,5 +787,68 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: var(--focus-ring-offset);
     }
+
+    .qs-hero__showcase {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .qs-hero__showcase-caption,
+    .qs-metric__meta {
+      border-top-color: ButtonText;
+    }
+
+    .qs-hero__showcase-dot {
+      background-color: ButtonText;
+    }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const navWrap = document.querySelector('header.qs-nav-wrap');
+    const nav = navWrap?.querySelector('.qs-nav');
+    if (!navWrap || !nav) return;
+
+    const unstickQuery = window.matchMedia('(max-width: 52em), (max-height: 30em)');
+
+    const syncNav = () => {
+      if (unstickQuery.matches) {
+        navWrap.removeAttribute('data-nav-unstick');
+        root.removeAttribute('data-nav-unstick');
+        root.style.removeProperty('--nav-scroll-offset');
+        return;
+      }
+
+      const items = [...nav.querySelectorAll('.qs-brand, .qs-nav__links > li, .qs-nav__lang')];
+      const rects = items.map((el) => el.getBoundingClientRect());
+      const minBottom = Math.min(...rects.map((r) => r.bottom));
+      const wrapped = rects.some((r) => r.top >= minBottom - 2);
+
+      const rootFontSize = parseFloat(getComputedStyle(root).fontSize) || 16;
+      const parsedTop = parseFloat(getComputedStyle(navWrap).top);
+      const stickyTop = Number.isFinite(parsedTop) ? parsedTop : rootFontSize;
+      const stickyBottomOffset = stickyTop + navWrap.getBoundingClientRect().height;
+      const exceedsViewport = stickyBottomOffset > window.innerHeight * 0.25;
+
+      if (wrapped || exceedsViewport) {
+        navWrap.setAttribute('data-nav-unstick', 'true');
+        root.setAttribute('data-nav-unstick', 'true');
+        root.style.removeProperty('--nav-scroll-offset');
+      } else {
+        navWrap.removeAttribute('data-nav-unstick');
+        root.removeAttribute('data-nav-unstick');
+        const offsetPx = Math.max(Math.ceil(stickyBottomOffset + 16), Math.ceil(rootFontSize * 6));
+        root.style.setProperty('--nav-scroll-offset', `${offsetPx}px`);
+      }
+    };
+
+    syncNav();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(syncNav).observe(navWrap);
+    }
+    window.addEventListener('resize', syncNav, { passive: true });
+    document.fonts?.ready.then(syncNav);
+  })();
+</script>
