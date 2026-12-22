@@ -4,10 +4,20 @@ import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wgh
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import type { JsonLdObject } from '../lib/seo';
 import { toAbsoluteUrl, withBase } from '../lib/urls';
+import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
+
+export interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
 
 export interface Props {
   title: string;
   description?: string;
+  lang?: Locale;
+  skipNavLabel?: string;
+  skipLinkLabel?: string;
+  alternates?: AlternateLink[];
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
@@ -18,7 +28,11 @@ export interface Props {
 
 const {
   title,
-  description = 'Quesillo Studios — An independent game studio on a mission to learn, teach, and produce videogames.',
+  lang = DEFAULT_LOCALE,
+  description,
+  skipNavLabel,
+  skipLinkLabel,
+  alternates = [],
   canonicalPath,
   ogType = 'website',
   ogImage = '/press/quesillo-studios-banner.png',
@@ -26,6 +40,11 @@ const {
   publishedTime,
   jsonLd,
 } = Astro.props;
+
+const t = getTranslations(lang);
+const resolvedDescription = description ?? t.meta.description;
+const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
+const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
 
 const canonicalUrl = canonicalPath
   ? toAbsoluteUrl(canonicalPath, Astro.site)
@@ -37,20 +56,25 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Quesillo Studios" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
@@ -59,10 +83,9 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={resolvedOgImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-
     <link
       rel="preload"
       href={outfitLatinWoff2}
@@ -86,8 +109,8 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     }
   </head>
   <body>
-    <nav class="qs-skip-nav" aria-label="Skip links">
-      <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    <nav class="qs-skip-nav" aria-label={resolvedSkipNavLabel}>
+      <a class="qs-skip-link" href="#main-content">{resolvedSkipLinkLabel}</a>
     </nav>
     <slot />
   </body>
