@@ -1,0 +1,329 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionGroup from './ActionGroup.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import Link from './Link.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { getTranslations, type Locale } from '../i18n/translations';
+import { localizeGame } from '../utils/content';
+import { assetPath, getAlternateLinks, localePath } from '../utils/routes';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const games = (await getCollection('games'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => localizeGame(entry, locale));
+
+const alternates = getAlternateLinks('press-kit');
+const pressMailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.pressKit.pressMailtoSubject)}`;
+const githubHref = 'https://github.com/quesillostudios';
+const faviconSvgHref = assetPath('favicon.svg');
+const ogCardHref = assetPath('og-card.png');
+const gamesHref = localePath(locale, 'games');
+---
+
+<BaseLayout
+  title={t.meta.pressKitTitle}
+  description={t.meta.pressKitDescription}
+  lang={locale}
+  skipNavLabel={t.skipNav.navLabel}
+  skipLinkLabel={t.skipNav.linkLabel}
+  alternates={alternates}
+>
+  <SiteHeader locale={locale} currentPath="press-kit" activeSection="press-kit" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-page-hero">
+      <div class="qs-container qs-page-hero__inner">
+        <span class="qs-kicker">{t.pressKit.kicker}</span>
+        <h1>{t.pressKit.heading}</h1>
+        <p class="qs-page-hero__lead">{t.pressKit.lead}</p>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href={pressMailtoHref}>
+            {t.pressKit.pressEmailCta}
+          </Button>
+          <Button slot="secondary" variant="secondary" href={githubHref} external>
+            {t.pressKit.githubCta}
+          </Button>
+          <Button slot="tertiary" variant="tertiary" href={gamesHref}>
+            {t.footer.games}
+          </Button>
+        </ActionGroup>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="facts-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.pressKit.factsKicker}</span>
+          <h2 id="facts-heading">{t.pressKit.factsHeading}</h2>
+        </div>
+
+        <div class="qs-metrics">
+          {
+            t.pressKit.facts.map((fact) => (
+              <Card surface="high">
+                <span class="qs-metric__label">{fact.label}</span>
+                <p class="qs-metric__value">{fact.value}</p>
+                <p>{fact.detail}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section" aria-labelledby="boilerplate-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.pressKit.boilerplateKicker}</span>
+          <h2 id="boilerplate-heading">{t.pressKit.boilerplateHeading}</h2>
+        </div>
+
+        <div class="qs-grid">
+          <Card surface="low">
+            <h3>{t.pressKit.shortBioTitle}</h3>
+            <p>{t.pressKit.shortBio}</p>
+          </Card>
+
+          <Card surface="low">
+            <h3>{t.pressKit.mediumBioTitle}</h3>
+            <p>{t.pressKit.mediumBio}</p>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="assets-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.pressKit.assetsKicker}</span>
+          <h2 id="assets-heading">{t.pressKit.assetsHeading}</h2>
+          <p>{t.pressKit.assetsLead}</p>
+        </div>
+
+        <div class="qs-grid">
+          <Card surface="high">
+            <div class="qs-asset-preview qs-asset-preview--mark" aria-hidden="true">
+              <span class="qs-asset-preview__badge">Q</span>
+            </div>
+            <h3>{t.pressKit.brandMarkTitle}</h3>
+            <p>{t.pressKit.brandMarkDescription}</p>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href={faviconSvgHref} external>
+                {t.pressKit.downloadSvgCta}
+              </Button>
+            </ActionGroup>
+          </Card>
+
+          <Card surface="high">
+            <div class="qs-asset-preview qs-asset-preview--card">
+              <img
+                src={ogCardHref}
+                alt={t.pressKit.ogCardTitle}
+                width="1200"
+                height="630"
+                loading="lazy"
+              />
+            </div>
+            <h3>{t.pressKit.ogCardTitle}</h3>
+            <p>{t.pressKit.ogCardDescription}</p>
+            <ActionGroup context="card">
+              <Button slot="secondary" variant="secondary" href={ogCardHref} external>
+                {t.pressKit.downloadOgCta}
+              </Button>
+            </ActionGroup>
+          </Card>
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section" aria-labelledby="press-projects-heading">
+      <div class="qs-container">
+        <div class="qs-section__header">
+          <span class="qs-kicker">{t.pressKit.projectsKicker}</span>
+          <h2 id="press-projects-heading">{t.pressKit.projectsHeading}</h2>
+        </div>
+
+        <div class="qs-grid">
+          {
+            games.map((game) => (
+              <Card surface="low">
+                <span class="qs-kicker">{game.kicker}</span>
+                <h3>{game.title}</h3>
+                <p>{game.summary}</p>
+                <div class="qs-press-project__links">
+                  <Link href={localePath(locale, `games/${game.slug}`)}>{game.detailCta}</Link>
+                  <Link href={game.primaryExternalLink.url} external>
+                    {game.primaryExternalLink.label}
+                  </Link>
+                </div>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="press-contact-heading">
+      <div class="qs-container qs-press-contact">
+        <span class="qs-kicker">{t.pressKit.contactKicker}</span>
+        <h2 id="press-contact-heading">{t.pressKit.contactHeading}</h2>
+        <p class="qs-page-hero__lead">{t.pressKit.contactLead}</p>
+        <ActionGroup context="hero">
+          <Button slot="primary" variant="primary" href={pressMailtoHref}>
+            {t.pressKit.pressEmailCta}
+          </Button>
+          <Button slot="secondary" variant="secondary" href={githubHref} external>
+            {t.pressKit.githubCta}
+          </Button>
+        </ActionGroup>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-page-hero__inner,
+  .qs-press-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-page-hero__lead {
+    max-width: 42rem;
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    max-width: 42rem;
+  }
+
+  .qs-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .qs-metric__label {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-metric__value {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-metric);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+    letter-spacing: var(--font-letter-spacing-tight);
+    line-height: var(--font-line-height-headline-lg);
+    color: var(--color-on-surface);
+  }
+
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  .qs-asset-preview {
+    width: 100%;
+    border-radius: var(--radius-default);
+    border: 1px solid var(--component-card-border);
+    background-color: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .qs-asset-preview--mark {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+  }
+
+  .qs-asset-preview__badge {
+    display: inline-grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--component-card-border);
+    background-color: var(--component-brand-mark-bg);
+    color: var(--component-brand-mark-fg);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-headline-lg);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .qs-asset-preview--card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .qs-press-project__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

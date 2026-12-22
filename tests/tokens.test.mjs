@@ -566,10 +566,12 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.match(cardAstro, /border:\s*1px solid var\(--component-card-border\);/);
   assert.match(cardAstro, /border-color:\s*var\(--component-card-border-hover\);/);
 
+  const headerAstro = fs.readFileSync(path.join(ROOT, 'src/components/SiteHeader.astro'), 'utf8');
+  assert.match(headerAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
+  assert.match(headerAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
+  assert.match(headerAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
+
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
-  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
-  assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
-  assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
   assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);
 
   // Verify three-tier CTA hierarchy per action group
@@ -578,8 +580,9 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.equal((heroActions.match(/variant="secondary"/g) ?? []).length, 1);
   assert.equal((heroActions.match(/variant="tertiary"/g) ?? []).length, 1);
 
-  const cardActionBlocks = [...indexAstro.matchAll(/<ActionGroup context="card">([\s\S]*?)<\/ActionGroup>/g)].map((m) => m[1]);
-  assert.equal(cardActionBlocks.length, 3);
+  const gameCardAstro = fs.readFileSync(path.join(ROOT, 'src/components/GameCard.astro'), 'utf8');
+  const cardActionBlocks = [...gameCardAstro.matchAll(/<ActionGroup context="card">([\s\S]*?)<\/ActionGroup>/g)].map((m) => m[1]);
+  assert.equal(cardActionBlocks.length, 1);
   for (const block of cardActionBlocks) {
     assert.equal((block.match(/variant="primary"/g) ?? []).length, 0);
     assert.equal((block.match(/variant="secondary"/g) ?? []).length, 1);

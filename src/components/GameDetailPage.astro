@@ -1,0 +1,321 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionGroup from './ActionGroup.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import GameBanner from './GameBanner.astro';
+import GameCard from './GameCard.astro';
+import Link from './Link.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { getTranslations, type Locale } from '../i18n/translations';
+import { localizeGame } from '../utils/content';
+import { getAlternateLinks, localePath } from '../utils/routes';
+
+export interface Props {
+  entry: CollectionEntry<'games'>;
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const t = getTranslations(locale);
+const game = localizeGame(entry, locale);
+const { Content } = await render(entry);
+
+const relatedGames = (await getCollection('games'))
+  .filter((item) => item.data.slug !== game.slug)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3)
+  .map((item) => localizeGame(item, locale));
+
+const gamesHref = localePath(locale, 'games');
+const pressKitHref = localePath(locale, 'press-kit');
+const alternates = getAlternateLinks(`games/${game.slug}`);
+const pageTitle = `${game.title} — ${t.nav.brandName}`;
+const primaryLink = game.links[0];
+const secondaryLink = game.links[1];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={game.summary}
+  lang={locale}
+  skipNavLabel={t.skipNav.navLabel}
+  skipLinkLabel={t.skipNav.linkLabel}
+  alternates={alternates}
+>
+  <SiteHeader locale={locale} currentPath={`games/${game.slug}`} activeSection="games" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-detail-hero">
+      <div class="qs-container qs-detail-hero__stack">
+        <div class="qs-detail-hero__back">
+          <Link href={gamesHref}>{t.gameDetail.backToCatalog}</Link>
+        </div>
+
+        <GameBanner
+          theme={game.bannerTheme}
+          variant="detail"
+          alt={game.mediaAlt}
+          badge={game.kicker}
+        />
+
+        <div class="qs-detail-hero__header">
+          <span class="qs-kicker">{game.kicker}</span>
+          <h1>{game.title}</h1>
+          <p class="qs-detail-hero__lead">{game.summary}</p>
+          <ActionGroup context="hero">
+            <Button slot="primary" variant="primary" href={primaryLink.url} external>
+              {primaryLink.label}
+            </Button>
+            {
+              secondaryLink ? (
+                <Button slot="secondary" variant="secondary" href={secondaryLink.url} external>
+                  {secondaryLink.label}
+                </Button>
+              ) : (
+                <Button slot="secondary" variant="secondary" href={pressKitHref}>
+                  {t.gameDetail.pressKitCta}
+                </Button>
+              )
+            }
+            <Button slot="tertiary" variant="tertiary" href={gamesHref}>
+              {t.gameDetail.viewAllGames}
+            </Button>
+          </ActionGroup>
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-labelledby="overview-heading">
+      <div class="qs-container qs-detail-grid">
+        <div class="qs-detail-overview">
+          <h2 id="overview-heading">{t.gameDetail.overviewHeading}</h2>
+          {
+            game.overview ? (
+              <p class="qs-detail-overview__text">{game.overview}</p>
+            ) : (
+              <div class="qs-detail-overview__prose">
+                <Content />
+              </div>
+            )
+          }
+
+          <h3 class="qs-detail-highlights__title">{t.gameDetail.highlightsHeading}</h3>
+          <ul class="qs-detail-highlights">
+            {game.highlights.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <Card surface="high" class="qs-detail-facts">
+          <dl class="qs-facts-list">
+            <div class="qs-facts-list__row">
+              <dt>{t.gameDetail.statusLabel}</dt>
+              <dd>{game.releaseStatus}</dd>
+            </div>
+            <div class="qs-facts-list__row">
+              <dt>{t.gameDetail.yearLabel}</dt>
+              <dd class="qs-facts-list__num">{game.year}</dd>
+            </div>
+            <div class="qs-facts-list__row">
+              <dt>{t.gameDetail.platformsLabel}</dt>
+              <dd>{game.platforms.join(' · ')}</dd>
+            </div>
+          </dl>
+
+          <div class="qs-detail-links">
+            <h3>{t.gameDetail.linksHeading}</h3>
+            <ul class="qs-detail-links__list">
+              {
+                game.links.map((link) => (
+                  <li>
+                    <Link href={link.url} external>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))
+              }
+              <li>
+                <Link href={pressKitHref}>{t.gameDetail.pressKitCta}</Link>
+              </li>
+            </ul>
+          </div>
+        </Card>
+      </div>
+    </section>
+
+    <section class="qs-section" aria-labelledby="more-games-heading">
+      <div class="qs-container">
+        <div class="qs-section__header-row">
+          <h2 id="more-games-heading">{t.gameDetail.moreGamesHeading}</h2>
+          <Link href={gamesHref}>{t.gameDetail.viewAllGames}</Link>
+        </div>
+
+        <div class="qs-grid">
+          {relatedGames.map((item) => <GameCard game={item} locale={locale} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-detail-hero__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .qs-detail-hero__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 48rem;
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-detail-hero__lead {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .qs-detail-overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .qs-detail-overview__text,
+  .qs-detail-overview__prose :global(p) {
+    font-size: var(--font-size-body-md);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-detail-highlights__title {
+    margin-top: var(--space-2);
+  }
+
+  .qs-detail-highlights {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-facts-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-facts-list__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid color-mix(in srgb, var(--border-interactive) 35%, transparent);
+  }
+
+  .qs-facts-list dt {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-facts-list dd {
+    margin: 0;
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface);
+  }
+
+  .qs-facts-list__num {
+    font-variant-numeric: var(--font-variant-numeric-tabular);
+  }
+
+  .qs-detail-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .qs-detail-links__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .qs-section__header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from './Card.astro';
+import Link from './Link.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { getTranslations, type Locale } from '../i18n/translations';
+import { localizeNews } from '../utils/content';
+import { getAlternateLinks, localePath } from '../utils/routes';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const newsEntries = (await getCollection('news')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+
+const renderedNews = await Promise.all(
+  newsEntries.map(async (entry) => ({
+    item: localizeNews(entry, locale),
+    rendered: await render(entry),
+  })),
+);
+
+const homeHref = localePath(locale);
+const alternates = getAlternateLinks('news');
+---
+
+<BaseLayout
+  title={t.meta.newsTitle}
+  description={t.meta.newsDescription}
+  lang={locale}
+  skipNavLabel={t.skipNav.navLabel}
+  skipLinkLabel={t.skipNav.linkLabel}
+  alternates={alternates}
+>
+  <SiteHeader locale={locale} currentPath="news" activeSection="news" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-page-hero">
+      <div class="qs-container qs-page-hero__inner">
+        <span class="qs-kicker">{t.news.pageKicker}</span>
+        <h1>{t.news.pageHeading}</h1>
+        <p class="qs-page-hero__lead">{t.news.pageLead}</p>
+        <div>
+          <Link href={homeHref}>{t.news.backToHome}</Link>
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-label={t.news.kicker}>
+      <div class="qs-container qs-news-list">
+        {
+          renderedNews.map(({ item, rendered: { Content } }) => (
+            <Card surface="high" class="qs-news-entry">
+              <div id={item.slug} class="qs-news-entry__anchor">
+                <div class="qs-news-entry__meta">
+                  <span class="qs-kicker">{item.category}</span>
+                  <time datetime={item.isoDate} class="qs-news-entry__date">
+                    {item.formattedDate}
+                  </time>
+                </div>
+                <h2>{item.title}</h2>
+                <p class="qs-news-entry__summary">{item.summary}</p>
+                {item.localizedBody ? (
+                  <p class="qs-news-entry__body">{item.localizedBody}</p>
+                ) : (
+                  <div class="qs-news-entry__prose">
+                    <Content />
+                  </div>
+                )}
+                <div class="qs-news-entry__links">
+                  {item.relatedGameSlug && (
+                    <Link href={localePath(locale, `games/${item.relatedGameSlug}`)}>
+                      {t.news.relatedGameCta}
+                    </Link>
+                  )}
+                  {item.links.map((link) => (
+                    <Link href={link.url} external>
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-page-hero__lead {
+    max-width: 42rem;
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-news-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .qs-news-entry__anchor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .qs-news-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .qs-news-entry__date {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-news-entry__summary {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface);
+  }
+
+  .qs-news-entry__body,
+  .qs-news-entry__prose :global(p) {
+    font-size: var(--font-size-body-md);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-news-entry__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    padding-top: var(--space-2);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

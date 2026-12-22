@@ -8,53 +8,76 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-test('responsive grid tracks in LandingPage.astro clamp rem minimums with min(100%, ...)', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+test('responsive grid tracks across studio page views clamp rem minimums with min(100%, ...)', () => {
+  const pageComponents = [
+    'src/components/LandingPage.astro',
+    'src/components/GamesCatalogPage.astro',
+    'src/components/GameDetailPage.astro',
+    'src/components/PressKitPage.astro',
+  ];
+
+  const landingAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+  const pressKitAstro = fs.readFileSync(path.join(ROOT, 'src/components/PressKitPage.astro'), 'utf8');
 
   assert.match(
-    indexAstro,
+    landingAstro,
     /\.qs-grid\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*18rem\),\s*1fr\)\);/s,
-    'Expected .qs-grid to clamp 18rem track minimum with min(100%, 18rem)',
+    'Expected .qs-grid in LandingPage.astro to clamp 18rem track minimum with min(100%, 18rem)',
   );
   assert.match(
-    indexAstro,
-    /\.qs-metrics\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*15rem\),\s*1fr\)\);/s,
-    'Expected .qs-metrics to clamp 15rem track minimum with min(100%, 15rem)',
-  );
-  assert.match(
-    indexAstro,
+    landingAstro,
     /\.qs-contact\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*18rem\),\s*1fr\)\);/s,
-    'Expected .qs-contact to clamp 18rem track minimum with min(100%, 18rem)',
+    'Expected .qs-contact in LandingPage.astro to clamp 18rem track minimum with min(100%, 18rem)',
   );
-  assert.doesNotMatch(
-    indexAstro,
-    /minmax\(\s*\d+(?:\.\d+)?rem\s*,/,
-    'Expected zero unclamped rem minimums inside minmax() in index.astro',
+  assert.match(
+    pressKitAstro,
+    /\.qs-metrics\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*15rem\),\s*1fr\)\);/s,
+    'Expected .qs-metrics in PressKitPage.astro to clamp 15rem track minimum with min(100%, 15rem)',
   );
+
+  for (const relPath of pageComponents) {
+    const content = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+    assert.doesNotMatch(
+      content,
+      /minmax\(\s*\d+(?:\.\d+)?rem\s*,/,
+      `Expected zero unclamped rem minimums inside minmax() in ${relPath}`,
+    );
+  }
 });
 
-test('navigation containers in LandingPage.astro allow flex wrapping without nowrap locks', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+test('navigation containers in SiteHeader.astro and SiteFooter.astro allow flex wrapping without nowrap locks', () => {
+  const headerAstro = fs.readFileSync(path.join(ROOT, 'src/components/SiteHeader.astro'), 'utf8');
+  const footerAstro = fs.readFileSync(path.join(ROOT, 'src/components/SiteFooter.astro'), 'utf8');
 
   assert.match(
-    indexAstro,
+    headerAstro,
     /\.qs-nav\s*\{[^}]*flex-wrap:\s*wrap;/s,
     'Expected .qs-nav to enable flex-wrap: wrap',
   );
   assert.match(
-    indexAstro,
+    headerAstro,
     /\.qs-nav__links\s*\{[^}]*flex-wrap:\s*wrap;/s,
     'Expected .qs-nav__links to enable flex-wrap: wrap',
   );
   assert.match(
-    indexAstro,
+    headerAstro,
     /\.qs-brand__mark\s*\{[^}]*flex-shrink:\s*0;/s,
     'Expected .qs-brand__mark to set flex-shrink: 0',
   );
+  assert.match(
+    footerAstro,
+    /\.qs-footer__links\s*\{[^}]*flex-wrap:\s*wrap;/s,
+    'Expected .qs-footer__links to enable flex-wrap: wrap',
+  );
   assert.doesNotMatch(
-    indexAstro,
+    headerAstro,
     /white-space:\s*nowrap;/,
-    'Expected no white-space: nowrap rules in index.astro navigation styles',
+    'Expected no white-space: nowrap rules in SiteHeader.astro navigation styles',
+  );
+  assert.doesNotMatch(
+    footerAstro,
+    /white-space:\s*nowrap;/,
+    'Expected no white-space: nowrap rules in SiteFooter.astro navigation styles',
   );
 });
 
@@ -89,29 +112,29 @@ test('global body styles enable overflow-wrap: break-word for narrow 200% text r
   );
 });
 
-test('metric values in LandingPage.astro use fluid metric sizing and tabular-nums without nowrap locks', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+test('metric values in PressKitPage.astro use fluid metric sizing and tabular-nums without nowrap locks', () => {
+  const pressKitAstro = fs.readFileSync(path.join(ROOT, 'src/components/PressKitPage.astro'), 'utf8');
   const tokensCss = fs.readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8');
 
   assert.match(
-    indexAstro,
+    pressKitAstro,
     /\.qs-metric__value\s*\{[^}]*font-size:\s*var\(--font-size-metric\);/s,
     'Expected .qs-metric__value to use var(--font-size-metric)',
   );
   assert.match(
-    indexAstro,
+    pressKitAstro,
     /\.qs-metric__value\s*\{[^}]*font-variant-numeric:\s*var\(--font-variant-numeric-tabular\);/s,
     'Expected .qs-metric__value to use var(--font-variant-numeric-tabular)',
   );
   assert.match(
-    indexAstro,
+    pressKitAstro,
     /\.qs-metric__value\s*\{[^}]*letter-spacing:\s*var\(--font-letter-spacing-tight\);/s,
     'Expected .qs-metric__value to use var(--font-letter-spacing-tight)',
   );
   assert.doesNotMatch(
-    indexAstro,
+    pressKitAstro,
     /white-space:\s*nowrap;/,
-    'Expected zero white-space: nowrap rules in src/pages/index.astro',
+    'Expected zero white-space: nowrap rules in src/components/PressKitPage.astro',
   );
   assert.match(
     tokensCss,

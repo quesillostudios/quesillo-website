@@ -1,0 +1,86 @@
+---
+import Link from './Link.astro';
+import { getTranslations, type Locale } from '../i18n/translations';
+import { localePath } from '../utils/routes';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const gamesHref = localePath(locale, 'games');
+const newsHref = localePath(locale, 'news');
+const pressKitHref = localePath(locale, 'press-kit');
+const githubHref = 'https://github.com/quesillostudios';
+---
+
+<footer class="qs-footer">
+  <div class="qs-footer__container">
+    <p class="qs-footer__summary">{t.footer.summary}</p>
+    <nav aria-label={t.footer.linksAriaLabel}>
+      <ul class="qs-footer__links">
+        <li><Link href={gamesHref}>{t.footer.games}</Link></li>
+        <li><Link href={newsHref}>{t.footer.news}</Link></li>
+        <li><Link href={pressKitHref}>{t.footer.pressKit}</Link></li>
+        <li><Link href={githubHref} external>{t.footer.github}</Link></li>
+        <li><Link href="#top">{t.footer.backToTop}</Link></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .qs-footer {
+    padding-block: var(--space-8);
+    border-top: 1px solid color-mix(in srgb, var(--border-interactive) 35%, transparent);
+  }
+
+  .qs-footer__container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--font-size-body-sm);
+  }
+
+  .qs-footer__summary {
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 640px) {
+    .qs-footer__container {
+      padding-inline: var(--space-4);
+    }
+
+    .qs-footer__links {
+      gap: var(--space-4);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .qs-footer {
+      border-top-color: ButtonText;
+    }
+
+    .qs-footer__summary {
+      color: ButtonText;
+    }
+  }
+</style>
