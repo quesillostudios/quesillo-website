@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const LINK_PATH = path.join(ROOT, 'src/components/Link.astro');
-const INDEX_PATH = path.join(ROOT, 'src/pages/index.astro');
+const LANDING_PAGE_PATH = path.join(ROOT, 'src/components/LandingPage.astro');
 
 test('Link.astro exports variant prop defaulting to standalone and applies variant modifier class', () => {
   const source = fs.readFileSync(LINK_PATH, 'utf8');
@@ -56,11 +56,11 @@ test('Link.astro preserves forced-colors focus styling', () => {
   );
 });
 
-test('index.astro standalone navigation and footer links inherit the standalone default variant', () => {
-  const indexSource = fs.readFileSync(INDEX_PATH, 'utf8');
-  const linkTags = indexSource.match(/<Link\b[^>]*>/g) ?? [];
+test('LandingPage.astro standalone navigation and footer links inherit the standalone default variant', () => {
+  const landingSource = fs.readFileSync(LANDING_PAGE_PATH, 'utf8');
+  const linkTags = landingSource.match(/<Link\b[^>]*>/g) ?? [];
 
-  assert.equal(linkTags.length, 4, 'Expected 4 <Link> elements in src/pages/index.astro');
+  assert.equal(linkTags.length, 5, 'Expected 5 <Link> elements in src/components/LandingPage.astro');
   for (const tag of linkTags) {
     assert.doesNotMatch(
       tag,

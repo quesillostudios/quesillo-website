@@ -8,6 +8,7 @@ export interface Props {
   value?: string;
   required?: boolean;
   requiredIndicator?: 'text' | 'asterisk';
+  requiredText?: string;
   disabled?: boolean;
   autocomplete?: string;
   helperText?: string;
@@ -24,6 +25,7 @@ const {
   value,
   required = false,
   requiredIndicator = 'text',
+  requiredText = '(required)',
   disabled = false,
   autocomplete,
   helperText,
@@ -47,7 +49,7 @@ const describedByIds = [
         <>
           {' '}
           <span class="qs-field__required" aria-hidden="true">
-            {requiredIndicator === 'asterisk' ? '*' : '(required)'}
+            {requiredIndicator === 'asterisk' ? '*' : requiredText}
           </span>
         </>
       )

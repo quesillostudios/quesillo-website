@@ -33,8 +33,8 @@ test('global.css defines responsive --nav-scroll-offset and scroll-padding-top o
   );
 });
 
-test('index.astro disables sticky nav on short viewports and avoids redundant scroll-margin-top', () => {
-  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
+test('LandingPage.astro disables sticky nav on short viewports and avoids redundant scroll-margin-top', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(
     indexAstro,

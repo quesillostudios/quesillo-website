@@ -4,6 +4,13 @@ export default defineConfig({
   site: 'https://quesillostudios.github.io',
   base: '/quesillo-website',
   output: 'static',
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   build: {
     inlineStylesheets: 'always',
   },

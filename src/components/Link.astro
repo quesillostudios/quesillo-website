@@ -3,16 +3,27 @@ export interface Props {
   href: string;
   variant?: 'standalone' | 'inline';
   external?: boolean;
+  lang?: string;
+  hreflang?: string;
   class?: string;
 }
 
-const { href, variant = 'standalone', external = false, class: className = '' } = Astro.props;
+const {
+  href,
+  variant = 'standalone',
+  external = false,
+  lang,
+  hreflang,
+  class: className = '',
+} = Astro.props;
 const classes = ['qs-link', `qs-link--${variant}`, className].filter(Boolean).join(' ');
 ---
 
 <a
   href={href}
   class={classes}
+  lang={lang}
+  hreflang={hreflang}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
 >
