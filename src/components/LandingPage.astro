@@ -4,7 +4,6 @@ import BaseLayout, { type AlternateLink } from '../layouts/BaseLayout.astro';
 import ActionGroup from './ActionGroup.astro';
 import Button from './Button.astro';
 import Card from './Card.astro';
-import Input from './Input.astro';
 import Link from './Link.astro';
 import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
 
@@ -23,7 +22,9 @@ const alternates: AlternateLink[] = [
   { hreflang: 'x-default', href: getAbsoluteLocaleUrl(DEFAULT_LOCALE) },
 ];
 
-const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURIComponent(t.contact.mailtoSubject)}`;
+const STUDIO_EMAIL = 'dispatch@quesillostudios.com';
+const playtestMailtoHref = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(t.contact.playtestSubject)}`;
+const pressMailtoHref = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(t.contact.pressSubject)}`;
 ---
 
 <BaseLayout
@@ -164,41 +165,27 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
           <p>{t.contact.lead}</p>
         </div>
 
-        <Card surface="high" class="qs-contact__form-card">
-          <form class="qs-form" method="post" aria-describedby="dispatch-status">
-            <Input
-              id="visitor-name"
-              name="name"
-              label={t.contact.nameLabel}
-              placeholder={t.contact.namePlaceholder}
-              autocomplete="name"
-              required
-              requiredText={t.contact.requiredText}
-            />
-            <Input
-              id="visitor-email"
-              name="email"
-              type="email"
-              label={t.contact.emailLabel}
-              placeholder={t.contact.emailPlaceholder}
-              autocomplete="email"
-              helperText={t.contact.emailHelperText}
-              required
-              requiredText={t.contact.requiredText}
-            />
-            <p id="dispatch-status" class="qs-form__notice" role="status">
-              {t.contact.notice}
-            </p>
-            <ActionGroup context="form">
-              <Button slot="primary" variant="primary" href={mailtoHref}>
-                {t.contact.emailCta}
-              </Button>
-              <Button slot="tertiary" variant="tertiary" type="reset">{t.contact.resetCta}</Button>
-              <Button slot="disabled-status" variant="secondary" type="submit" disabled>
-                {t.contact.submitDisabledCta}
-              </Button>
-            </ActionGroup>
-          </form>
+        <Card surface="high" class="qs-contact__card">
+          <div class="qs-contact__card-header">
+            <span class="qs-kicker">{t.contact.cardKicker}</span>
+            <h3>{t.contact.cardHeading}</h3>
+            <p>{t.contact.cardDescription}</p>
+          </div>
+
+          <ActionGroup context="card" class="qs-contact__actions">
+            <Button slot="primary" variant="primary" href={playtestMailtoHref}>
+              {t.contact.playtestCta}
+            </Button>
+            <Button slot="secondary" variant="secondary" href={pressMailtoHref}>
+              {t.contact.pressCta}
+            </Button>
+          </ActionGroup>
+
+          <div class="qs-contact__direct">
+            <p class="qs-contact__direct-label">{t.contact.directEmailLabel}</p>
+            <p class="qs-contact__direct-address">{STUDIO_EMAIL}</p>
+            <p class="qs-contact__direct-helper">{t.contact.directEmailHelper}</p>
+          </div>
         </Card>
       </div>
     </section>
@@ -387,16 +374,52 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     gap: var(--space-4);
   }
 
-  .qs-form {
+  .qs-contact__card-header {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-2);
   }
 
-  .qs-form__notice {
+  .qs-contact__actions {
+    margin-top: 0;
+    padding-top: var(--space-2);
+  }
+
+  .qs-contact__direct {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--border-interactive) 40%, transparent);
+  }
+
+  .qs-contact__direct-label {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-contact__direct-address {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-on-surface);
+    overflow-wrap: anywhere;
+  }
+
+  .qs-contact__direct-helper {
     font-size: var(--font-size-body-sm);
     line-height: var(--font-line-height-body-sm);
     color: var(--color-on-surface-variant);
+  }
+
+  @media (forced-colors: active) {
+    .qs-contact__direct {
+      border-top-color: ButtonText;
+    }
   }
 
   .qs-footer {

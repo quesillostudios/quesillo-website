@@ -39,17 +39,17 @@ test('ActionGroup.astro defines hero/card/form contexts, named slots, zero runti
   assert.match(source, /max-width:\s*100%;/);
 });
 
-test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with at most one primary slot per group', () => {
+test('LandingPage.astro uses ActionGroup for hero, game cards, and direct contact card with at most one primary slot per group', () => {
   const landingSource = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(landingSource, /import ActionGroup from '\.\/ActionGroup\.astro';/);
   assert.doesNotMatch(landingSource, /qs-hero__actions|qs-card__actions|qs-form__actions/);
 
   const groups = [...landingSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
-  assert.equal(groups.length, 5, `Expected 5 ActionGroup instances (1 hero, 3 cards, 1 form), found ${groups.length}`);
+  assert.equal(groups.length, 5, `Expected 5 ActionGroup instances (1 hero, 3 game cards, 1 contact card), found ${groups.length}`);
 
   const contexts = groups.map((m) => m[1].match(/context="([^"]+)"/)?.[1]);
-  assert.deepEqual(contexts, ['hero', 'card', 'card', 'card', 'form']);
+  assert.deepEqual(contexts, ['hero', 'card', 'card', 'card', 'card']);
 
   for (const [, attrs, body] of groups) {
     const primarySlots = body.match(/slot="primary"/g) ?? [];
@@ -70,17 +70,21 @@ test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with 
   assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
   assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>\{t\.hero\.tertiaryCta\}<\/Button>/);
 
-  // Form group: mailto primary, reset tertiary, disabled submit in disabled-status
-  const formBody = groups[4][2];
-  assert.match(formBody, /slot="primary"[\s\S]*?variant="primary"[\s\S]*?href=\{mailtoHref\}[\s\S]*?\{t\.contact\.emailCta\}/);
-  assert.match(formBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*type="reset"[^>]*>\{t\.contact\.resetCta\}<\/Button>/);
+  // Contact card group: playtest mailto primary, press mailto secondary, zero disabled submit or reset controls
+  const contactBody = groups[4][2];
   assert.match(
-    formBody,
-    /slot="disabled-status"[^>]*type="submit"[^>]*disabled[^>]*>[\s\S]*?\{t\.contact\.submitDisabledCta\}/,
+    contactBody,
+    /slot="primary"[\s\S]*?variant="primary"[\s\S]*?href=\{playtestMailtoHref\}[\s\S]*?\{t\.contact\.playtestCta\}/,
   );
+  assert.match(
+    contactBody,
+    /slot="secondary"[\s\S]*?variant="secondary"[\s\S]*?href=\{pressMailtoHref\}[\s\S]*?\{t\.contact\.pressCta\}/,
+  );
+  assert.doesNotMatch(contactBody, /slot="disabled-status"/);
+  assert.doesNotMatch(contactBody, /type="submit"|type="reset"|\bdisabled\b/);
 });
 
-test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and built HTML separates disabled status', () => {
+test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and built HTML omits disabled submit controls', () => {
   const { results, css } = buildTokens({
     inputPath: path.join(ROOT, 'tokens/quesillo-brand.tokens.json'),
     checkOnly: true,
@@ -110,11 +114,8 @@ test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and bu
     const html = fs.readFileSync(htmlPath, 'utf8');
     assert.match(html, /class="[^"]*qs-action-group--hero[^"]*"/);
     assert.match(html, /class="[^"]*qs-action-group--card[^"]*"/);
-    assert.match(html, /class="[^"]*qs-action-group--form[^"]*"/);
-    assert.match(
-      html,
-      /class="[^"]*qs-action-group__disabled-status[^"]*"[^>]*>[\s\S]*?<button\b[^>]*type="submit"[^>]*disabled\b/i,
-    );
+    assert.doesNotMatch(html, /class="[^"]*qs-action-group__disabled-status[^"]*"/);
+    assert.doesNotMatch(html, /<button\b[^>]*type="submit"[^>]*disabled\b/i);
   } finally {
     if (tmpDir) {
       fs.rmSync(tmpDir, { recursive: true, force: true });
