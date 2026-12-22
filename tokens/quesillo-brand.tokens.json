@@ -344,7 +344,7 @@
     "easing": {
       "$type": "cubicBezier",
       "standard": {
-        "$value": "ease",
+        "$value": "cubic-bezier(0.22, 1, 0.36, 1)",
         "$description": "Standard easing curve for UI state transitions."
       }
     }

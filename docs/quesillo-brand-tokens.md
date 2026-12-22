@@ -47,7 +47,7 @@
 | --- | --- | --- | --- |
 | `motion.duration.fast` | `--motion-duration-fast` | `150ms` | Fast interactive micro-transition duration for buttons, inputs, and links. |
 | `motion.duration.normal` | `--motion-duration-normal` | `180ms` | Standard interactive surface transition duration for cards and containers. |
-| `motion.easing.standard` | `--motion-easing-standard` | `ease` | Standard easing curve for UI state transitions. |
+| `motion.easing.standard` | `--motion-easing-standard` | `cubic-bezier(0.22, 1, 0.36, 1)` | Standard easing curve for UI state transitions. |
 
 ## Color, Surface & Semantic Tokens
 
