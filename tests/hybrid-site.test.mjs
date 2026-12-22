@@ -150,6 +150,8 @@ test('non-interactive pages ship zero Preact runtime bytes and interactive pages
     'es/noticias/hybrid-astro-launch/index.html',
   ];
 
+  const landingPagesWithNavGuard = new Set(['index.html', 'en/index.html']);
+
   for (const relPath of nonInteractivePages) {
     const html = readDistHtml(relPath);
     assert.doesNotMatch(
@@ -157,11 +159,32 @@ test('non-interactive pages ship zero Preact runtime bytes and interactive pages
       /<astro-island\b/i,
       `Expected zero <astro-island> tags on non-interactive page dist/${relPath}`,
     );
-    assert.doesNotMatch(
-      html,
-      /<script\b(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i,
-      `Expected zero executable <script> tags on non-interactive page dist/${relPath}`,
+    const executableScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(
+      (match) => !/\btype=["']application\/ld\+json["']/i.test(match[1]),
     );
+    if (landingPagesWithNavGuard.has(relPath)) {
+      assert.equal(
+        executableScripts.length,
+        1,
+        `Expected only the inline nav-offset <script> on dist/${relPath}, found ${executableScripts.length}`,
+      );
+      assert.doesNotMatch(
+        executableScripts[0][1],
+        /\bsrc=/i,
+        `Expected zero external <script src=...> bundles on dist/${relPath}`,
+      );
+      assert.match(
+        executableScripts[0][2],
+        /ResizeObserver/,
+        `Expected inline script on dist/${relPath} to be the ResizeObserver nav-offset guard`,
+      );
+    } else {
+      assert.equal(
+        executableScripts.length,
+        0,
+        `Expected zero executable <script> tags on non-interactive page dist/${relPath}`,
+      );
+    }
     assert.doesNotMatch(
       html,
       /\/_astro\/[^"'\s]+\.js/i,

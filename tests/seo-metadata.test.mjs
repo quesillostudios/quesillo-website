@@ -150,15 +150,36 @@ test('dist/index.html renders favicons, canonical link, Open Graph, Twitter Card
   assert.equal(twitterDescription, ogDescription, 'Expected twitter:description to match og:description');
   assert.equal(twitterImage, ogImage, 'Expected twitter:image to match og:image');
 
-  // Zero executable scripts — only application/ld+json allowed
+  // Only application/ld+json and the single inline nav-offset guard script are allowed (no external JS bundles)
   const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  assert.equal(scriptTags.length, 1, `Expected exactly 1 <script> (JSON-LD), found ${scriptTags.length}`);
-  const [scriptAttrs, scriptBody] = [scriptTags[0][1], scriptTags[0][2]];
-  assert.match(
-    scriptAttrs,
-    /\btype=["']application\/ld\+json["']/i,
-    'Expected the only <script> tag to be type="application/ld+json"',
+  const jsonLdScripts = scriptTags.filter((m) => /\btype=["']application\/ld\+json["']/i.test(m[1]));
+  const executableScripts = scriptTags.filter((m) => !/\btype=["']application\/ld\+json["']/i.test(m[1]));
+  assert.equal(
+    jsonLdScripts.length,
+    1,
+    `Expected exactly 1 JSON-LD <script>, found ${jsonLdScripts.length}`,
   );
+  assert.equal(
+    executableScripts.length,
+    1,
+    `Expected exactly 1 inline nav-offset <script>, found ${executableScripts.length}`,
+  );
+  assert.doesNotMatch(
+    executableScripts[0][1],
+    /\bsrc=/i,
+    'Expected zero external <script src=...> bundles in dist/index.html',
+  );
+  assert.match(
+    executableScripts[0][2],
+    /ResizeObserver/,
+    'Expected the sole inline script to use ResizeObserver',
+  );
+  assert.match(
+    executableScripts[0][2],
+    /data-nav-unstick/,
+    'Expected the sole inline script to toggle data-nav-unstick',
+  );
+  const scriptBody = jsonLdScripts[0][2];
 
   // Parse and validate Schema.org Organization + WebSite JSON-LD
   const jsonLd = JSON.parse(scriptBody);

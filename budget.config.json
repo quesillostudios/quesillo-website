@@ -1,0 +1,24 @@
+{
+  "perFile": {
+    "html": {
+      "maxRawBytes": 51200,
+      "maxGzipBytes": 12288
+    },
+    "font": {
+      "maxRawBytes": 65536,
+      "maxGzipBytes": 65536
+    },
+    "image": {
+      "maxRawBytes": 512000,
+      "maxGzipBytes": 512000
+    },
+    "js": {
+      "maxRawBytes": 30720,
+      "maxGzipBytes": 12288
+    }
+  },
+  "total": {
+    "maxRawBytes": 4194304,
+    "maxGzipBytes": 3145728
+  }
+}
