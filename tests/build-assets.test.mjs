@@ -28,8 +28,15 @@ function assertBuiltLocalePage({ htmlPath, expectedLang, expectedSwitchHref, exp
     `Expected <html lang="${expectedLang}"> in ${label}`,
   );
 
-  // Zero client-side JavaScript
-  assert.doesNotMatch(html, /<script\b/i, `Expected zero <script> tags in ${label}`);
+  // Zero client-side JavaScript (non-executable JSON-LD data blocks are allowed)
+  const executableScripts = [...html.matchAll(/<script\b([^>]*)>/gi)].filter(
+    (match) => !/\btype=["']application\/ld\+json["']/i.test(match[1]),
+  );
+  assert.equal(
+    executableScripts.length,
+    0,
+    `Expected zero executable <script> tags in ${label}`,
+  );
 
   // Valid hreflang alternate links pointing to full site+base URLs
   const expectedAlternates = [
