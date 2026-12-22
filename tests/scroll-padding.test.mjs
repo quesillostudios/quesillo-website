@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 test('global.css defines responsive --nav-scroll-offset and scroll-padding-top on html', () => {
   const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
 
-  assert.match(globalCss, /html\s*\{[^}]*--nav-scroll-offset:\s*5\.5rem;/s);
+  assert.match(globalCss, /html\s*\{[^}]*--nav-scroll-offset:\s*6rem;/s);
   assert.match(globalCss, /html\s*\{[^}]*scroll-padding-top:\s*var\(--nav-scroll-offset\);/s);
 
   const mobileMatch = globalCss.match(
