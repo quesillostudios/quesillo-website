@@ -15,12 +15,15 @@ test('global.css defines responsive --nav-scroll-offset and scroll-padding-top o
   assert.match(globalCss, /html\s*\{[^}]*scroll-padding-top:\s*var\(--nav-scroll-offset\);/s);
 
   const mobileMatch = globalCss.match(
-    /@media\s*\(\s*max-width:\s*640px\s*\)\s*\{[\s\S]*?html\s*\{[^}]*--nav-scroll-offset:\s*7\.5rem;/,
+    /@media\s*\(\s*max-width:\s*640px\s*\)\s*\{[^@]*?html\s*\{[^}]*--nav-scroll-offset:\s*var\(--space-4\);/,
   );
-  assert.ok(mobileMatch, 'Expected @media (max-width: 640px) to raise --nav-scroll-offset to 7.5rem');
+  assert.ok(
+    mobileMatch,
+    'Expected @media (max-width: 640px) to reset --nav-scroll-offset to var(--space-4)',
+  );
 
   const shortViewportMatch = globalCss.match(
-    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[\s\S]*?html\s*\{[^}]*--nav-scroll-offset:\s*var\(--space-4\);/,
+    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[^@]*?html\s*\{[^}]*--nav-scroll-offset:\s*var\(--space-4\);/,
   );
   assert.ok(
     shortViewportMatch,
@@ -33,14 +36,29 @@ test('global.css defines responsive --nav-scroll-offset and scroll-padding-top o
   );
 });
 
-test('SiteHeader.astro disables sticky nav on short viewports and LandingPage.astro avoids redundant scroll-margin-top', () => {
+test('SiteHeader.astro disables sticky nav on narrow and short viewports and LandingPage.astro avoids redundant scroll-margin-top', () => {
   const headerAstro = fs.readFileSync(path.join(ROOT, 'src/components/SiteHeader.astro'), 'utf8');
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
-  assert.match(
-    headerAstro,
-    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[\s\S]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
+  const mobileNavMatch = headerAstro.match(
+    /@media\s*\(\s*max-width:\s*640px\s*\)\s*\{[^@]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
+  );
+  assert.ok(
+    mobileNavMatch,
+    'Expected .qs-nav-wrap in SiteHeader.astro to switch to position: static under @media (max-width: 640px)',
+  );
+
+  const shortNavMatch = headerAstro.match(
+    /@media\s*\(\s*max-height:\s*400px\s*\)\s*\{[^@]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
+  );
+  assert.ok(
+    shortNavMatch,
     'Expected .qs-nav-wrap in SiteHeader.astro to switch to position: static under @media (max-height: 400px)',
+  );
+
+  assert.ok(
+    shortNavMatch.index > mobileNavMatch.index,
+    'Expected @media (max-height: 400px) to follow @media (max-width: 640px)',
   );
 
   assert.doesNotMatch(
