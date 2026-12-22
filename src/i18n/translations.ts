@@ -109,7 +109,7 @@ export const translations: Record<Locale, Translation> = {
       },
     },
     hero: {
-      eyebrow: 'Quesillo Studios · Paleta Institucional',
+      eyebrow: 'Quesillo Studios · Paleta institucional',
       title: 'Mundos editoriales diseñados para el juego táctil.',
       lead: 'Quesillo Studios crea videojuegos independientes responsivos y experiencias web interactivas impulsadas por un flujo de tokens W3C DTCG de fuente única, tipografía variable autohospedada y verificación de contraste WCAG 2.2 AA en tiempo de compilación.',
       primaryCta: 'Jugar última demo',
@@ -151,25 +151,25 @@ export const translations: Record<Locale, Translation> = {
       metrics: {
         primaryCta: {
           label: 'Contraste CTA primario',
-          value: '14.12 : 1',
+          value: '14.12:1',
           description:
             'Superficie primaria crema pastel con texto azul medianoche profundo (WCAG SC 1.4.3 / G18).',
         },
         secondaryCta: {
           label: 'Contraste CTA secundario',
-          value: '13.25 : 1',
+          value: '13.25:1',
           description:
             'Fondo secundario azul profundo elevado con etiqueta gris claro nítida (WCAG SC 1.4.3).',
         },
         interactiveBorders: {
           label: 'Bordes interactivos',
-          value: '4.39–5.21 : 1',
+          value: '4.39–5.21:1',
           description:
             'El token dedicado border.interactive supera SC 1.4.11 sobre el lienzo y superficies tonales.',
         },
         focusIndicator: {
           label: 'Indicador de foco',
-          value: '8.69 : 1',
+          value: '8.69:1',
           description:
             'Anillo de foco sólido de 2px azul cielo con respaldo Highlight en colores forzados (SC 2.4.7).',
         },
@@ -212,7 +212,7 @@ export const translations: Record<Locale, Translation> = {
       ariaLabel: 'Primary navigation',
       brandName: 'Quesillo Studios',
       games: 'Games',
-      craft: 'Design System',
+      craft: 'Design system',
       contact: 'Contact',
       languageSwitcher: {
         label: 'Español',
@@ -220,88 +220,88 @@ export const translations: Record<Locale, Translation> = {
       },
     },
     hero: {
-      eyebrow: 'Quesillo Studios · Institutional Palette',
+      eyebrow: 'Quesillo Studios · Institutional palette',
       title: 'Editorial worlds engineered for tactile play.',
       lead: 'Quesillo Studios crafts responsive indie games and interactive web experiences powered by a single-source W3C DTCG token pipeline, self-hosted variable typography, and build-time WCAG 2.2 AA contrast enforcement.',
-      primaryCta: 'Play Latest Demo',
-      secondaryCta: 'Press & Newsletter',
-      tertiaryCta: 'Inspect Tokens',
+      primaryCta: 'Play latest demo',
+      secondaryCta: 'Press & newsletter',
+      tertiaryCta: 'Inspect tokens',
     },
     games: {
-      kicker: 'Featured Projects',
+      kicker: 'Featured projects',
       heading: 'Built on tonal depth, not visual clutter.',
       cards: {
         orbitalDrift: {
-          kicker: 'Action Platformer · 2026',
+          kicker: 'Action platformer · 2026',
           title: 'Orbital Drift',
           description:
             'High-velocity momentum platforming across luminous dark-space megastructures with zero-latency input handling.',
-          secondaryCta: 'Request Key',
+          secondaryCta: 'Request key',
           tertiaryCta: 'Devlog',
         },
         glassMeridian: {
-          kicker: 'Tactical Puzzle · Prototype',
+          kicker: 'Tactical puzzle · Prototype',
           title: 'Glass Meridian',
           description:
             'Refract light beams across layered architectural planes using precision timing and spatial rhythm.',
-          secondaryCta: 'Join Playtest',
-          tertiaryCta: 'Design Notes',
+          secondaryCta: 'Join playtest',
+          tertiaryCta: 'Design notes',
         },
         brandTokens: {
-          kicker: 'Open Architecture · Design Ops',
-          title: 'Quesillo Brand Tokens',
+          kicker: 'Open architecture · Design ops',
+          title: 'Quesillo brand tokens',
           description:
             'W3C DTCG JSON compiled at build time into zero-JS static CSS custom properties and audited WCAG 2.2 AA documentation tables.',
-          secondaryCta: 'Read Spec',
+          secondaryCta: 'Read spec',
         },
       },
     },
     craft: {
-      kicker: 'Accessibility Guardrails',
+      kicker: 'Accessibility guardrails',
       heading: 'Verified contrast baked into every build.',
       metrics: {
         primaryCta: {
-          label: 'Primary CTA Contrast',
-          value: '14.12 : 1',
+          label: 'Primary CTA contrast',
+          value: '14.12:1',
           description:
             'Pastel-cream primary surface with deep midnight-blue text (WCAG SC 1.4.3 / G18).',
         },
         secondaryCta: {
-          label: 'Secondary CTA Contrast',
-          value: '13.25 : 1',
+          label: 'Secondary CTA contrast',
+          value: '13.25:1',
           description:
             'Elevated deep-blue secondary fill with crisp light-slate label (WCAG SC 1.4.3).',
         },
         interactiveBorders: {
-          label: 'Interactive Borders',
-          value: '4.39–5.21 : 1',
+          label: 'Interactive borders',
+          value: '4.39–5.21:1',
           description:
             'Dedicated border.interactive token clears SC 1.4.11 across canvas and tonal surfaces.',
         },
         focusIndicator: {
-          label: 'Focus Indicator',
-          value: '8.69 : 1',
+          label: 'Focus indicator',
+          value: '8.69:1',
           description:
             'Solid 2px sky-blue focus ring with forced-colors Highlight fallback (SC 2.4.7).',
         },
       },
     },
     contact: {
-      kicker: 'Dispatch & Press Kit',
+      kicker: 'Dispatch & press kit',
       heading: 'Stay in the loop with Quesillo Studios.',
       lead: 'Subscribe for playtest invitations, release milestones, and press assets. Every form control uses the WCAG 2.2 SC 1.4.11 compliant interactive border token and a solid 2px keyboard focus ring.',
-      nameLabel: 'Your Name',
+      nameLabel: 'Your name',
       namePlaceholder: 'Alex Rivera',
-      emailLabel: 'Email Address',
+      emailLabel: 'Email address',
       emailPlaceholder: 'alex@studio.example',
       emailHelperText: 'Zero third-party trackers. Unsubscribe anytime.',
       requiredText: '(required)',
       notice:
         'Online dispatch signup is currently unavailable on this static site. Use the email link below to reach Quesillo Studios directly without submitting personal details through a form.',
       mailtoSubject: 'Quesillo Studios Dispatch',
-      emailCta: 'Email Dispatch',
-      resetCta: 'Clear Form',
-      submitDisabledCta: 'Signup Unavailable',
+      emailCta: 'Email dispatch',
+      resetCta: 'Clear form',
+      submitDisabledCta: 'Signup unavailable',
     },
     footer: {
       summary: 'Quesillo Studios · Self-hosted Outfit & Inter variable WOFF2 · Zero runtime JS',

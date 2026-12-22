@@ -37,6 +37,7 @@ body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
   overflow-wrap: break-word;
 }
 
@@ -48,26 +49,29 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
   color: var(--color-on-surface);
-  letter-spacing: var(--font-letter-spacing-tight);
+  letter-spacing: var(--font-letter-spacing-normal);
 }
 
 h1 {
   font-size: var(--font-size-display-lg);
   line-height: var(--font-line-height-display-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--font-letter-spacing-tight);
 }
 
 h2 {
   font-size: var(--font-size-headline-lg);
   line-height: var(--font-line-height-headline-lg);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing-tight);
 }
 
 h3 {
   font-size: var(--font-size-headline-md);
   line-height: var(--font-line-height-headline-md);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--font-letter-spacing-snug);
 }
 
