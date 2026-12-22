@@ -68,9 +68,11 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
   assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(css, /--font-family-mono:\s*[^;]*monospace;/);
   assert.match(css, /--font-size-metric:\s*clamp\([^;]+\);/);
   assert.match(css, /--font-variant-numeric-tabular:\s*tabular-nums;/);
   assert.match(docs, /# Quesillo Studios — Generated Design Tokens/);
+  assert.match(docs, /`--font-family-mono`/);
   assert.match(docs, /`--font-size-metric`/);
   assert.match(docs, /`--font-variant-numeric-tabular`/);
   assert.match(docs, /## Motion Tokens/);
@@ -214,12 +216,13 @@ test('linter exits non-zero when a 15% ghost border (#44465726 on #10131a, 1.08:
   }
 });
 
-test('DTCG tokens specify Outfit for headings and Inter for body and labels', () => {
+test('DTCG tokens specify Outfit for headings, Inter for body and labels, and monospace for metadata', () => {
   const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
   assert.match(doc.font.family.heading.$value, /Outfit/);
   assert.doesNotMatch(doc.font.family.heading.$value, /Plus Jakarta Sans/i);
   assert.match(doc.font.family.body.$value, /Inter/);
   assert.match(doc.font.family.label.$value, /Inter/);
+  assert.match(doc.font.family.mono.$value, /monospace/);
 });
 
 test('shared Astro components contain zero hardcoded hex values and support forced-colors mode', () => {
@@ -264,7 +267,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 132);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -294,7 +297,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 132);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
@@ -585,11 +588,11 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
   assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);
 
-  // Verify three-tier CTA hierarchy per action group
+  // Verify two-CTA hero hierarchy (1 primary, 1 secondary, 0 tertiary)
   const heroActions = indexAstro.match(/<ActionGroup context="hero">([\s\S]*?)<\/ActionGroup>/)?.[1] ?? '';
   assert.equal((heroActions.match(/variant="primary"/g) ?? []).length, 1);
   assert.equal((heroActions.match(/variant="secondary"/g) ?? []).length, 1);
-  assert.equal((heroActions.match(/variant="tertiary"/g) ?? []).length, 1);
+  assert.equal((heroActions.match(/variant="tertiary"/g) ?? []).length, 0);
 
   const cardActionBlocks = [...indexAstro.matchAll(/<ActionGroup context="card">([\s\S]*?)<\/ActionGroup>/g)].map((m) => m[1]);
   assert.equal(cardActionBlocks.length, 3);

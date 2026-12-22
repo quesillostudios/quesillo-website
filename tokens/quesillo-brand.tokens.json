@@ -244,6 +244,10 @@
       "label": {
         "$value": "'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif",
         "$description": "Technical UI label and metadata font (self-hosted variable WOFF2)."
+      },
+      "mono": {
+        "$value": "ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace",
+        "$description": "Monospace technical metadata font for kickers, years, counts, and WCAG references."
       }
     },
     "size": {
