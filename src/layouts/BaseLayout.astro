@@ -20,13 +20,16 @@ export interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogLocale?: string;
+  ogLocaleAlternate?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const SITE_NAME = 'Quesillo Studios';
-const DEFAULT_OG_IMAGE = 'og-card.png';
-const DEFAULT_OG_IMAGE_ALT =
-  'Quesillo Studios — Editorial worlds engineered for tactile play.';
+const DEFAULT_OG_IMAGE_WIDTH = 1200;
+const DEFAULT_OG_IMAGE_HEIGHT = 630;
 
 const {
   title,
@@ -37,8 +40,12 @@ const {
   alternates = [],
   canonicalPath,
   ogType = 'website',
-  ogImage = DEFAULT_OG_IMAGE,
-  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+  ogImage,
+  ogImageAlt,
+  ogImageWidth = DEFAULT_OG_IMAGE_WIDTH,
+  ogImageHeight = DEFAULT_OG_IMAGE_HEIGHT,
+  ogLocale,
+  ogLocaleAlternate,
   structuredData,
 } = Astro.props;
 
@@ -46,6 +53,10 @@ const t = getTranslations(lang);
 const resolvedDescription = description ?? t.meta.description;
 const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
 const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
+const resolvedOgImage = ogImage ?? t.meta.ogImage;
+const resolvedOgImageAlt = ogImageAlt ?? t.meta.ogImageAlt;
+const resolvedOgLocale = ogLocale ?? t.meta.ogLocale;
+const resolvedOgLocaleAlternate = ogLocaleAlternate ?? t.meta.ogLocaleAlternate;
 
 const normalizedBase = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const withBase = (assetPath: string): string => {
@@ -78,7 +89,8 @@ const canonicalUrl = canonicalPath
   : new URL(resolvedPathname, siteOrigin).toString();
 const faviconSvgHref = withBase('favicon.svg');
 const faviconIcoHref = withBase('favicon.ico');
-const ogImageUrl = toAbsoluteUrl(ogImage);
+const organizationLogoUrl = toAbsoluteUrl('favicon.svg');
+const ogImageUrl = toAbsoluteUrl(resolvedOgImage);
 
 const defaultStructuredData = {
   '@context': 'https://schema.org',
@@ -88,15 +100,15 @@ const defaultStructuredData = {
       '@id': `${siteRootUrl}#organization`,
       name: SITE_NAME,
       url: siteRootUrl,
-      logo: ogImageUrl,
+      logo: organizationLogoUrl,
       description: resolvedDescription,
       email: 'mailto:dispatch@quesillostudios.com',
     },
     {
       '@type': 'WebSite',
-      '@id': `${siteRootUrl}#website`,
+      '@id': `${canonicalUrl}#website`,
       name: SITE_NAME,
-      url: siteRootUrl,
+      url: canonicalUrl,
       description: resolvedDescription,
       inLanguage: lang,
       publisher: {
@@ -136,14 +148,18 @@ const serializedJsonLd = JSON.stringify(jsonLdPayload).replace(/</g, '\\u003c');
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={resolvedOgLocale} />
+    <meta property="og:locale:alternate" content={resolvedOgLocaleAlternate} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:image:alt" content={resolvedOgImageAlt} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
     <link
       rel="preload"
       href={outfitLatinWoff2}
