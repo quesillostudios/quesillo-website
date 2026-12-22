@@ -21,7 +21,7 @@ html {
 
 @media (max-width: 640px) {
   html {
-    --nav-scroll-offset: 7.5rem;
+    --nav-scroll-offset: var(--space-4);
   }
 }
 
