@@ -51,12 +51,20 @@ test('all core routes build statically with zero client JavaScript and zero lega
     assert.equal(fs.existsSync(fullPath), true, `Expected built route to exist: dist/${relPath}`);
     const html = fs.readFileSync(fullPath, 'utf8');
 
-    // No executable client <script> tags (only application/ld+json allowed)
-    const scriptTags = [...html.matchAll(/<script\b([^>]*)>/gi)];
-    for (const [, attrs] of scriptTags) {
-      assert.match(
+    // No external JS bundles; only JSON-LD (and the sole inline nav-offset ResizeObserver guard on landing pages) allowed
+    const scriptMatches = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    for (const [, attrs, body] of scriptMatches) {
+      assert.doesNotMatch(
         attrs,
-        /type=["']application\/ld\+json["']/i,
+        /\bsrc=/i,
+        `Unexpected external <script src=...> in dist/${relPath}: <script${attrs}>`,
+      );
+      if (/\btype=["']application\/ld\+json["']/i.test(attrs)) {
+        continue;
+      }
+      const isLandingPage = relPath === 'index.html' || relPath === 'en/index.html';
+      assert.ok(
+        isLandingPage && /ResizeObserver/.test(body) && /data-nav-unstick/.test(body),
         `Unexpected executable <script> tag in dist/${relPath}: <script${attrs}>`,
       );
     }

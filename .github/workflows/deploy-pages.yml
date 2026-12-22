@@ -48,6 +48,20 @@ jobs:
           test -n "$(find dist -name '*inter*latin*.woff2')"
           ! grep -rnE 'fonts\.googleapis\.com|fonts\.gstatic\.com' dist/
 
+      - name: Enforce dist asset byte budgets
+        run: npm run budget:check
+
+      - name: Run Lighthouse CI Core Web Vitals checks
+        run: npm run lhci
+
+      - name: Upload Lighthouse CI reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-ci-reports-deploy
+          path: .lighthouseci/
+          if-no-files-found: ignore
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

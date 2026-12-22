@@ -101,6 +101,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
                   <Picture
                     src={game.data.coverImage}
                     formats={['avif', 'webp']}
+                    fallbackFormat="webp"
                     widths={[480, 800]}
                     sizes="(max-width: 640px) 100vw, 33vw"
                     alt={game.data.coverAlt}
@@ -453,7 +454,7 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     gap: var(--space-4);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 52em) {
     .qs-nav-wrap {
       position: static;
     }
@@ -481,9 +482,70 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     }
   }
 
-  @media (max-height: 400px) {
+  @media (max-height: 30em) {
     .qs-nav-wrap {
       position: static;
     }
+
+    .qs-nav {
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  .qs-nav-wrap[data-nav-unstick='true'] {
+    position: static;
+  }
+
+  .qs-nav-wrap[data-nav-unstick='true'] .qs-nav {
+    border-radius: var(--radius-lg);
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const navWrap = document.querySelector('header.qs-nav-wrap');
+    const nav = navWrap?.querySelector('.qs-nav');
+    if (!navWrap || !nav) return;
+
+    const unstickQuery = window.matchMedia('(max-width: 52em), (max-height: 30em)');
+
+    const syncNav = () => {
+      if (unstickQuery.matches) {
+        navWrap.removeAttribute('data-nav-unstick');
+        root.removeAttribute('data-nav-unstick');
+        root.style.removeProperty('--nav-scroll-offset');
+        return;
+      }
+
+      const items = [...nav.querySelectorAll('.qs-brand, .qs-nav__links > li')];
+      const rects = items.map((el) => el.getBoundingClientRect());
+      const minBottom = Math.min(...rects.map((r) => r.bottom));
+      const wrapped = rects.some((r) => r.top >= minBottom - 2);
+
+      const rootFontSize = parseFloat(getComputedStyle(root).fontSize) || 16;
+      const parsedTop = parseFloat(getComputedStyle(navWrap).top);
+      const stickyTop = Number.isFinite(parsedTop) ? parsedTop : rootFontSize;
+      const stickyBottomOffset = stickyTop + navWrap.getBoundingClientRect().height;
+      const exceedsViewport = stickyBottomOffset > window.innerHeight * 0.25;
+
+      if (wrapped || exceedsViewport) {
+        navWrap.setAttribute('data-nav-unstick', 'true');
+        root.setAttribute('data-nav-unstick', 'true');
+        root.style.removeProperty('--nav-scroll-offset');
+      } else {
+        navWrap.removeAttribute('data-nav-unstick');
+        root.removeAttribute('data-nav-unstick');
+        const offsetPx = Math.max(Math.ceil(stickyBottomOffset + 16), Math.ceil(rootFontSize * 6));
+        root.style.setProperty('--nav-scroll-offset', `${offsetPx}px`);
+      }
+    };
+
+    syncNav();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(syncNav).observe(navWrap);
+    }
+    window.addEventListener('resize', syncNav, { passive: true });
+    document.fonts?.ready.then(syncNav);
+  })();
+</script>
