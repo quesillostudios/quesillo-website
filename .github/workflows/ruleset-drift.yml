@@ -1,0 +1,36 @@
+name: Ruleset Drift Check
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ruleset-drift
+  cancel-in-progress: false
+
+jobs:
+  check-drift:
+    name: Compare live ruleset against .github/rulesets/main.json
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+
+      - name: Check ruleset drift
+        env:
+          GITHUB_TOKEN: ${{ secrets.RULESET_READ_TOKEN || github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RULESET_PATH: .github/rulesets/main.json
+        run: node .github/scripts/check-ruleset-drift.mjs
