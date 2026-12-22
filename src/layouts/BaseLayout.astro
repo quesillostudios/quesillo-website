@@ -3,7 +3,6 @@ import '../styles/global.css';
 import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import type { JsonLdObject } from '../lib/seo';
-import { toAbsoluteUrl, withBase } from '../lib/urls';
 import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
 
 export interface AlternateLink {
@@ -23,8 +22,14 @@ export interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   publishedTime?: string;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
   jsonLd?: JsonLdObject | JsonLdObject[];
 }
+
+const SITE_NAME = 'Quesillo Studios';
+const DEFAULT_OG_IMAGE = 'og-card.png';
+const DEFAULT_OG_IMAGE_ALT =
+  'Quesillo Studios — Editorial worlds engineered for tactile play.';
 
 const {
   title,
@@ -35,9 +40,10 @@ const {
   alternates = [],
   canonicalPath,
   ogType = 'website',
-  ogImage = '/press/quesillo-studios-banner.png',
-  ogImageAlt = 'Quesillo Studios — Learn, teach, and produce videogames',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
   publishedTime,
+  structuredData,
   jsonLd,
 } = Astro.props;
 
@@ -46,13 +52,75 @@ const resolvedDescription = description ?? t.meta.description;
 const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
 const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
 
-const canonicalUrl = canonicalPath
-  ? toAbsoluteUrl(canonicalPath, Astro.site)
-  : new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const normalizedBase = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (assetPath: string): string => {
+  const cleanPath = assetPath.replace(/^\/+/, '');
+  return cleanPath ? `${normalizedBase}/${cleanPath}` : `${normalizedBase}/`;
+};
 
-const resolvedOgImage = toAbsoluteUrl(ogImage, Astro.site);
-const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+
+const toAbsoluteUrl = (pathOrUrl: string): string => {
+  if (/^https?:\/\//i.test(pathOrUrl)) {
+    return new URL(pathOrUrl).toString();
+  }
+  if (normalizedBase && pathOrUrl === normalizedBase) {
+    return new URL(`${normalizedBase}/`, siteOrigin).toString();
+  }
+  if (normalizedBase && pathOrUrl.startsWith(`${normalizedBase}/`)) {
+    return new URL(pathOrUrl, siteOrigin).toString();
+  }
+  return new URL(withBase(pathOrUrl), siteOrigin).toString();
+};
+
+const siteRootUrl = new URL(`${normalizedBase}/`, siteOrigin).toString();
+const resolvedPathname =
+  normalizedBase && Astro.url.pathname === normalizedBase
+    ? `${normalizedBase}/`
+    : Astro.url.pathname;
+const canonicalUrl = canonicalPath
+  ? toAbsoluteUrl(canonicalPath)
+  : new URL(resolvedPathname, siteOrigin).toString();
+const faviconSvgHref = withBase('favicon.svg');
+const faviconIcoHref = withBase('favicon.ico');
+const ogImageUrl = toAbsoluteUrl(ogImage);
+
+const defaultStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteRootUrl}#organization`,
+      name: SITE_NAME,
+      url: siteRootUrl,
+      logo: ogImageUrl,
+      description: resolvedDescription,
+      email: 'mailto:dispatch@quesillostudios.com',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteRootUrl}#website`,
+      name: SITE_NAME,
+      url: siteRootUrl,
+      description: resolvedDescription,
+      inLanguage: lang,
+      publisher: {
+        '@id': `${siteRootUrl}#organization`,
+      },
+    },
+  ],
+};
+
+const customStructuredData = structuredData ?? jsonLd;
+const jsonLdPayload = customStructuredData
+  ? Array.isArray(customStructuredData)
+    ? { '@context': 'https://schema.org', '@graph': customStructuredData }
+    : '@context' in customStructuredData
+      ? customStructuredData
+      : { '@context': 'https://schema.org', ...customStructuredData }
+  : defaultStructuredData;
+
+const serializedJsonLd = JSON.stringify(jsonLdPayload).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -62,29 +130,26 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href={faviconSvgHref} type="image/svg+xml" />
+    <link rel="icon" href={faviconIcoHref} sizes="any" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
     {
       alternates.map((alt) => (
         <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
       ))
     }
-
-    <!-- Open Graph -->
-    <meta property="og:site_name" content="Quesillo Studios" />
-    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:site_name" content={SITE_NAME} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={resolvedDescription} />
-    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link
       rel="preload"
@@ -100,13 +165,8 @@ const faviconUrl = withBase('/press/quesillo-studios-mark.svg');
       type="font/woff2"
       crossorigin
     />
+    <script is:inline type="application/ld+json" set:html={serializedJsonLd} />
     <title>{title}</title>
-
-    {
-      jsonLdBlocks.map((block) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
-      ))
-    }
   </head>
   <body>
     <nav class="qs-skip-nav" aria-label={resolvedSkipNavLabel}>
