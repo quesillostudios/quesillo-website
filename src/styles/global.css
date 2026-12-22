@@ -19,16 +19,20 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 52em) {
   html {
     --nav-scroll-offset: var(--space-4);
   }
 }
 
-@media (max-height: 400px) {
+@media (max-height: 30em) {
   html {
     --nav-scroll-offset: var(--space-4);
   }
+}
+
+html[data-nav-unstick='true'] {
+  --nav-scroll-offset: var(--space-4);
 }
 
 body {

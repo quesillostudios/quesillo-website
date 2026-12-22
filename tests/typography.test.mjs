@@ -55,7 +55,7 @@ test('src/ styles use sentence case and 400-600 weight scale with zero uppercase
   assert.match(landingAstro, /\.qs-metric__value\s*\{[^}]*font-weight:\s*var\(--font-weight-medium\);/s);
   assert.match(
     landingAstro,
-    /@media\s*\(\s*max-width:\s*640px\s*\)\s*\{[\s\S]*?\.qs-brand\s*\{[^}]*letter-spacing:\s*var\(--font-letter-spacing-normal\);/s,
+    /@media\s*\(\s*max-width:\s*52em\s*\)\s*\{[\s\S]*?\.qs-brand\s*\{[^}]*letter-spacing:\s*var\(--font-letter-spacing-normal\);/s,
   );
 });
 
