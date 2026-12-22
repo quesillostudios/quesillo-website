@@ -149,21 +149,37 @@ export function formatDriftReport({
   diffs,
   deleteBranchOnMerge,
 }) {
+  const normalizedDeleteBranchOnMerge =
+    typeof deleteBranchOnMerge === 'boolean' ? deleteBranchOnMerge : null;
+  const deleteBranchDisplay =
+    normalizedDeleteBranchOnMerge === null
+      ? '`null` (unverifiable with current token)'
+      : `\`${normalizedDeleteBranchOnMerge}\``;
+
   const lines = [
     '## Ruleset Drift Check',
     '',
     `- **Repository**: \`${repository}\``,
     `- **Policy file**: \`${rulesetPath}\``,
     `- **Expected ruleset**: \`${expectedName}\``,
-    `- **delete_branch_on_merge**: \`${deleteBranchOnMerge}\``,
+    `- **delete_branch_on_merge**: ${deleteBranchDisplay}`,
     '',
   ];
 
-  const hasRepoSettingDrift = deleteBranchOnMerge !== true;
+  const hasRepoSettingDrift = normalizedDeleteBranchOnMerge === false;
+  const isDeleteBranchUnverifiable = normalizedDeleteBranchOnMerge === null;
   const hasDrift = !liveRulesetFound || diffs.length > 0 || hasRepoSettingDrift;
 
   if (!hasDrift) {
-    lines.push('**Result**: No drift detected. Live GitHub ruleset and repository settings match the tracked policy.');
+    if (isDeleteBranchUnverifiable) {
+      lines.push(
+        '**Result**: No drift detected. Live GitHub ruleset matches the tracked policy (`delete_branch_on_merge` could not be verified with the current token).',
+      );
+    } else {
+      lines.push(
+        '**Result**: No drift detected. Live GitHub ruleset and repository settings match the tracked policy.',
+      );
+    }
     return lines.join('\n');
   }
 
@@ -175,7 +191,13 @@ export function formatDriftReport({
   }
 
   if (hasRepoSettingDrift) {
-    lines.push(`- Repository setting \`delete_branch_on_merge\` is \`${deleteBranchOnMerge}\` (expected \`true\`).`);
+    lines.push(
+      `- Repository setting \`delete_branch_on_merge\` is \`${normalizedDeleteBranchOnMerge}\` (expected \`true\`).`,
+    );
+  } else if (isDeleteBranchUnverifiable) {
+    lines.push(
+      '- Repository setting `delete_branch_on_merge` is `null` (unverifiable under the current token; not treated as drift).',
+    );
   }
 
   if (diffs.length > 0) {
@@ -229,7 +251,10 @@ export async function checkRulesetDrift({
     githubRequest(`${API_BASE}/repos/${owner}/${repo}/rulesets?per_page=100`, token, fetchImpl),
   ]);
 
-  const deleteBranchOnMerge = Boolean(repoInfo.delete_branch_on_merge);
+  const deleteBranchOnMerge =
+    typeof repoInfo.delete_branch_on_merge === 'boolean'
+      ? repoInfo.delete_branch_on_merge
+      : null;
   const matchedSummary = selectLiveRuleset(rulesetSummaries, policy.name);
 
   let liveRuleset = null;
@@ -243,7 +268,7 @@ export async function checkRulesetDrift({
     diffs = diffRulesets(policy, liveRuleset);
   }
 
-  const hasDrift = !matchedSummary || diffs.length > 0 || deleteBranchOnMerge !== true;
+  const hasDrift = !matchedSummary || diffs.length > 0 || deleteBranchOnMerge === false;
   const report = formatDriftReport({
     repository,
     rulesetPath,
