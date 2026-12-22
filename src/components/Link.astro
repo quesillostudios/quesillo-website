@@ -1,12 +1,13 @@
 ---
 export interface Props {
   href: string;
+  variant?: 'standalone' | 'inline';
   external?: boolean;
   class?: string;
 }
 
-const { href, external = false, class: className = '' } = Astro.props;
-const classes = ['qs-link', className].filter(Boolean).join(' ');
+const { href, variant = 'standalone', external = false, class: className = '' } = Astro.props;
+const classes = ['qs-link', `qs-link--${variant}`, className].filter(Boolean).join(' ');
 ---
 
 <a
@@ -30,6 +31,19 @@ const classes = ['qs-link', className].filter(Boolean).join(' ');
     transition:
       color var(--motion-duration-fast) var(--motion-easing-standard),
       text-decoration-thickness var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .qs-link--standalone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    max-width: 100%;
+  }
+
+  .qs-link--inline {
+    display: inline;
   }
 
   .qs-link:hover {

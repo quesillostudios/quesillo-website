@@ -8,7 +8,7 @@
 }
 
 html {
-  --nav-scroll-offset: 5.5rem;
+  --nav-scroll-offset: 6rem;
   color-scheme: dark;
   background-color: var(--color-surface);
   color: var(--color-on-surface);
@@ -21,7 +21,7 @@ html {
 
 @media (max-width: 640px) {
   html {
-    --nav-scroll-offset: 7.5rem;
+    --nav-scroll-offset: 8.5rem;
   }
 }
 
