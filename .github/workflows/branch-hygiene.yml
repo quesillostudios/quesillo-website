@@ -1,0 +1,50 @@
+name: Branch Hygiene
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview eligible deletions without deleting remote branches'
+        type: boolean
+        default: true
+        required: false
+      grace_days:
+        description: 'Minimum days after latest PR merged/closed before deleting branch'
+        type: number
+        default: 7
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: branch-hygiene
+  cancel-in-progress: false
+
+jobs:
+  prune-stale-branches:
+    name: Prune stale merged/closed PR branches
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+
+      - name: Audit and prune stale branches
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          GRACE_DAYS: ${{ github.event_name == 'schedule' && '7' || inputs.grace_days }}
+          PROTECTED_BRANCHES: 'main,stitch/pr-assets'
+        run: node .github/scripts/prune-stale-branches.mjs

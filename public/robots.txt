@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://quesillostudios.github.io/quesillo-website/sitemap-index.xml
