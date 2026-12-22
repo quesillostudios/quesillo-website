@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-test('responsive grid tracks across studio page views clamp rem minimums with min(100%, ...)', () => {
+test('responsive grid tracks across studio page views default to reflow-safe single columns or clamp rem minimums with min(100%, ...)', () => {
   const pageComponents = [
     'src/components/LandingPage.astro',
     'src/components/GamesCatalogPage.astro',
@@ -19,6 +19,11 @@ test('responsive grid tracks across studio page views clamp rem minimums with mi
   const landingAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
   const pressKitAstro = fs.readFileSync(path.join(ROOT, 'src/components/PressKitPage.astro'), 'utf8');
 
+  assert.match(
+    landingAstro,
+    /\.qs-hero__grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/s,
+    'Expected .qs-hero__grid in LandingPage.astro to stack into a single reflow-safe column on narrow viewports',
+  );
   assert.match(
     landingAstro,
     /\.qs-grid\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*18rem\),\s*1fr\)\);/s,

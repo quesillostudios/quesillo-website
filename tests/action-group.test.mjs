@@ -81,11 +81,11 @@ test('LandingPage.astro and GameCard.astro use ActionGroup for hero, cards, and 
     );
   }
 
-  // Hero group: primary, secondary, tertiary slots
+  // Hero group: two-CTA hierarchy (primary + secondary, no tertiary)
   const heroBody = landingGroups[0][2];
   assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>[\s\S]*?\{t\.hero\.primaryCta\}[\s\S]*?<\/Button>/);
   assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>[\s\S]*?\{t\.hero\.secondaryCta\}[\s\S]*?<\/Button>/);
-  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>[\s\S]*?\{t\.hero\.tertiaryCta\}[\s\S]*?<\/Button>/);
+  assert.doesNotMatch(heroBody, /slot="tertiary"/, 'Expected hero ActionGroup to omit tertiary CTA');
 
   // Card group: secondary detail route CTA and tertiary outbound CTA (zero primary slots)
   const cardBody = cardGroups[0][2];

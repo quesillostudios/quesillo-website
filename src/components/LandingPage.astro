@@ -65,9 +65,6 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
             <Button slot="secondary" variant="secondary" href={pressKitHref}>
               {t.hero.secondaryCta}
             </Button>
-            <Button slot="tertiary" variant="tertiary" href={newsHref}>
-              {t.hero.tertiaryCta}
-            </Button>
           </ActionGroup>
         </div>
 
@@ -219,8 +216,8 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   .qs-hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: var(--space-10);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
     align-items: center;
   }
 
@@ -233,9 +230,10 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
 
   .qs-hero__eyebrow,
   .qs-kicker {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     letter-spacing: var(--font-letter-spacing-label-sm);
     text-transform: uppercase;
     color: var(--color-tertiary);
@@ -322,8 +320,9 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
   }
 
   .qs-news-card__date {
-    font-family: var(--font-family-label);
+    font-family: var(--font-family-mono);
     font-size: var(--font-size-label-sm);
+    font-variant-numeric: var(--font-variant-numeric-tabular);
     color: var(--color-on-surface-variant);
   }
 
@@ -357,10 +356,10 @@ const mailtoHref = `mailto:dispatch@quesillostudios.com?subject=${encodeURICompo
     color: var(--color-on-surface-variant);
   }
 
-  @media (max-width: 900px) {
+  @media (min-width: 52em) {
     .qs-hero__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-8);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-10);
     }
   }
 
