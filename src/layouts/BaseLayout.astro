@@ -2,25 +2,49 @@
 import '../styles/global.css';
 import outfitLatinWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { DEFAULT_LOCALE, getTranslations, type Locale } from '../i18n/translations';
+
+export interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
 
 export interface Props {
   title: string;
   description?: string;
+  lang?: Locale;
+  skipNavLabel?: string;
+  skipLinkLabel?: string;
+  alternates?: AlternateLink[];
 }
 
 const {
   title,
-  description = 'Quesillo Studios — Independent game studio crafting tactile interactive worlds and accessible web experiences.',
+  lang = DEFAULT_LOCALE,
+  description,
+  skipNavLabel,
+  skipLinkLabel,
+  alternates = [],
 } = Astro.props;
+
+const t = getTranslations(lang);
+const resolvedDescription = description ?? t.meta.description;
+const resolvedSkipNavLabel = skipNavLabel ?? t.skipNav.navLabel;
+const resolvedSkipLinkLabel = skipLinkLabel ?? t.skipNav.linkLabel;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
     <link
       rel="preload"
       href={outfitLatinWoff2}
@@ -38,8 +62,8 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <nav class="qs-skip-nav" aria-label="Skip links">
-      <a class="qs-skip-link" href="#main-content">Skip to main content</a>
+    <nav class="qs-skip-nav" aria-label={resolvedSkipNavLabel}>
+      <a class="qs-skip-link" href="#main-content">{resolvedSkipLinkLabel}</a>
     </nav>
     <slot />
   </body>
