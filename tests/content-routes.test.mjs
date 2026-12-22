@@ -91,7 +91,7 @@ test('static build generates home, games catalog, all 6 game detail pages, news,
   }
 });
 
-test('zero fictional games or design-system copy remain in any generated HTML page, and zero runtime JS is shipped', () => {
+test('zero fictional games or design-system copy remain in any generated HTML page, and zero external JS bundles are shipped', () => {
   const htmlFiles = collectHtmlFiles(DIST_DIR);
   assert.ok(htmlFiles.length >= 20, `Expected at least 20 built HTML pages, found ${htmlFiles.length}`);
 
@@ -114,13 +114,28 @@ test('zero fictional games or design-system copy remain in any generated HTML pa
       );
     }
 
-    const executableScripts = [...html.matchAll(/<script\b([^>]*)>/gi)].filter(
+    const executableScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(
       (match) => !/\btype=["']application\/ld\+json["']/i.test(match[1]),
     );
     assert.equal(
       executableScripts.length,
-      0,
-      `Expected zero executable <script> tags in ${label}`,
+      1,
+      `Expected exactly 1 inline nav-offset <script> tag in ${label}, found ${executableScripts.length}`,
+    );
+    assert.doesNotMatch(
+      executableScripts[0][1],
+      /\bsrc=/i,
+      `Expected zero external <script src=...> bundles in ${label}`,
+    );
+    assert.match(
+      executableScripts[0][2],
+      /ResizeObserver/,
+      `Expected the sole inline script in ${label} to use ResizeObserver`,
+    );
+    assert.match(
+      executableScripts[0][2],
+      /data-nav-unstick/,
+      `Expected the sole inline script in ${label} to toggle data-nav-unstick`,
     );
 
     assert.doesNotMatch(
