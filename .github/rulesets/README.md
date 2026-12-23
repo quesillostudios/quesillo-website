@@ -4,7 +4,7 @@ This directory holds the version-controlled GitHub repository ruleset policy for
 
 ## Tracked Policy (`main.json`)
 
-`.github/rulesets/main.json` defines the active branch ruleset for `refs/heads/main`:
+`.github/rulesets/main.json` defines the active branch ruleset `"Main"` targeting `"~DEFAULT_BRANCH"` (`refs/heads/main`):
 
 - **Blocks branch deletion** (`deletion`)
 - **Blocks force pushes** (`non_fast_forward`)
@@ -31,7 +31,7 @@ gh api --method PATCH \
 To update an existing ruleset after modifying `.github/rulesets/main.json`:
 
 ```bash
-RULESET_ID=$(gh api repos/quesillostudios/quesillo-website/rulesets --jq '.[] | select(.name == "Protect main") | .id')
+RULESET_ID=$(gh api repos/quesillostudios/quesillo-website/rulesets --jq '.[] | select(.name == "Main") | .id')
 gh api --method PUT \
   "repos/quesillostudios/quesillo-website/rulesets/${RULESET_ID}" \
   --input .github/rulesets/main.json
@@ -39,5 +39,5 @@ gh api --method PUT \
 
 ## Automated Workflows
 
-- **Ruleset Drift Check (`.github/workflows/ruleset-drift.yml`)**: Runs weekly and on demand (`workflow_dispatch`) to compare the live GitHub ruleset and `delete_branch_on_merge` repository setting against `.github/rulesets/main.json`, failing if any drift is detected.
+- **Ruleset Drift Check (`.github/workflows/ruleset-drift.yml`)**: Runs weekly and on demand (`workflow_dispatch`) with `contents: read` to compare live ruleset `"Main"` and `delete_branch_on_merge` (when visible to the token) against `.github/rulesets/main.json`, failing on any ruleset drift or explicit `delete_branch_on_merge: false`, and logging `delete_branch_on_merge: null` as unverifiable under a read-only token without failing.
 - **Branch Hygiene (`.github/workflows/branch-hygiene.yml`)**: Runs weekly (live cleanup) and on demand (`workflow_dispatch`, defaulting to `dry_run: true`). Deletes only remote branches with no open pull request whose latest pull request was merged or closed more than 7 days earlier. Always skips `main`, `stitch/pr-assets`, GitHub-protected branches, and open PR branches, and reports orphaned branches (no PR history) for manual review without deleting them.
