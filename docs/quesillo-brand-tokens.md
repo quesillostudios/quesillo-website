@@ -67,6 +67,7 @@
 | `color.onBackground` | `--color-on-background` | `#e9eced` | Primary high-contrast light-slate foreground text on background (15.72:1). |
 | `color.onSurface` | `--color-on-surface` | `#e9eced` | Primary light-slate foreground text on dark surfaces (15.72:1 on #131022). |
 | `color.onSurfaceVariant` | `--color-on-surface-variant` | `#c5c7cc` | Muted secondary body and metadata slate text on dark surfaces (11.04:1 on #131022). |
+| `color.onSurfaceMuted` | `--color-on-surface-muted` | `#a0a2ad` | Muted slate-neutral text for eyebrows, section kickers, metric labels, and form labels (7.35:1 on #131022, 6.19:1 on #232038, 5.48:1 on #2d2942, 4.67:1 on #38344e). |
 | `color.inverseSurface` | `--color-inverse-surface` | `#e9eced` | Light slate-neutral inverse surface. |
 | `color.inverseOnSurface` | `--color-inverse-on-surface` | `#45414d` | Dark slate foreground text on inverse surface (8.80:1). |
 | `color.inversePrimary` | `--color-inverse-primary` | `#8c4740` | Elevated roasted terracotta hover fill for high-emphasis secondary CTA (5.72:1 with #e9eced). |
@@ -103,7 +104,7 @@
 | `color.neutral` | `--color-neutral` | `#131022` | Base deep midnight-blue neutral seed tone. |
 | `border.interactive` | `--border-interactive` | `#8a8594` | Accessible slate-neutral interactive control border. Passes WCAG 2.2 SC 1.4.11 across all dark surface tiers (5.21:1 on #131022, 4.39:1 on #232038, 3.89:1 on #2d2942, 3.31:1 on #38344e). |
 | `border.subtle` | `--border-subtle` | `#45414d` | Non-interactive decorative border token. |
-| `focus.ring.color` | `--focus-ring-color` | `#76bad7` | High-contrast sky-blue keyboard focus outline color (8.69:1 on #131022, 7.32:1 on #232038, 6.48:1 on #2d2942). |
+| `focus.ring.color` | `--focus-ring-color` | `#ede0af` | High-contrast warm pastel-cream keyboard focus outline color (14.12:1 on #131022, 11.90:1 on #232038, 10.54:1 on #2d2942). |
 | `component.cta.primary.bg` | `--component-cta-primary-bg` | `#ede0af` | Solid pastel-cream primary CTA fill (#ede0af). |
 | `component.cta.primary.bgHover` | `--component-cta-primary-bg-hover` | `#f6edd0` | Luminous pastel-cream hover fill for solid primary CTA (#f6edd0). |
 | `component.cta.primary.fg` | `--component-cta-primary-fg` | `#131022` | Deep midnight-blue primary CTA label text (14.12:1 default, 15.95:1 hover). |
@@ -111,14 +112,14 @@
 | `component.cta.secondary.bgHover` | `--component-cta-secondary-bg-hover` | `#38344e` | Secondary button hover fill (#38344e). |
 | `component.cta.secondary.fg` | `--component-cta-secondary-fg` | `#e9eced` | Secondary button label color (#e9eced, 13.25:1 on #232038). |
 | `component.cta.secondary.border` | `--component-cta-secondary-border` | `#8a8594` | Accessible interactive border on secondary button (#8a8594, 4.39:1 on #232038, 5.21:1 on #131022). |
-| `component.cta.tertiary.fg` | `--component-cta-tertiary-fg` | `#76bad7` | Luminous sky-blue tertiary ghost link/button text color on dark surfaces. |
-| `component.cta.tertiary.fgHover` | `--component-cta-tertiary-fg-hover` | `#a5d5e9` | Light sky-blue tertiary hover text color. |
+| `component.cta.tertiary.fg` | `--component-cta-tertiary-fg` | `#c5c7cc` | Quiet neutral slate tertiary ghost link/button text color on dark surfaces (#c5c7cc). |
+| `component.cta.tertiary.fgHover` | `--component-cta-tertiary-fg-hover` | `#e9eced` | Bright neutral slate tertiary hover text color (#e9eced). |
 | `component.input.bg` | `--component-input-bg` | `#232038` | Input field fill on dark canvas. |
 | `component.input.fg` | `--component-input-fg` | `#e9eced` | Input value text color. |
 | `component.input.placeholder` | `--component-input-placeholder` | `#c5c7cc` | Accessible input placeholder text color. |
-| `component.input.label` | `--component-input-label` | `#e4bfac` | Technical metadata label color in soft warm terracotta. |
+| `component.input.label` | `--component-input-label` | `#a0a2ad` | Muted slate-neutral technical metadata label color (#a0a2ad). |
 | `component.input.border` | `--component-input-border` | `#8a8594` | WCAG 2.2 SC 1.4.11 compliant input boundary. |
-| `component.input.borderFocus` | `--component-input-border-focus` | `#76bad7` | Active sky-blue focus highlight border. |
+| `component.input.borderFocus` | `--component-input-border-focus` | `#ede0af` | Active warm pastel-cream focus highlight border. |
 | `component.input.error` | `--component-input-error` | `#f2a29b` | Accessible error message color on dark surfaces. |
 | `component.brandMark.bg` | `--component-brand-mark-bg` | `#733a34` | Quesillo Studios brand monogram badge background fill (#733a34). |
 | `component.brandMark.fg` | `--component-brand-mark-fg` | `#e9eced` | High-contrast light-slate monogram text on brand mark fill (7.42:1). |
@@ -144,17 +145,21 @@
 | `cta-secondary-active-text` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `cta-secondary-border-on-surface` | `#8a8594` | `#131022` | **5.21:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `cta-secondary-border-on-secondary-bg` | `#8a8594` | `#232038` | **4.39:1** | >= 3.0:1 | SC 1.4.11 | PASS |
-| `cta-tertiary-on-surface` | `#76bad7` | `#131022` | **8.69:1** | >= 4.5:1 | SC 1.4.3 | PASS |
-| `cta-tertiary-on-surface-low` | `#76bad7` | `#232038` | **7.32:1** | >= 4.5:1 | SC 1.4.3 | PASS |
-| `cta-tertiary-on-card` | `#76bad7` | `#2d2942` | **6.48:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-tertiary-on-surface` | `#c5c7cc` | `#131022` | **11.04:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-tertiary-on-surface-low` | `#c5c7cc` | `#232038` | **9.30:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `cta-tertiary-on-card` | `#c5c7cc` | `#2d2942` | **8.24:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-on-surface` | `#e9eced` | `#131022` | **15.72:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-variant-on-surface` | `#c5c7cc` | `#131022` | **11.04:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `on-surface-muted-on-surface` | `#a0a2ad` | `#131022` | **7.35:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `on-surface-muted-on-surface-low` | `#a0a2ad` | `#232038` | **6.19:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `on-surface-muted-on-surface-high` | `#a0a2ad` | `#2d2942` | **5.48:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `on-surface-muted-on-surface-highest` | `#a0a2ad` | `#38344e` | **4.67:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-on-card` | `#e9eced` | `#2d2942` | **11.73:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `body-muted-on-card` | `#c5c7cc` | `#2d2942` | **8.24:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `input-text-on-input-bg` | `#e9eced` | `#232038` | **13.25:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `input-placeholder-on-input-bg` | `#c5c7cc` | `#232038` | **9.30:1** | >= 4.5:1 | SC 1.4.3 | PASS |
-| `input-label-on-surface` | `#e4bfac` | `#131022` | **10.98:1** | >= 4.5:1 | SC 1.4.3 | PASS |
-| `input-label-on-card` | `#e4bfac` | `#2d2942` | **8.19:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `input-label-on-surface` | `#a0a2ad` | `#131022` | **7.35:1** | >= 4.5:1 | SC 1.4.3 | PASS |
+| `input-label-on-card` | `#a0a2ad` | `#2d2942` | **5.48:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `input-error-on-surface` | `#f2a29b` | `#131022` | **9.26:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `input-error-on-card` | `#f2a29b` | `#2d2942` | **6.91:1** | >= 4.5:1 | SC 1.4.3 | PASS |
 | `error-container-text` | `#f2a29b` | `#511214` | **7.20:1** | >= 4.5:1 | SC 1.4.3 | PASS |
@@ -169,6 +174,6 @@
 | `card-border-on-surface` | `#8a8594` | `#131022` | **5.21:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `card-border-on-card` | `#8a8594` | `#2d2942` | **3.89:1** | >= 3.0:1 | SC 1.4.11 | PASS |
 | `card-border-hover-on-card-hover` | `#8a8594` | `#38344e` | **3.31:1** | >= 3.0:1 | SC 1.4.11 | PASS |
-| `focus-ring-on-surface` | `#76bad7` | `#131022` | **8.69:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
-| `focus-ring-on-surface-container-low` | `#76bad7` | `#232038` | **7.32:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
-| `focus-ring-on-surface-container-high` | `#76bad7` | `#2d2942` | **6.48:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
+| `focus-ring-on-surface` | `#ede0af` | `#131022` | **14.12:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
+| `focus-ring-on-surface-container-low` | `#ede0af` | `#232038` | **11.90:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |
+| `focus-ring-on-surface-container-high` | `#ede0af` | `#2d2942` | **10.54:1** | >= 3.0:1 | SC 1.4.11 / SC 2.4.7 / G195 | PASS |

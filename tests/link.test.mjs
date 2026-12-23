@@ -13,7 +13,7 @@ const LANDING_PAGE_PATH = path.join(ROOT, 'src/components/LandingPage.astro');
 test('Link.astro exports variant prop defaulting to standalone and applies variant modifier class', () => {
   const source = fs.readFileSync(LINK_PATH, 'utf8');
 
-  assert.match(source, /variant\?:\s*'standalone'\s*\|\s*'inline';/);
+  assert.match(source, /variant\?:\s*'standalone'\s*\|\s*'inline'\s*\|\s*'nav';/);
   assert.match(source, /variant\s*=\s*'standalone'/);
   assert.match(source, /`qs-link--\$\{variant\}`/);
 });
@@ -56,16 +56,28 @@ test('Link.astro preserves forced-colors focus styling', () => {
   );
 });
 
-test('LandingPage.astro standalone navigation and footer links inherit the standalone default variant', () => {
+test('Link.astro nav variant renders quiet neutral text without permanent underline and preserves 44px hit target', () => {
+  const source = fs.readFileSync(LINK_PATH, 'utf8');
+
+  assert.match(source, /\.qs-link--nav\s*\{[^}]*min-height:\s*2\.75rem;/s);
+  assert.match(source, /\.qs-link--nav\s*\{[^}]*color:\s*var\(--color-on-surface-variant\);/s);
+  assert.match(source, /\.qs-link--nav\s*\{[^}]*text-decoration:\s*none;/s);
+  assert.match(
+    source,
+    /\.qs-link--nav:hover,\s*\.qs-link--nav:focus-visible\s*\{[^}]*color:\s*var\(--color-on-surface\);[^}]*text-decoration:\s*underline;/s,
+  );
+});
+
+test('LandingPage.astro header navigation and footer links use the nav variant', () => {
   const landingSource = fs.readFileSync(LANDING_PAGE_PATH, 'utf8');
   const linkTags = landingSource.match(/<Link\b[^>]*>/g) ?? [];
 
   assert.equal(linkTags.length, 5, 'Expected 5 <Link> elements in src/components/LandingPage.astro');
   for (const tag of linkTags) {
-    assert.doesNotMatch(
+    assert.match(
       tag,
-      /variant\s*=/,
-      `Expected ${tag} to inherit default standalone variant without local override`,
+      /\bvariant="nav"/,
+      `Expected ${tag} to use variant="nav" for quiet neutral navigation chrome`,
     );
   }
 });

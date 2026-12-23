@@ -59,6 +59,10 @@
       "$value": "#c5c7cc",
       "$description": "Muted secondary body and metadata slate text on dark surfaces (11.04:1 on #131022)."
     },
+    "onSurfaceMuted": {
+      "$value": "#a0a2ad",
+      "$description": "Muted slate-neutral text for eyebrows, section kickers, metric labels, and form labels (7.35:1 on #131022, 6.19:1 on #232038, 5.48:1 on #2d2942, 4.67:1 on #38344e)."
+    },
     "inverseSurface": {
       "$value": "#e9eced",
       "$description": "Light slate-neutral inverse surface."
@@ -211,8 +215,8 @@
     "ring": {
       "color": {
         "$type": "color",
-        "$value": "{color.secondary}",
-        "$description": "High-contrast sky-blue keyboard focus outline color (8.69:1 on #131022, 7.32:1 on #232038, 6.48:1 on #2d2942)."
+        "$value": "{color.primary}",
+        "$description": "High-contrast warm pastel-cream keyboard focus outline color (14.12:1 on #131022, 11.90:1 on #232038, 10.54:1 on #2d2942)."
       },
       "width": {
         "$type": "dimension",
@@ -393,13 +397,13 @@
       "tertiary": {
         "fg": {
           "$type": "color",
-          "$value": "{color.secondary}",
-          "$description": "Luminous sky-blue tertiary ghost link/button text color on dark surfaces."
+          "$value": "{color.onSurfaceVariant}",
+          "$description": "Quiet neutral slate tertiary ghost link/button text color on dark surfaces (#c5c7cc)."
         },
         "fgHover": {
           "$type": "color",
-          "$value": "{color.secondaryFixed}",
-          "$description": "Light sky-blue tertiary hover text color."
+          "$value": "{color.onSurface}",
+          "$description": "Bright neutral slate tertiary hover text color (#e9eced)."
         }
       }
     },
@@ -421,8 +425,8 @@
       },
       "label": {
         "$type": "color",
-        "$value": "{color.tertiary}",
-        "$description": "Technical metadata label color in soft warm terracotta."
+        "$value": "{color.onSurfaceMuted}",
+        "$description": "Muted slate-neutral technical metadata label color (#a0a2ad)."
       },
       "border": {
         "$type": "color",
@@ -432,7 +436,7 @@
       "borderFocus": {
         "$type": "color",
         "$value": "{focus.ring.color}",
-        "$description": "Active sky-blue focus highlight border."
+        "$description": "Active warm pastel-cream focus highlight border."
       },
       "error": {
         "$type": "color",
@@ -577,7 +581,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary button/link text (#76bad7) on surface (#131022)"
+        "description": "Tertiary button/link text (#c5c7cc) on surface (#131022)"
       },
       {
         "id": "cta-tertiary-on-surface-low",
@@ -585,7 +589,7 @@
         "background": "{color.surfaceContainerLow}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary button/link text (#76bad7) on surface_container_low (#232038)"
+        "description": "Tertiary button/link text (#c5c7cc) on surface_container_low (#232038)"
       },
       {
         "id": "cta-tertiary-on-card",
@@ -593,7 +597,7 @@
         "background": "{component.card.bg}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Tertiary button/link text (#76bad7) on card surface_container_high (#2d2942)"
+        "description": "Tertiary button/link text (#c5c7cc) on card surface_container_high (#2d2942)"
       },
       {
         "id": "body-on-surface",
@@ -610,6 +614,38 @@
         "category": "text",
         "wcag": "SC 1.4.3",
         "description": "Secondary muted body text (#c5c7cc) on surface (#131022)"
+      },
+      {
+        "id": "on-surface-muted-on-surface",
+        "foreground": "{color.onSurfaceMuted}",
+        "background": "{color.surface}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Muted neutral label text (#a0a2ad) on surface (#131022)"
+      },
+      {
+        "id": "on-surface-muted-on-surface-low",
+        "foreground": "{color.onSurfaceMuted}",
+        "background": "{color.surfaceContainerLow}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Muted neutral label text (#a0a2ad) on surface_container_low (#232038)"
+      },
+      {
+        "id": "on-surface-muted-on-surface-high",
+        "foreground": "{color.onSurfaceMuted}",
+        "background": "{color.surfaceContainerHigh}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Muted neutral label text (#a0a2ad) on surface_container_high (#2d2942)"
+      },
+      {
+        "id": "on-surface-muted-on-surface-highest",
+        "foreground": "{color.onSurfaceMuted}",
+        "background": "{color.surfaceContainerHighest}",
+        "category": "text",
+        "wcag": "SC 1.4.3",
+        "description": "Muted neutral label text (#a0a2ad) on surface_container_highest (#38344e)"
       },
       {
         "id": "body-on-card",
@@ -649,7 +685,7 @@
         "background": "{color.surface}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Warm editorial eyebrow/label (#e4bfac) on surface (#131022)"
+        "description": "Muted neutral eyebrow/label (#a0a2ad) on surface (#131022)"
       },
       {
         "id": "input-label-on-card",
@@ -657,7 +693,7 @@
         "background": "{color.surfaceContainerHigh}",
         "category": "text",
         "wcag": "SC 1.4.3",
-        "description": "Warm editorial eyebrow/label (#e4bfac) on surface_container_high (#2d2942)"
+        "description": "Muted neutral eyebrow/label (#a0a2ad) on surface_container_high (#2d2942)"
       },
       {
         "id": "input-error-on-surface",
@@ -777,7 +813,7 @@
         "background": "{color.surface}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#76bad7) on surface (#131022)"
+        "description": "Focus ring (#ede0af) on surface (#131022)"
       },
       {
         "id": "focus-ring-on-surface-container-low",
@@ -785,7 +821,7 @@
         "background": "{color.surfaceContainerLow}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#76bad7) on surface_container_low (#232038)"
+        "description": "Focus ring (#ede0af) on surface_container_low (#232038)"
       },
       {
         "id": "focus-ring-on-surface-container-high",
@@ -793,7 +829,7 @@
         "background": "{color.surfaceContainerHigh}",
         "category": "non-text",
         "wcag": "SC 1.4.11 / SC 2.4.7 / G195",
-        "description": "Focus ring (#76bad7) on surface_container_high (#2d2942)"
+        "description": "Focus ring (#ede0af) on surface_container_high (#2d2942)"
       }
     ]
   }

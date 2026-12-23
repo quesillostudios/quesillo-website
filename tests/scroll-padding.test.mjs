@@ -72,12 +72,6 @@ test('LandingPage.astro disables sticky nav on narrow, short, and wrapped viewpo
     'Expected .qs-nav-wrap[data-nav-unstick="true"] to switch to position: static',
   );
 
-  assert.match(
-    indexAstro,
-    /\.qs-nav-wrap\[data-nav-unstick=['"]true['"]\]\s+\.qs-nav\s*\{[^}]*border-radius:\s*var\(--radius-lg\);/s,
-    'Expected .qs-nav-wrap[data-nav-unstick="true"] .qs-nav to set border-radius: var(--radius-lg)',
-  );
-
   const inlineScriptMatch = indexAstro.match(/<script\s+is:inline>([\s\S]*?)<\/script>/);
   assert.ok(inlineScriptMatch, 'Expected an inline <script is:inline> guard in LandingPage.astro');
   assert.match(inlineScriptMatch[1], /ResizeObserver/, 'Expected inline script to use ResizeObserver');

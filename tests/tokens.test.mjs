@@ -27,11 +27,16 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('cta-secondary-text')?.rounded, 13.25);
   assert.equal(byId.get('cta-secondary-border-on-surface')?.rounded, 5.21);
   assert.equal(byId.get('cta-secondary-border-on-secondary-bg')?.rounded, 4.39);
-  assert.equal(byId.get('cta-tertiary-on-surface')?.rounded, 8.69);
-  assert.equal(byId.get('cta-tertiary-on-surface-low')?.rounded, 7.32);
-  assert.equal(byId.get('cta-tertiary-on-card')?.rounded, 6.48);
+  assert.equal(byId.get('cta-tertiary-on-surface')?.rounded, 11.04);
+  assert.equal(byId.get('cta-tertiary-on-surface-low')?.rounded, 9.3);
+  assert.equal(byId.get('cta-tertiary-on-card')?.rounded, 8.24);
   assert.equal(byId.get('brand-mark-text')?.rounded, 7.42);
-  assert.equal(byId.get('input-label-on-surface')?.rounded, 10.98);
+  assert.equal(byId.get('on-surface-muted-on-surface')?.rounded, 7.35);
+  assert.equal(byId.get('on-surface-muted-on-surface-low')?.rounded, 6.19);
+  assert.equal(byId.get('on-surface-muted-on-surface-high')?.rounded, 5.48);
+  assert.equal(byId.get('on-surface-muted-on-surface-highest')?.rounded, 4.67);
+  assert.equal(byId.get('input-label-on-surface')?.rounded, 7.35);
+  assert.equal(byId.get('input-label-on-card')?.rounded, 5.48);
   assert.equal(byId.get('error-container-text')?.rounded, 7.2);
   assert.equal(byId.get('border-interactive-on-surface')?.rounded, 5.21);
   assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.39);
@@ -41,12 +46,17 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('card-border-on-surface')?.rounded, 5.21);
   assert.equal(byId.get('card-border-on-card')?.rounded, 3.89);
   assert.equal(byId.get('card-border-hover-on-card-hover')?.rounded, 3.31);
-  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 8.69);
-  assert.equal(byId.get('focus-ring-on-surface-container-low')?.rounded, 7.32);
-  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 6.48);
+  assert.equal(byId.get('focus-ring-on-surface')?.rounded, 14.12);
+  assert.equal(byId.get('focus-ring-on-surface-container-low')?.rounded, 11.9);
+  assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 10.54);
 
+  assert.match(css, /--color-on-surface-muted:\s*#a0a2ad;/);
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
   assert.match(css, /--component-cta-secondary-bg:\s*var\(--color-surface-container-low\);/);
+  assert.match(css, /--component-cta-tertiary-fg:\s*var\(--color-on-surface-variant\);/);
+  assert.match(css, /--component-cta-tertiary-fg-hover:\s*var\(--color-on-surface\);/);
+  assert.match(css, /--component-input-label:\s*var\(--color-on-surface-muted\);/);
+  assert.doesNotMatch(css, /--color-tertiary:/);
   assert.doesNotMatch(css, /--component-cta-accent-/);
   assert.match(css, /--component-brand-mark-bg:\s*var\(--color-primary-container\);/);
   assert.match(css, /--component-card-border:\s*var\(--border-interactive\);/);
@@ -54,7 +64,7 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.match(css, /--shadow-ambient:.*var\(--color-surface-container-lowest\)/);
   assert.match(css, /--shadow-card-hover:.*var\(--color-surface-container-lowest\)/);
   assert.match(css, /--border-interactive:\s*#8a8594;/);
-  assert.match(css, /--focus-ring-color:\s*var\(--color-secondary\);/);
+  assert.match(css, /--focus-ring-color:\s*var\(--color-primary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
   assert.match(css, /--motion-easing-standard:\s*ease;/);
@@ -257,7 +267,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 132);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -287,7 +297,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 132);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
@@ -570,7 +580,10 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
   assert.match(cardAstro, /border-color:\s*var\(--component-card-border-hover\);/);
 
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
-  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
+  assert.match(indexAstro, /\.qs-nav-wrap\s*\{[^}]*top:\s*0;[^}]*background-color:\s*var\(--color-surface\);[^}]*border-bottom:\s*1px solid /s);
+  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border-radius:\s*0;[^}]*background-color:\s*var\(--color-surface\);/s);
+  assert.doesNotMatch(indexAstro, /backdrop-filter\s*:/);
+  assert.doesNotMatch(indexAstro, /\.qs-nav\s*\{[^}]*box-shadow\s*:/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
   assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);
