@@ -39,19 +39,36 @@ test('ActionGroup.astro defines hero/card/form contexts, named slots, zero runti
   assert.match(source, /max-width:\s*100%;/);
 });
 
-test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with at most one primary slot per group', () => {
+test('LandingPage.astro and GameCard.astro use ActionGroup for hero, cards, and contact form with at most one primary slot per group', () => {
   const landingSource = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+  const gameCardSource = fs.readFileSync(path.join(ROOT, 'src/components/GameCard.astro'), 'utf8');
 
   assert.match(landingSource, /import ActionGroup from '\.\/ActionGroup\.astro';/);
+  assert.match(landingSource, /import GameCard from '\.\/GameCard\.astro';/);
+  assert.match(gameCardSource, /import ActionGroup from '\.\/ActionGroup\.astro';/);
   assert.doesNotMatch(landingSource, /qs-hero__actions|qs-card__actions|qs-form__actions/);
+  assert.doesNotMatch(gameCardSource, /qs-hero__actions|qs-card__actions|qs-form__actions/);
 
-  const groups = [...landingSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
-  assert.equal(groups.length, 5, `Expected 5 ActionGroup instances (1 hero, 3 cards, 1 form), found ${groups.length}`);
+  const landingGroups = [...landingSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
+  assert.equal(
+    landingGroups.length,
+    2,
+    `Expected 2 ActionGroup instances in LandingPage.astro (1 hero, 1 form), found ${landingGroups.length}`,
+  );
+  assert.deepEqual(
+    landingGroups.map((m) => m[1].match(/context="([^"]+)"/)?.[1]),
+    ['hero', 'form'],
+  );
 
-  const contexts = groups.map((m) => m[1].match(/context="([^"]+)"/)?.[1]);
-  assert.deepEqual(contexts, ['hero', 'card', 'card', 'card', 'form']);
+  const cardGroups = [...gameCardSource.matchAll(/<ActionGroup\b([^>]*)>([\s\S]*?)<\/ActionGroup>/g)];
+  assert.equal(
+    cardGroups.length,
+    1,
+    `Expected 1 ActionGroup instance in GameCard.astro, found ${cardGroups.length}`,
+  );
+  assert.equal(cardGroups[0][1].match(/context="([^"]+)"/)?.[1], 'card');
 
-  for (const [, attrs, body] of groups) {
+  for (const [, attrs, body] of [...landingGroups, ...cardGroups]) {
     const primarySlots = body.match(/slot="primary"/g) ?? [];
     assert.ok(
       primarySlots.length <= 1,
@@ -65,13 +82,19 @@ test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with 
   }
 
   // Hero group: two-CTA hierarchy (primary + secondary, no tertiary)
-  const heroBody = groups[0][2];
-  assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>\{t\.hero\.primaryCta\}<\/Button>/);
-  assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
+  const heroBody = landingGroups[0][2];
+  assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>[\s\S]*?\{t\.hero\.primaryCta\}[\s\S]*?<\/Button>/);
+  assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>[\s\S]*?\{t\.hero\.secondaryCta\}[\s\S]*?<\/Button>/);
   assert.doesNotMatch(heroBody, /slot="tertiary"/, 'Expected hero ActionGroup to omit tertiary CTA');
 
+  // Card group: secondary detail route CTA and tertiary outbound CTA (zero primary slots)
+  const cardBody = cardGroups[0][2];
+  assert.equal((cardBody.match(/slot="primary"/g) ?? []).length, 0);
+  assert.match(cardBody, /slot="secondary"[^>]*variant="secondary"/);
+  assert.match(cardBody, /slot="tertiary"[^>]*variant="tertiary"/);
+
   // Form group: mailto primary, reset tertiary, disabled submit in disabled-status
-  const formBody = groups[4][2];
+  const formBody = landingGroups[1][2];
   assert.match(formBody, /slot="primary"[\s\S]*?variant="primary"[\s\S]*?href=\{mailtoHref\}[\s\S]*?\{t\.contact\.emailCta\}/);
   assert.match(formBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*type="reset"[^>]*>\{t\.contact\.resetCta\}<\/Button>/);
   assert.match(

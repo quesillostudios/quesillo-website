@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from './GameCard.astro';
+import Link from './Link.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { getTranslations, type Locale } from '../i18n/translations';
+import { localizeGame } from '../utils/content';
+import { getAlternateLinks, localePath } from '../utils/routes';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const games = (await getCollection('games'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => localizeGame(entry, locale));
+
+const homeHref = localePath(locale);
+const alternates = getAlternateLinks('games');
+---
+
+<BaseLayout
+  title={t.meta.gamesTitle}
+  description={t.meta.gamesDescription}
+  lang={locale}
+  skipNavLabel={t.skipNav.navLabel}
+  skipLinkLabel={t.skipNav.linkLabel}
+  alternates={alternates}
+>
+  <SiteHeader locale={locale} currentPath="games" activeSection="games" />
+
+  <main id="main-content" class="qs-main" tabindex="-1">
+    <section id="top" class="qs-page-hero">
+      <div class="qs-container qs-page-hero__inner">
+        <span class="qs-kicker">{t.catalog.pageKicker}</span>
+        <h1>{t.catalog.pageHeading}</h1>
+        <p class="qs-page-hero__lead">{t.catalog.pageLead}</p>
+        <div>
+          <Link href={homeHref}>{t.catalog.backToHome}</Link>
+        </div>
+      </div>
+    </section>
+
+    <section class="qs-section qs-section--tonal" aria-label={t.catalog.kicker}>
+      <div class="qs-container">
+        <div class="qs-grid">
+          {games.map((game) => <GameCard game={game} locale={locale} headingLevel="h2" />)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter locale={locale} />
+</BaseLayout>
+
+<style>
+  .qs-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .qs-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-6);
+  }
+
+  .qs-page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 48rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .qs-page-hero .qs-container {
+    max-width: 72rem;
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-page-hero__lead {
+    max-width: 42rem;
+    font-size: var(--font-size-body-lg);
+    line-height: var(--font-line-height-body-lg);
+    color: var(--color-on-surface-variant);
+  }
+
+  .qs-section {
+    padding-block: var(--space-12);
+  }
+
+  .qs-section--tonal {
+    background-color: var(--color-surface-container-low);
+  }
+
+  .qs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 640px) {
+    .qs-container {
+      padding-inline: var(--space-4);
+    }
+  }
+</style>

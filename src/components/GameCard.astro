@@ -1,0 +1,77 @@
+---
+import ActionGroup from './ActionGroup.astro';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import GameBanner from './GameBanner.astro';
+import type { LocalizedGame } from '../utils/content';
+import type { Locale } from '../i18n/translations';
+import { localePath } from '../utils/routes';
+
+export interface Props {
+  game: LocalizedGame;
+  locale: Locale;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { game, locale, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const detailHref = localePath(locale, `games/${game.slug}`);
+---
+
+<Card interactive class="qs-game-card">
+  <GameBanner theme={game.bannerTheme} variant="card" alt={game.mediaAlt} />
+  <div class="qs-game-card__body">
+    <span class="qs-kicker">{game.kicker}</span>
+    <Heading class="qs-game-card__title">{game.title}</Heading>
+    <p class="qs-game-card__summary">{game.summary}</p>
+    <ActionGroup context="card">
+      <Button slot="secondary" variant="secondary" href={detailHref}>
+        {game.detailCta}
+      </Button>
+      <Button
+        slot="tertiary"
+        variant="tertiary"
+        href={game.primaryExternalLink.url}
+        external
+      >
+        {game.primaryExternalLink.label}
+      </Button>
+    </ActionGroup>
+  </div>
+</Card>
+
+<style>
+  :global(.qs-card.qs-game-card) {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .qs-game-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .qs-kicker {
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-sm);
+    text-transform: uppercase;
+    color: var(--color-tertiary);
+  }
+
+  .qs-game-card__title {
+    font-size: var(--font-size-headline-md);
+    line-height: var(--font-line-height-headline-md);
+  }
+
+  .qs-game-card__summary {
+    font-size: var(--font-size-body-sm);
+    line-height: var(--font-line-height-body-md);
+  }
+</style>

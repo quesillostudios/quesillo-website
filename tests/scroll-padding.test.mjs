@@ -42,23 +42,24 @@ test('global.css defines responsive --nav-scroll-offset and scroll-padding-top o
   );
 });
 
-test('LandingPage.astro disables sticky nav on narrow, short, and wrapped viewports and avoids redundant scroll-margin-top', () => {
+test('SiteHeader.astro disables sticky nav on narrow, short, and wrapped viewports and LandingPage.astro avoids redundant scroll-margin-top', () => {
+  const headerAstro = fs.readFileSync(path.join(ROOT, 'src/components/SiteHeader.astro'), 'utf8');
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
-  const mobileNavMatch = indexAstro.match(
+  const mobileNavMatch = headerAstro.match(
     /@media\s*\(\s*max-width:\s*52em\s*\)\s*\{[^@]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
   );
   assert.ok(
     mobileNavMatch,
-    'Expected .qs-nav-wrap to switch to position: static under @media (max-width: 52em)',
+    'Expected .qs-nav-wrap in SiteHeader.astro to switch to position: static under @media (max-width: 52em)',
   );
 
-  const shortNavMatch = indexAstro.match(
+  const shortNavMatch = headerAstro.match(
     /@media\s*\(\s*max-height:\s*30em\s*\)\s*\{[^@]*?\.qs-nav-wrap\s*\{[^}]*position:\s*static;/,
   );
   assert.ok(
     shortNavMatch,
-    'Expected .qs-nav-wrap to switch to position: static under @media (max-height: 30em)',
+    'Expected .qs-nav-wrap in SiteHeader.astro to switch to position: static under @media (max-height: 30em)',
   );
 
   assert.ok(
@@ -67,19 +68,19 @@ test('LandingPage.astro disables sticky nav on narrow, short, and wrapped viewpo
   );
 
   assert.match(
-    indexAstro,
+    headerAstro,
     /\.qs-nav-wrap\[data-nav-unstick=['"]true['"]\]\s*\{[^}]*position:\s*static;/s,
     'Expected .qs-nav-wrap[data-nav-unstick="true"] to switch to position: static',
   );
 
   assert.match(
-    indexAstro,
+    headerAstro,
     /\.qs-nav-wrap\[data-nav-unstick=['"]true['"]\]\s+\.qs-nav\s*\{[^}]*border-radius:\s*var\(--radius-lg\);/s,
     'Expected .qs-nav-wrap[data-nav-unstick="true"] .qs-nav to set border-radius: var(--radius-lg)',
   );
 
-  const inlineScriptMatch = indexAstro.match(/<script\s+is:inline>([\s\S]*?)<\/script>/);
-  assert.ok(inlineScriptMatch, 'Expected an inline <script is:inline> guard in LandingPage.astro');
+  const inlineScriptMatch = headerAstro.match(/<script\s+is:inline>([\s\S]*?)<\/script>/);
+  assert.ok(inlineScriptMatch, 'Expected an inline <script is:inline> guard in SiteHeader.astro');
   assert.match(inlineScriptMatch[1], /ResizeObserver/, 'Expected inline script to use ResizeObserver');
   assert.match(inlineScriptMatch[1], /data-nav-unstick/, 'Expected inline script to toggle data-nav-unstick');
   assert.match(inlineScriptMatch[1], /--nav-scroll-offset/, 'Expected inline script to sync --nav-scroll-offset');

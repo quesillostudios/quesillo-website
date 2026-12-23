@@ -59,8 +59,9 @@ test('BaseLayout wraps the skip link in a uniquely labeled localized nav landmar
   assert.match(layout, /\.qs-skip-link:focus,\s*\.qs-skip-link:focus-visible\s*\{/);
 });
 
-test('LandingPage main landmark is programmatically focusable and offsets sticky header scroll', () => {
+test('LandingPage main landmark is programmatically focusable and SiteHeader offsets sticky header scroll', () => {
   const landingPage = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+  const siteHeader = fs.readFileSync(path.join(ROOT, 'src/components/SiteHeader.astro'), 'utf8');
   const globalCss = fs.readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8');
 
   assert.match(
@@ -69,9 +70,9 @@ test('LandingPage main landmark is programmatically focusable and offsets sticky
     'Expected <main id="main-content" class="qs-main" tabindex="-1">',
   );
   assert.match(
-    landingPage,
+    siteHeader,
     /<nav\s+class="qs-nav"\s+aria-label=\{t\.nav\.ariaLabel\}>/,
-    'Expected primary nav landmark to use a distinct localized aria-label',
+    'Expected primary nav landmark in SiteHeader.astro to use a distinct localized aria-label',
   );
   assert.match(
     globalCss,

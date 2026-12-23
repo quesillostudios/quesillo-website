@@ -34,18 +34,19 @@ export const JS_EXTENSIONS = new Set(['.js', '.mjs', '.cjs']);
 
 /**
  * Default raw and gzipped byte budgets calibrated to Quesillo Studios'
- * zero-JS static Astro baseline while preventing unoptimized asset growth.
+ * 20-route bilingual static Astro catalog (inlineStylesheets: 'always')
+ * while keeping strict per-page gzip limits and preventing unoptimized asset growth.
  */
 export const DEFAULT_BUDGETS = Object.freeze({
   perFile: Object.freeze({
-    html: Object.freeze({ maxRawBytes: 51_200, maxGzipBytes: 12_288 }),
+    html: Object.freeze({ maxRawBytes: 65_536, maxGzipBytes: 12_288 }),
     font: Object.freeze({ maxRawBytes: 65_536, maxGzipBytes: 65_536 }),
     image: Object.freeze({ maxRawBytes: 512_000, maxGzipBytes: 512_000 }),
     js: Object.freeze({ maxRawBytes: 0, maxGzipBytes: 0 }),
   }),
   total: Object.freeze({
-    maxRawBytes: 768_000,
-    maxGzipBytes: 700_000,
+    maxRawBytes: 2_097_152,
+    maxGzipBytes: 1_048_576,
   }),
 });
 

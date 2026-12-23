@@ -1,0 +1,235 @@
+---
+export interface Props {
+  theme: 'punchball' | 'quest' | 'corozo' | 'workshop' | 'bootcamp' | 'jam';
+  variant?: 'card' | 'spotlight' | 'detail';
+  alt: string;
+  badge?: string;
+}
+
+const { theme, variant = 'card', alt, badge } = Astro.props;
+const showArcadeSvg = theme === 'punchball' && (variant === 'spotlight' || variant === 'detail');
+---
+
+<div
+  class:list={['qs-banner', `qs-banner--${theme}`, `qs-banner--${variant}`]}
+  role="img"
+  aria-label={alt}
+>
+  <div class="qs-banner__glow" aria-hidden="true"></div>
+  {
+    showArcadeSvg && (
+      <svg
+        aria-hidden="true"
+        class="qs-banner__art"
+        fill="none"
+        viewBox="0 0 400 220"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0 175 L400 175"
+          stroke="var(--color-on-surface)"
+          stroke-opacity="0.24"
+          stroke-width="2"
+        />
+        <path
+          d="M40 220 L140 120 L260 120 L360 220"
+          stroke="var(--color-on-surface)"
+          stroke-opacity="0.2"
+          stroke-width="2"
+        />
+        <circle
+          cx="200"
+          cy="120"
+          r="46"
+          stroke="var(--color-primary)"
+          stroke-opacity="0.4"
+          stroke-dasharray="6 6"
+          stroke-width="2.5"
+        />
+        <circle cx="200" cy="96" fill="var(--color-primary)" r="34" />
+        <path
+          d="M172 86 C190 96, 210 96, 228 86"
+          stroke="var(--color-surface)"
+          stroke-linecap="round"
+          stroke-width="4"
+        />
+        <path
+          d="M175 108 C192 98, 208 98, 225 108"
+          stroke="var(--color-primary-container)"
+          stroke-linecap="round"
+          stroke-width="4"
+        />
+        <path
+          d="M72 78 L140 78"
+          stroke="var(--color-secondary)"
+          stroke-linecap="round"
+          stroke-width="4"
+        />
+        <path
+          d="M96 96 L148 96"
+          stroke="var(--color-tertiary)"
+          stroke-linecap="round"
+          stroke-width="3"
+        />
+        <path
+          d="M254 106 L322 106"
+          stroke="var(--color-secondary)"
+          stroke-linecap="round"
+          stroke-width="4"
+        />
+      </svg>
+    )
+  }
+  {
+    badge && <span class="qs-banner__badge">{badge}</span>
+  }
+</div>
+
+<style>
+  .qs-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-interactive) 35%, transparent);
+  }
+
+  .qs-banner--card {
+    height: 6rem;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  }
+
+  .qs-banner--spotlight {
+    height: 13.5rem;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  }
+
+  .qs-banner--detail {
+    height: 15rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--component-card-border);
+  }
+
+  .qs-banner__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .qs-banner--punchball {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-low) 0%,
+      var(--color-primary-container) 58%,
+      color-mix(in srgb, var(--color-tertiary) 62%, var(--color-primary-container)) 100%
+    );
+  }
+
+  .qs-banner--punchball .qs-banner__glow {
+    background: radial-gradient(
+      circle at 75% 40%,
+      color-mix(in srgb, var(--color-primary) 28%, transparent) 0%,
+      transparent 58%
+    );
+  }
+
+  .qs-banner--quest {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-low) 0%,
+      color-mix(in srgb, var(--color-secondary) 32%, var(--color-surface-container-low)) 55%,
+      color-mix(in srgb, var(--color-secondary) 52%, var(--color-surface-container)) 100%
+    );
+  }
+
+  .qs-banner--quest .qs-banner__glow {
+    background: radial-gradient(
+      circle at 75% 40%,
+      color-mix(in srgb, var(--color-secondary-fixed) 28%, transparent) 0%,
+      transparent 58%
+    );
+  }
+
+  .qs-banner--corozo {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-low) 0%,
+      var(--color-surface-container-highest) 52%,
+      color-mix(in srgb, var(--color-tertiary) 32%, var(--color-surface-container-highest)) 100%
+    );
+  }
+
+  .qs-banner--corozo .qs-banner__glow {
+    background: radial-gradient(
+      circle at 75% 40%,
+      color-mix(in srgb, var(--color-tertiary) 26%, transparent) 0%,
+      transparent 58%
+    );
+  }
+
+  .qs-banner--workshop {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-low) 0%,
+      color-mix(in srgb, var(--color-primary-container) 78%, var(--color-surface-container)) 65%,
+      color-mix(in srgb, var(--color-primary) 24%, var(--color-primary-container)) 100%
+    );
+  }
+
+  .qs-banner--bootcamp {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-lowest) 0%,
+      var(--color-surface-container-high) 50%,
+      color-mix(in srgb, var(--color-secondary) 40%, var(--color-surface-container-low)) 100%
+    );
+  }
+
+  .qs-banner--jam {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface-container-low) 0%,
+      color-mix(in srgb, var(--color-primary-container) 55%, var(--color-surface-container-highest)) 60%,
+      color-mix(in srgb, var(--color-tertiary) 45%, var(--color-surface-container-low)) 100%
+    );
+  }
+
+  .qs-banner__art {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .qs-banner__badge {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 2;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--component-card-border);
+    background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+    color: var(--color-tertiary);
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--font-letter-spacing-label-md);
+    text-transform: uppercase;
+  }
+
+  @media (forced-colors: active) {
+    .qs-banner {
+      border: 1px solid ButtonText;
+    }
+
+    .qs-banner__badge {
+      border-color: ButtonText;
+      color: ButtonText;
+      background-color: Canvas;
+    }
+  }
+</style>

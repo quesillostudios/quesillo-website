@@ -2,6 +2,7 @@
 export interface Props {
   variant?: 'primary' | 'secondary' | 'tertiary';
   href?: string;
+  external?: boolean;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   class?: string;
@@ -11,6 +12,7 @@ export interface Props {
 const {
   variant = 'primary',
   href,
+  external = false,
   type = 'button',
   disabled = false,
   class: className = '',
@@ -22,7 +24,13 @@ const classes = ['qs-button', `qs-button--${variant}`, className].filter(Boolean
 
 {
   href ? (
-    <a href={href} class={classes} aria-label={ariaLabel}>
+    <a
+      href={href}
+      class={classes}
+      aria-label={ariaLabel}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
       <slot />
     </a>
   ) : (

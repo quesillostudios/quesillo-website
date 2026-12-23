@@ -80,7 +80,6 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
-  --space-16: 4rem;
 
   /* shadow */
   --shadow-ambient: 0 16px 40px color-mix(in srgb, var(--color-surface-container-lowest) 48%, transparent);
