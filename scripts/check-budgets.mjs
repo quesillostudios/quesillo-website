@@ -17,7 +17,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-export const ASSET_CATEGORIES = ['html', 'font', 'image', 'js'];
+export const ASSET_CATEGORIES = ['html', 'font', 'image', 'socialCard', 'js'];
 
 export const IMAGE_EXTENSIONS = new Set([
   '.png',
@@ -30,18 +30,45 @@ export const IMAGE_EXTENSIONS = new Set([
   '.ico',
 ]);
 
+export const SOCIAL_CARD_PATTERN = /^(?:og-card|twitter-card|social-card)\.(?:png|jpe?g|webp|avif)$/i;
+
 export const JS_EXTENSIONS = new Set(['.js', '.mjs', '.cjs']);
+
+export const EXECUTABLE_SCRIPT_TYPES = new Set([
+  'module',
+  'text/javascript',
+  'application/javascript',
+  'text/ecmascript',
+  'application/ecmascript',
+  'application/x-javascript',
+  'application/x-ecmascript',
+  'text/javascript1.0',
+  'text/javascript1.1',
+  'text/javascript1.2',
+  'text/javascript1.3',
+  'text/javascript1.4',
+  'text/javascript1.5',
+  'text/jscript',
+  'text/livescript',
+  'text/x-ecmascript',
+  'text/x-javascript',
+]);
 
 /**
  * Default raw and gzipped byte budgets calibrated to Quesillo Studios'
- * zero-JS static Astro baseline while preventing unoptimized asset growth.
+ * static Astro baseline (zero external JS, minimal inline nav-offset script)
+ * while preventing unoptimized asset growth.
  */
 export const DEFAULT_BUDGETS = Object.freeze({
   perFile: Object.freeze({
     html: Object.freeze({ maxRawBytes: 51_200, maxGzipBytes: 12_288 }),
     font: Object.freeze({ maxRawBytes: 65_536, maxGzipBytes: 65_536 }),
-    image: Object.freeze({ maxRawBytes: 512_000, maxGzipBytes: 512_000 }),
+    image: Object.freeze({ maxRawBytes: 102_400, maxGzipBytes: 102_400 }),
+    socialCard: Object.freeze({ maxRawBytes: 512_000, maxGzipBytes: 512_000 }),
     js: Object.freeze({ maxRawBytes: 0, maxGzipBytes: 0 }),
+  }),
+  inlineScript: Object.freeze({
+    maxRawBytes: 2_560,
   }),
   total: Object.freeze({
     maxRawBytes: 768_000,
@@ -71,6 +98,27 @@ function validateLimit(limit, label) {
 }
 
 /**
+ * Validate a `{ maxRawBytes }` threshold object for inline scripts.
+ */
+function validateRawOnlyLimit(limit, label) {
+  if (!limit || typeof limit !== 'object' || Array.isArray(limit)) {
+    throw new Error(`Invalid budget threshold for "${label}": expected an object.`);
+  }
+  for (const key of Object.keys(limit)) {
+    if (key !== 'maxRawBytes') {
+      throw new Error(`Unknown budget field "${key}" for "${label}". Allowed fields: maxRawBytes.`);
+    }
+  }
+  const value = limit.maxRawBytes;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new Error(
+      `Invalid maxRawBytes for "${label}": expected a non-negative integer, received ${String(value)}.`,
+    );
+  }
+  return { maxRawBytes: value };
+}
+
+/**
  * Parse and validate a budget configuration object (or JSON string),
  * merging partial overrides onto `DEFAULT_BUDGETS`.
  */
@@ -90,8 +138,10 @@ export function parseBudgetConfig(input) {
         html: { ...DEFAULT_BUDGETS.perFile.html },
         font: { ...DEFAULT_BUDGETS.perFile.font },
         image: { ...DEFAULT_BUDGETS.perFile.image },
+        socialCard: { ...DEFAULT_BUDGETS.perFile.socialCard },
         js: { ...DEFAULT_BUDGETS.perFile.js },
       },
+      inlineScript: { ...DEFAULT_BUDGETS.inlineScript },
       total: { ...DEFAULT_BUDGETS.total },
     };
   }
@@ -100,10 +150,12 @@ export function parseBudgetConfig(input) {
     throw new Error('Budget config must be a JSON object.');
   }
 
-  const allowedTopKeys = new Set(['perFile', 'total']);
+  const allowedTopKeys = new Set(['perFile', 'inlineScript', 'total']);
   for (const key of Object.keys(rawConfig)) {
     if (!allowedTopKeys.has(key)) {
-      throw new Error(`Unknown budget config key "${key}". Allowed keys: perFile, total.`);
+      throw new Error(
+        `Unknown budget config key "${key}". Allowed keys: perFile, inlineScript, total.`,
+      );
     }
   }
 
@@ -130,6 +182,14 @@ export function parseBudgetConfig(input) {
     perFile[category] = validateLimit(merged, `perFile.${category}`);
   }
 
+  const inlineScript = validateRawOnlyLimit(
+    {
+      ...DEFAULT_BUDGETS.inlineScript,
+      ...(rawConfig.inlineScript ?? {}),
+    },
+    'inlineScript',
+  );
+
   const total = validateLimit(
     {
       ...DEFAULT_BUDGETS.total,
@@ -138,19 +198,83 @@ export function parseBudgetConfig(input) {
     'total',
   );
 
-  return { perFile, total };
+  return { perFile, inlineScript, total };
 }
 
 /**
- * Categorize a built asset path into one of `html`, `font`, `image`, `js`, or `other`.
+ * Categorize a built asset path into one of `html`, `font`, `image`, `socialCard`, `js`, or `other`.
  */
 export function categorizeAsset(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (ext === '.html' || ext === '.htm') return 'html';
   if (ext === '.woff2') return 'font';
-  if (IMAGE_EXTENSIONS.has(ext)) return 'image';
+  if (IMAGE_EXTENSIONS.has(ext)) {
+    const baseName = path.basename(filePath);
+    if (SOCIAL_CARD_PATTERN.test(baseName)) return 'socialCard';
+    return 'image';
+  }
   if (JS_EXTENSIONS.has(ext)) return 'js';
   return 'other';
+}
+
+/**
+ * Determine whether a `<script>` tag's attribute string represents an
+ * executable inline script (as opposed to an external script or a
+ * non-executable data block such as `type="application/ld+json"`).
+ */
+export function isExecutableInlineScript(attrString = '') {
+  if (/(?:^|\s)src\s*=/i.test(attrString)) {
+    return false;
+  }
+
+  const typeMatch = attrString.match(/(?:^|\s)type\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  if (!typeMatch) {
+    return true;
+  }
+
+  const rawType = (typeMatch[1] ?? typeMatch[2] ?? typeMatch[3] ?? '').trim();
+  if (!rawType) {
+    return true;
+  }
+
+  const normalizedType = rawType.split(';')[0].trim().toLowerCase();
+  return EXECUTABLE_SCRIPT_TYPES.has(normalizedType);
+}
+
+/**
+ * Measure UTF-8 byte sizes of executable inline `<script>` blocks in an HTML document,
+ * ignoring HTML comments, external `<script src=...>`, and non-executable data blocks
+ * such as `type="application/ld+json"`.
+ */
+export function measureInlineScripts(html) {
+  const withoutComments = html.replace(/<!--[\s\S]*?-->/g, '');
+  const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+
+  let executableBytes = 0;
+  let executableCount = 0;
+  let ignoredBytes = 0;
+  let ignoredCount = 0;
+
+  for (const match of withoutComments.matchAll(scriptPattern)) {
+    const attrs = match[1] ?? '';
+    const body = match[2] ?? '';
+    const bodyBytes = Buffer.byteLength(body, 'utf8');
+
+    if (isExecutableInlineScript(attrs)) {
+      executableBytes += bodyBytes;
+      executableCount += 1;
+    } else {
+      ignoredBytes += bodyBytes;
+      ignoredCount += 1;
+    }
+  }
+
+  return {
+    executableBytes,
+    executableCount,
+    ignoredBytes,
+    ignoredCount,
+  };
 }
 
 /**
@@ -174,12 +298,21 @@ export function collectDistAssets(distDir) {
         const rawBytes = buffer.length;
         const gzipBytes = zlib.gzipSync(buffer, { level: 9 }).length;
         const relativePath = path.relative(distDir, fullPath).split(path.sep).join('/');
-        files.push({
+        const category = categorizeAsset(relativePath);
+        const asset = {
           relativePath,
-          category: categorizeAsset(relativePath),
+          category,
           rawBytes,
           gzipBytes,
-        });
+        };
+        if (category === 'html') {
+          const inlineScripts = measureInlineScripts(buffer.toString('utf8'));
+          asset.inlineScriptBytes = inlineScripts.executableBytes;
+          asset.inlineScriptCount = inlineScripts.executableCount;
+          asset.ignoredScriptBytes = inlineScripts.ignoredBytes;
+          asset.ignoredScriptCount = inlineScripts.ignoredCount;
+        }
+        files.push(asset);
       }
     }
   }
@@ -203,6 +336,22 @@ export function evaluateDistBudgets(distDir, rawConfig = null) {
   for (const asset of assets) {
     totalRawBytes += asset.rawBytes;
     totalGzipBytes += asset.gzipBytes;
+
+    if (
+      asset.category === 'html' &&
+      typeof asset.inlineScriptBytes === 'number' &&
+      asset.inlineScriptBytes > config.inlineScript.maxRawBytes
+    ) {
+      violations.push({
+        scope: 'file',
+        category: 'inlineScript',
+        file: asset.relativePath,
+        metric: 'raw',
+        actualBytes: asset.inlineScriptBytes,
+        limitBytes: config.inlineScript.maxRawBytes,
+        message: `${asset.relativePath} [inlineScript] raw size ${asset.inlineScriptBytes} B exceeds budget ${config.inlineScript.maxRawBytes} B (+${asset.inlineScriptBytes - config.inlineScript.maxRawBytes} B)`,
+      });
+    }
 
     const limit = config.perFile[asset.category];
     if (!limit) continue;
@@ -300,8 +449,14 @@ export function formatBudgetReport(result) {
   for (const asset of result.assets) {
     const rawStr = String(asset.rawBytes).padStart(9);
     const gzipStr = String(asset.gzipBytes).padStart(9);
-    const catStr = asset.category.padEnd(5);
-    lines.push(`  ${catStr} | ${rawStr} B raw | ${gzipStr} B gzip | ${asset.relativePath}`);
+    const catStr = asset.category.padEnd(10);
+    const inlineSuffix =
+      asset.category === 'html' && typeof asset.inlineScriptBytes === 'number'
+        ? ` (inline JS: ${asset.inlineScriptBytes} B / limit ${result.config.inlineScript.maxRawBytes} B)`
+        : '';
+    lines.push(
+      `  ${catStr} | ${rawStr} B raw | ${gzipStr} B gzip | ${asset.relativePath}${inlineSuffix}`,
+    );
   }
 
   lines.push(
