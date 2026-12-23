@@ -121,6 +121,11 @@ const classes = ['qs-action-group', `qs-action-group--${context}`, className]
     width: 100%;
   }
 
+  .qs-action-group--card .qs-action-group__tertiary :global(.qs-button--tertiary) {
+    padding-inline: 0;
+    justify-content: flex-start;
+  }
+
   .qs-action-group--form {
     padding-top: var(--space-2);
   }
