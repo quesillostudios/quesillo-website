@@ -199,7 +199,7 @@ export const translations: Record<Locale, Translation> = {
     },
     footer: {
       summary:
-        'Quesillo Studios · Fuentes variables Outfit e Inter autohospedadas WOFF2 · Cero JS en ejecución',
+        'Quesillo Studios · Fuentes variables Outfit e Inter autohospedadas WOFF2 · Astro estático con script mínimo en línea',
       backToTop: 'Volver arriba',
     },
   },
@@ -312,7 +312,8 @@ export const translations: Record<Locale, Translation> = {
       submitDisabledCta: 'Signup Unavailable',
     },
     footer: {
-      summary: 'Quesillo Studios · Self-hosted Outfit & Inter variable WOFF2 · Zero runtime JS',
+      summary:
+        'Quesillo Studios · Self-hosted Outfit & Inter variable WOFF2 · Static Astro with minimal inline script',
       backToTop: 'Back to top',
     },
   },

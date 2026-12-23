@@ -11,6 +11,8 @@ import {
   categorizeAsset,
   evaluateDistBudgets,
   formatBudgetReport,
+  isExecutableInlineScript,
+  measureInlineScripts,
   parseBudgetConfig,
 } from '../scripts/check-budgets.mjs';
 
@@ -37,20 +39,28 @@ function writeFile(rootDir, relPath, content) {
 test('parseBudgetConfig returns defaults when omitted and merges partial overrides', () => {
   const defaults = parseBudgetConfig();
   assert.deepEqual(defaults.perFile.html, DEFAULT_BUDGETS.perFile.html);
+  assert.deepEqual(defaults.perFile.image, { maxRawBytes: 102_400, maxGzipBytes: 102_400 });
+  assert.deepEqual(defaults.perFile.socialCard, { maxRawBytes: 512_000, maxGzipBytes: 512_000 });
   assert.deepEqual(defaults.perFile.js, { maxRawBytes: 0, maxGzipBytes: 0 });
+  assert.deepEqual(defaults.inlineScript, DEFAULT_BUDGETS.inlineScript);
   assert.deepEqual(defaults.total, DEFAULT_BUDGETS.total);
 
   const custom = parseBudgetConfig(
     JSON.stringify({
       perFile: {
         image: { maxRawBytes: 100_000, maxGzipBytes: 90_000 },
+        socialCard: { maxRawBytes: 300_000, maxGzipBytes: 250_000 },
       },
+      inlineScript: { maxRawBytes: 1_500 },
       total: { maxRawBytes: 250_000 },
     }),
   );
   assert.equal(custom.perFile.image.maxRawBytes, 100_000);
   assert.equal(custom.perFile.image.maxGzipBytes, 90_000);
+  assert.equal(custom.perFile.socialCard.maxRawBytes, 300_000);
+  assert.equal(custom.perFile.socialCard.maxGzipBytes, 250_000);
   assert.equal(custom.perFile.html.maxRawBytes, DEFAULT_BUDGETS.perFile.html.maxRawBytes);
+  assert.equal(custom.inlineScript.maxRawBytes, 1_500);
   assert.equal(custom.total.maxRawBytes, 250_000);
   assert.equal(custom.total.maxGzipBytes, DEFAULT_BUDGETS.total.maxGzipBytes);
 });
@@ -70,19 +80,136 @@ test('parseBudgetConfig rejects malformed JSON, unknown keys, and negative or no
     () => parseBudgetConfig({ total: { maxRawBytes: 12.5, maxGzipBytes: 100 } }),
     /non-negative integer/,
   );
+  assert.throws(
+    () => parseBudgetConfig({ inlineScript: { maxRawBytes: -5 } }),
+    /non-negative integer/,
+  );
+  assert.throws(
+    () => parseBudgetConfig({ inlineScript: { maxGzipBytes: 100 } }),
+    /Unknown budget field/,
+  );
 });
 
-test('categorizeAsset maps HTML, WOFF2 fonts, images, JavaScript, and other files accurately', () => {
+test('categorizeAsset maps HTML, WOFF2 fonts, regular images, social cards, JavaScript, and other files accurately', () => {
   assert.equal(categorizeAsset('index.html'), 'html');
   assert.equal(categorizeAsset('en/index.html'), 'html');
   assert.equal(categorizeAsset('_astro/outfit-latin-wght-normal.woff2'), 'font');
-  assert.equal(categorizeAsset('og-card.png'), 'image');
+  assert.equal(categorizeAsset('og-card.png'), 'socialCard');
+  assert.equal(categorizeAsset('en/og-card.webp'), 'socialCard');
   assert.equal(categorizeAsset('favicon.svg'), 'image');
   assert.equal(categorizeAsset('hero.avif'), 'image');
+  assert.equal(categorizeAsset('media/screenshot.png'), 'image');
   assert.equal(categorizeAsset('_astro/bundle.js'), 'js');
   assert.equal(categorizeAsset('worker.mjs'), 'js');
   assert.equal(categorizeAsset('robots.txt'), 'other');
   assert.equal(categorizeAsset('sitemap-index.xml'), 'other');
+});
+
+test('measureInlineScripts counts executable inline scripts and ignores JSON-LD, external scripts, and HTML comments', () => {
+  assert.equal(isExecutableInlineScript(''), true);
+  assert.equal(isExecutableInlineScript(' type="text/javascript"'), true);
+  assert.equal(isExecutableInlineScript(' type="text/javascript; charset=utf-8"'), true);
+  assert.equal(isExecutableInlineScript(' type="module"'), true);
+  assert.equal(isExecutableInlineScript(' data-type="application/ld+json"'), true);
+  assert.equal(isExecutableInlineScript(' type="application/ld+json"'), false);
+  assert.equal(isExecutableInlineScript(" type='application/json'"), false);
+  assert.equal(isExecutableInlineScript(' type=importmap'), false);
+  assert.equal(isExecutableInlineScript(' src="/app.js"'), false);
+
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'Quesillo Studios' });
+  const inlineJs = '(() => { document.documentElement.dataset.ready = "1"; })();';
+  const moduleJs = 'const x = 42;';
+  const html = `<!doctype html>
+<html>
+  <head>
+    <script type="application/ld+json">${jsonLd}</script>
+    <script type="application/json">{"ignored":true}</script>
+    <!-- <script>console.log("commented out");</script> -->
+    <script src="/external.js">ignored</script>
+  </head>
+  <body>
+    <script>${inlineJs}</script>
+    <script type="module">${moduleJs}</script>
+  </body>
+</html>`;
+
+  const measured = measureInlineScripts(html);
+  assert.equal(measured.executableCount, 2);
+  assert.equal(
+    measured.executableBytes,
+    Buffer.byteLength(inlineJs, 'utf8') + Buffer.byteLength(moduleJs, 'utf8'),
+  );
+  assert.equal(measured.ignoredCount, 3);
+  assert.ok(measured.ignoredBytes >= Buffer.byteLength(jsonLd, 'utf8'));
+});
+
+test('evaluateDistBudgets enforces inlineScript byte cap while excluding large JSON-LD blocks', () => {
+  withTempDir((dir) => {
+    const largeJsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      description: 'x'.repeat(3_500),
+    });
+    const smallInlineScript = '(() => { const a = 1; })();';
+    writeFile(
+      dir,
+      'index.html',
+      `<!doctype html><html><head><script type="application/ld+json">${largeJsonLd}</script></head><body><script>${smallInlineScript}</script></body></html>`,
+    );
+
+    const passing = evaluateDistBudgets(dir, {
+      inlineScript: { maxRawBytes: 100 },
+    });
+    assert.equal(passing.passed, true);
+    assert.equal(passing.assets[0].inlineScriptBytes, Buffer.byteLength(smallInlineScript, 'utf8'));
+    const passReport = formatBudgetReport(passing);
+    assert.match(passReport, /inline JS: \d+ B \/ limit 100 B/);
+
+    const oversizedInlineScript = `(() => { const pad = "${'a'.repeat(300)}"; })();`;
+    writeFile(
+      dir,
+      'en/index.html',
+      `<!doctype html><html><head><script type="application/ld+json">${largeJsonLd}</script></head><body><script>${oversizedInlineScript}</script></body></html>`,
+    );
+
+    const failing = evaluateDistBudgets(dir, {
+      inlineScript: { maxRawBytes: 100 },
+    });
+    assert.equal(failing.passed, false);
+    assert.ok(
+      failing.violations.some(
+        (v) =>
+          v.category === 'inlineScript' &&
+          v.file === 'en/index.html' &&
+          /en\/index\.html \[inlineScript\] raw size \d+ B exceeds budget 100 B/.test(v.message),
+      ),
+      'Expected inlineScript violation for en/index.html',
+    );
+  });
+});
+
+test('evaluateDistBudgets allows og-card.png under socialCard tier while failing regular images over 102,400 B', () => {
+  withTempDir((dir) => {
+    writeFile(dir, 'index.html', '<!doctype html><html><body>OK</body></html>');
+    // 200 KiB social card should pass socialCard tier (512,000 B)
+    writeFile(dir, 'og-card.png', crypto.randomBytes(200_000));
+
+    const socialOnly = evaluateDistBudgets(dir);
+    assert.equal(socialOnly.passed, true);
+
+    // 120 KiB regular image should fail tightened image tier (102,400 B)
+    writeFile(dir, 'hero-photo.png', crypto.randomBytes(120_000));
+    const withRegularImage = evaluateDistBudgets(dir);
+    assert.equal(withRegularImage.passed, false);
+    assert.ok(
+      withRegularImage.violations.some(
+        (v) =>
+          v.category === 'image' &&
+          v.file === 'hero-photo.png' &&
+          /hero-photo\.png \[image\] raw size 120000 B exceeds budget 102400 B/.test(v.message),
+      ),
+      'Expected regular image violation for hero-photo.png',
+    );
+  });
 });
 
 test('evaluateDistBudgets passes for compliant dist fixture and formats summary report', () => {
@@ -168,11 +295,46 @@ test('lighthouserc.json enforces mobile Core Web Vitals assertions for / and /en
   assert.equal(config.ci.collect.settings?.formFactor, 'mobile');
 
   const assertions = config.ci?.assert?.assertions ?? {};
-  assert.ok(assertions['categories:performance'], 'Expected performance category assertion');
+  for (const categoryKey of [
+    'categories:performance',
+    'categories:accessibility',
+    'categories:seo',
+    'categories:best-practices',
+  ]) {
+    const assertion = assertions[categoryKey];
+    assert.ok(Array.isArray(assertion), `Expected ${categoryKey} assertion tuple`);
+    assert.equal(assertion[0], 'error', `Expected ${categoryKey} assertion to be error level`);
+    assert.equal(
+      assertion[1]?.aggregationMethod,
+      'median',
+      `Expected ${categoryKey} assertion to use median aggregation`,
+    );
+    assert.ok(
+      typeof assertion[1]?.minScore === 'number' && assertion[1].minScore >= 0.95,
+      `Expected ${categoryKey} minScore >= 0.95, got ${assertion[1]?.minScore}`,
+    );
+  }
   assert.ok(assertions['largest-contentful-paint'], 'Expected LCP assertion');
   assert.ok(assertions['cumulative-layout-shift'], 'Expected CLS assertion');
   assert.ok(assertions['total-blocking-time'], 'Expected TBT assertion');
 
   assert.equal(config.ci?.upload?.target, 'filesystem');
   assert.equal(config.ci?.upload?.outputDir, '.lighthouseci');
+});
+
+test('translations footer summary does not claim zero runtime JS while LandingPage ships an inline script', () => {
+  const translationsSrc = fs.readFileSync(
+    path.join(ROOT, 'src', 'i18n', 'translations.ts'),
+    'utf8',
+  );
+  assert.doesNotMatch(
+    translationsSrc,
+    /Cero JS en ejecución/i,
+    'Spanish footer should not claim zero runtime JS while an inline script is emitted',
+  );
+  assert.doesNotMatch(
+    translationsSrc,
+    /Zero runtime JS/i,
+    'English footer should not claim zero runtime JS while an inline script is emitted',
+  );
 });
