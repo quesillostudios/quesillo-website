@@ -89,7 +89,7 @@
   /* motion */
   --motion-duration-fast: 150ms;
   --motion-duration-normal: 180ms;
-  --motion-easing-standard: ease;
+  --motion-easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* component */
   --component-cta-primary-bg: var(--color-primary);

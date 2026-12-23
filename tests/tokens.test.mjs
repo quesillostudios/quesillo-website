@@ -57,7 +57,7 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.match(css, /--focus-ring-color:\s*var\(--color-secondary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
-  assert.match(css, /--motion-easing-standard:\s*ease;/);
+  assert.match(css, /--motion-easing-standard:\s*cubic-bezier\(0\.22, 1, 0\.36, 1\);/);
   assert.match(css, /--font-family-mono:\s*[^;]*monospace;/);
   assert.match(css, /--font-size-metric:\s*clamp\([^;]+\);/);
   assert.match(css, /--font-variant-numeric-tabular:\s*tabular-nums;/);
@@ -68,7 +68,7 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.match(docs, /## Motion Tokens/);
   assert.match(docs, /`--motion-duration-fast`/);
   assert.match(docs, /`--motion-duration-normal`/);
-  assert.match(docs, /`--motion-easing-standard`/);
+  assert.match(docs, /`--motion-easing-standard` \| `cubic-bezier\(0\.22, 1, 0\.36, 1\)`/);
   assert.match(docs, /## WCAG 2\.2 AA Contrast Verification/);
 });
 
@@ -497,6 +497,14 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
 
   const hardcodedDurationPattern = /\b\d+(?:\.\d+)?ms\b/g;
 
+  const allowedTransitionProperties = new Set([
+    'color',
+    'background-color',
+    'border-color',
+    'opacity',
+    'transform',
+  ]);
+
   for (const relPath of componentFiles) {
     const content = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
     const durationMatches = content.match(hardcodedDurationPattern) ?? [];
@@ -515,9 +523,49 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
       /var\(--motion-easing-standard\)/,
       `Expected --motion-easing-standard custom property in ${relPath}`,
     );
+
+    const transitionMatches = [...content.matchAll(/\btransition\s*:\s*([^;]+);/g)];
+    assert.ok(transitionMatches.length > 0, `Expected transition declaration in ${relPath}`);
+    for (const match of transitionMatches) {
+      const entries = match[1]
+        .split(',')
+        .map((entry) => entry.trim())
+        .filter(Boolean);
+      for (const entry of entries) {
+        const property = entry.split(/\s+/)[0];
+        assert.ok(
+          allowedTransitionProperties.has(property),
+          `Disallowed transition property "${property}" in ${relPath}`,
+        );
+      }
+    }
   }
 
+  const buttonContent = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
+  assert.doesNotMatch(
+    buttonContent,
+    /\btransition\s*:[^;]*\btransform\b/,
+    'Expected Button.astro not to declare an unused transform transition',
+  );
+
+  const linkContent = fs.readFileSync(path.join(ROOT, 'src/components/Link.astro'), 'utf8');
+  assert.doesNotMatch(
+    linkContent,
+    /\btransition\s*:[^;]*\btext-decoration-thickness\b/,
+    'Expected Link.astro not to transition text-decoration-thickness',
+  );
+
   const cardContent = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
+  assert.doesNotMatch(
+    cardContent,
+    /\btransition\s*:[^;]*\bbox-shadow\b/,
+    'Expected Card.astro not to transition box-shadow',
+  );
+  assert.doesNotMatch(
+    cardContent,
+    /transform:\s*translateY\(/,
+    'Expected Card.astro not to apply a hover translateY lift to non-clickable cards',
+  );
   const cardReducedMotionMatch = cardContent.match(
     /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*?\n\s*\}/,
   );
@@ -529,6 +577,13 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
     cardReducedMotionMatch[0],
     /\.qs-card--interactive:hover\s*\{[\s\S]*?transform:\s*none;/,
     'Expected Card.astro to disable hover transform under prefers-reduced-motion: reduce',
+  );
+
+  const landingContent = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+  assert.doesNotMatch(
+    landingContent,
+    /<Card\b[^>]*\binteractive\b/,
+    'Expected static project cards in LandingPage.astro not to set the interactive prop',
   );
 });
 
