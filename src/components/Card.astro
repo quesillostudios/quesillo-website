@@ -57,7 +57,24 @@ const classes = [
     background-color: var(--color-surface-container-lowest);
   }
 
-  .qs-card--interactive:hover {
+  .qs-card--interactive {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .qs-card--interactive::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background-color: var(--color-on-primary-fixed-variant);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .qs-card--interactive:hover,
+  .qs-card--interactive:focus-within {
     background-color: var(--component-card-bg-hover);
     border-color: var(--component-card-border-hover);
     box-shadow: var(--shadow-card-hover);
@@ -74,14 +91,20 @@ const classes = [
       box-shadow: none;
     }
 
-    .qs-card--interactive:hover {
+    .qs-card--interactive::before {
+      display: none;
+    }
+
+    .qs-card--interactive:hover,
+    .qs-card--interactive:focus-within {
       border-color: Highlight;
       box-shadow: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .qs-card--interactive:hover {
+    .qs-card--interactive:hover,
+    .qs-card--interactive:focus-within {
       transform: none;
     }
   }

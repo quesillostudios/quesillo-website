@@ -24,7 +24,10 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
 
   assert.equal(byId.get('cta-primary-text')?.rounded, 14.12);
   assert.equal(byId.get('cta-primary-hover-text')?.rounded, 15.95);
+  assert.equal(byId.get('cta-primary-active-text')?.rounded, 12.02);
   assert.equal(byId.get('cta-secondary-text')?.rounded, 13.25);
+  assert.equal(byId.get('cta-secondary-active-text')?.rounded, 15.72);
+  assert.equal(byId.get('cta-secondary-active-text')?.background, '#131022');
   assert.equal(byId.get('cta-secondary-border-on-surface')?.rounded, 5.21);
   assert.equal(byId.get('cta-secondary-border-on-secondary-bg')?.rounded, 4.39);
   assert.equal(byId.get('cta-tertiary-on-surface')?.rounded, 8.69);
@@ -35,25 +38,32 @@ test('canonical Quesillo Studios DTCG tokens compile and meet all WCAG 2.2 AA ra
   assert.equal(byId.get('error-container-text')?.rounded, 7.2);
   assert.equal(byId.get('border-interactive-on-surface')?.rounded, 5.21);
   assert.equal(byId.get('border-interactive-on-surface-container-low')?.rounded, 4.39);
-  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 3.89);
+  assert.equal(byId.get('border-interactive-on-surface-container')?.rounded, 4.27);
   assert.equal(byId.get('border-interactive-on-surface-container-high')?.rounded, 3.89);
   assert.equal(byId.get('border-interactive-on-surface-container-highest')?.rounded, 3.31);
-  assert.equal(byId.get('card-border-on-surface')?.rounded, 5.21);
-  assert.equal(byId.get('card-border-on-card')?.rounded, 3.89);
+  assert.equal(byId.get('input-border-on-input-bg')?.rounded, 4.39);
+  assert.equal(byId.get('input-border-hover-on-input-bg')?.rounded, 9.3);
   assert.equal(byId.get('card-border-hover-on-card-hover')?.rounded, 3.31);
   assert.equal(byId.get('focus-ring-on-surface')?.rounded, 8.69);
   assert.equal(byId.get('focus-ring-on-surface-container-low')?.rounded, 7.32);
   assert.equal(byId.get('focus-ring-on-surface-container-high')?.rounded, 6.48);
 
   assert.match(css, /--component-cta-primary-bg:\s*var\(--color-primary\);/);
+  assert.match(css, /--component-cta-primary-bg-active:\s*var\(--color-primary-fixed-dim\);/);
   assert.match(css, /--component-cta-secondary-bg:\s*var\(--color-surface-container-low\);/);
+  assert.match(css, /--component-cta-secondary-bg-active:\s*var\(--color-surface\);/);
+  assert.match(css, /--component-input-border-hover:\s*var\(--color-on-surface-variant\);/);
   assert.doesNotMatch(css, /--component-cta-accent-/);
   assert.match(css, /--component-brand-mark-bg:\s*var\(--color-primary-container\);/);
-  assert.match(css, /--component-card-border:\s*var\(--border-interactive\);/);
-  assert.match(css, /--component-card-border-hover:\s*var\(--color-outline\);/);
+  assert.match(css, /--component-nav-border:\s*var\(--border-subtle\);/);
+  assert.match(css, /--component-card-border:\s*var\(--border-subtle\);/);
+  assert.match(css, /--component-card-border-hover:\s*var\(--border-interactive\);/);
+  assert.match(css, /--color-on-primary-fixed-variant:\s*#a8742a;/);
   assert.match(css, /--shadow-ambient:.*var\(--color-surface-container-lowest\)/);
   assert.match(css, /--shadow-card-hover:.*var\(--color-surface-container-lowest\)/);
   assert.match(css, /--border-interactive:\s*#8a8594;/);
+  assert.match(css, /--border-subtle:\s*var\(--color-outline-variant\);/);
+  assert.match(css, /--color-outline-variant:\s*#45414d;/);
   assert.match(css, /--focus-ring-color:\s*var\(--color-secondary\);/);
   assert.match(css, /--motion-duration-fast:\s*150ms;/);
   assert.match(css, /--motion-duration-normal:\s*180ms;/);
@@ -257,7 +267,7 @@ test('pruned token build omits unused tokens while preserving transitive aliases
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 117);
   assert.ok(includedPaths instanceof Set);
   assert.ok(includedPaths.size < tokenMap.size, 'Expected pruned build to emit fewer than all tokens');
 
@@ -265,7 +275,10 @@ test('pruned token build omits unused tokens while preserving transitive aliases
   assert.doesNotMatch(css, /--color-secondary-container:/);
   assert.doesNotMatch(css, /--space-1:/);
   assert.doesNotMatch(css, /--color-surface-dim:/);
-  assert.doesNotMatch(css, /--border-subtle:/);
+
+  // Active border.subtle and toasted caramel tokens must be emitted in CSS
+  assert.match(css, /--border-subtle:\s*var\(--color-outline-variant\);/);
+  assert.match(css, /--color-on-primary-fixed-variant:\s*#a8742a;/);
 
   // Transitively referenced base tokens must remain in CSS
   assert.match(css, /--color-on-primary:\s*#131022;/);
@@ -287,7 +300,7 @@ test('pruneUnused: false emits all tokens including unused ones', () => {
     checkOnly: true,
   });
 
-  assert.equal(tokenMap.size, 131);
+  assert.equal(tokenMap.size, 117);
   assert.equal(includedPaths, null);
   const emittedProps = css.match(/^\s*--[a-z0-9-]+:/gm) ?? [];
   assert.equal(emittedProps.length, tokenMap.size);
@@ -300,7 +313,9 @@ test('Quesillo Studios institutional brand palette anchors are integrated across
   // Deep blues (#131022-#76bad7)
   assert.equal(doc.color.surface.$value, '#131022');
   assert.equal(doc.color.surfaceContainerLow.$value, '#232038');
+  assert.equal(doc.color.surfaceContainer.$value, '#26223a');
   assert.equal(doc.color.surfaceContainerHigh.$value, '#2d2942');
+  assert.notEqual(doc.color.surfaceContainer.$value, doc.color.surfaceContainerHigh.$value);
   assert.equal(doc.color.surfaceContainerHighest.$value, '#38344e');
   assert.equal(doc.color.secondary.$value, '#76bad7');
   // Slate neutrals (#45414d-#e9eced)
@@ -518,6 +533,20 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
   }
 
   const cardContent = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
+  assert.match(
+    cardContent,
+    /\.qs-card--interactive:hover,\s*\.qs-card--interactive:focus-within\s*\{[\s\S]*?background-color:\s*var\(--component-card-bg-hover\);[\s\S]*?border-color:\s*var\(--component-card-border-hover\);/,
+    'Expected Card.astro to style :hover and :focus-within identically in default rules',
+  );
+  const cardForcedColorsMatch = cardContent.match(
+    /@media\s*\(\s*forced-colors:\s*active\s*\)\s*\{[\s\S]*?\n  \}/,
+  );
+  assert.ok(cardForcedColorsMatch, 'Expected @media (forced-colors: active) block in src/components/Card.astro');
+  assert.match(
+    cardForcedColorsMatch[0],
+    /\.qs-card--interactive:hover,\s*\.qs-card--interactive:focus-within\s*\{[\s\S]*?border-color:\s*Highlight;/,
+    'Expected Card.astro to include :focus-within parity under forced-colors: active',
+  );
   const cardReducedMotionMatch = cardContent.match(
     /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{[\s\S]*?\n\s*\}/,
   );
@@ -527,8 +556,8 @@ test('shared Astro components use motion tokens, contain zero hardcoded transiti
   );
   assert.match(
     cardReducedMotionMatch[0],
-    /\.qs-card--interactive:hover\s*\{[\s\S]*?transform:\s*none;/,
-    'Expected Card.astro to disable hover transform under prefers-reduced-motion: reduce',
+    /\.qs-card--interactive:hover,\s*\.qs-card--interactive:focus-within\s*\{[\s\S]*?transform:\s*none;/,
+    'Expected Card.astro to disable hover and focus-within transform under prefers-reduced-motion: reduce',
   );
 });
 
@@ -562,15 +591,27 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
 
   const buttonAstro = fs.readFileSync(path.join(ROOT, 'src/components/Button.astro'), 'utf8');
   assert.match(buttonAstro, /variant\?:\s*'primary'\s*\|\s*'secondary'\s*\|\s*'tertiary';/);
+  assert.match(buttonAstro, /background-color:\s*var\(--component-cta-primary-bg-active\);/);
+  assert.match(buttonAstro, /background-color:\s*var\(--component-cta-secondary-bg-active\);/);
   assert.doesNotMatch(buttonAstro, /\.qs-button--(?:accent|cobalt)\b/);
   assert.doesNotMatch(buttonAstro, /#0332ff/i);
+
+  const inputAstro = fs.readFileSync(path.join(ROOT, 'src/components/Input.astro'), 'utf8');
+  assert.match(inputAstro, /border-color:\s*var\(--component-input-border-hover\);/);
+
+  const actionGroupAstro = fs.readFileSync(path.join(ROOT, 'src/components/ActionGroup.astro'), 'utf8');
+  assert.match(actionGroupAstro, /background-color:\s*var\(--border-subtle\);/);
+  assert.match(actionGroupAstro, /border-top:\s*1px solid var\(--border-subtle\);/);
+  assert.doesNotMatch(actionGroupAstro, /color-mix\([^)]*--border-interactive/);
 
   const cardAstro = fs.readFileSync(path.join(ROOT, 'src/components/Card.astro'), 'utf8');
   assert.match(cardAstro, /border:\s*1px solid var\(--component-card-border\);/);
   assert.match(cardAstro, /border-color:\s*var\(--component-card-border-hover\);/);
+  assert.match(cardAstro, /background-color:\s*var\(--color-on-primary-fixed-variant\);/);
 
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
-  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-card-border\);/s);
+  assert.match(indexAstro, /\.qs-nav\s*\{[^}]*border:\s*1px solid var\(--component-nav-border\);/s);
+  assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*border:\s*1px solid var\(--color-on-primary-fixed-variant\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*background-color:\s*var\(--component-brand-mark-bg\);/s);
   assert.match(indexAstro, /\.qs-brand__mark\s*\{[^}]*color:\s*var\(--component-brand-mark-fg\);/s);
   assert.doesNotMatch(indexAstro, /variant="(?:accent|cobalt)"/);

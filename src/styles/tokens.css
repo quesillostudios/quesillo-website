@@ -9,7 +9,6 @@
   --color-surface: #131022;
   --color-surface-container-lowest: #0d0b18;
   --color-surface-container-low: #232038;
-  --color-surface-container: #2d2942;
   --color-surface-container-high: #2d2942;
   --color-surface-container-highest: #38344e;
   --color-on-surface: #e9eced;
@@ -20,14 +19,16 @@
   --color-on-primary-container: #e9eced;
   --color-primary-fixed: #f6edd0;
   --color-primary-fixed-dim: #e0cf94;
+  --color-on-primary-fixed-variant: #a8742a;
   --color-secondary: #76bad7;
   --color-secondary-fixed: #a5d5e9;
   --color-tertiary: #e4bfac;
   --color-error: #f2a29b;
-  --color-outline: #8a8594;
+  --color-outline-variant: #45414d;
 
   /* border */
   --border-interactive: #8a8594;
+  --border-subtle: var(--color-outline-variant);
 
   /* focus */
   --focus-ring-color: var(--color-secondary);
@@ -94,9 +95,11 @@
   /* component */
   --component-cta-primary-bg: var(--color-primary);
   --component-cta-primary-bg-hover: var(--color-primary-fixed);
+  --component-cta-primary-bg-active: var(--color-primary-fixed-dim);
   --component-cta-primary-fg: var(--color-on-primary);
   --component-cta-secondary-bg: var(--color-surface-container-low);
   --component-cta-secondary-bg-hover: var(--color-surface-container-highest);
+  --component-cta-secondary-bg-active: var(--color-surface);
   --component-cta-secondary-fg: var(--color-on-surface);
   --component-cta-secondary-border: var(--border-interactive);
   --component-cta-tertiary-fg: var(--color-secondary);
@@ -106,14 +109,16 @@
   --component-input-placeholder: var(--color-on-surface-variant);
   --component-input-label: var(--color-tertiary);
   --component-input-border: var(--border-interactive);
+  --component-input-border-hover: var(--color-on-surface-variant);
   --component-input-border-focus: var(--focus-ring-color);
   --component-input-error: var(--color-error);
   --component-brand-mark-bg: var(--color-primary-container);
   --component-brand-mark-fg: var(--color-on-primary-container);
+  --component-nav-border: var(--border-subtle);
   --component-card-bg: var(--color-surface-container-high);
   --component-card-bg-hover: var(--color-surface-container-highest);
-  --component-card-border: var(--border-interactive);
-  --component-card-border-hover: var(--color-outline);
+  --component-card-border: var(--border-subtle);
+  --component-card-border-hover: var(--border-interactive);
   --component-card-fg: var(--color-on-surface);
   --component-card-fg-muted: var(--color-on-surface-variant);
   --component-link-fg: var(--color-secondary);
