@@ -144,3 +144,23 @@ test('metric values in LandingPage.astro use fluid metric sizing and tabular-num
     'Expected --font-size-headline-lg to remain unchanged at 2rem for h2 headings',
   );
 });
+
+test('hero intro container in LandingPage.astro bounds width for 200% text reflow', () => {
+  const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
+
+  assert.match(
+    indexAstro,
+    /\.qs-hero__intro\s*\{[^}]*min-width:\s*0;/s,
+    'Expected .qs-hero__intro to declare min-width: 0',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-hero__intro\s*\{[^}]*(?<![a-z-])width:\s*100%;/s,
+    'Expected .qs-hero__intro to declare width: 100%',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-hero__intro\s*\{[^}]*max-width:\s*100%;/s,
+    'Expected .qs-hero__intro to declare max-width: 100%',
+  );
+});
