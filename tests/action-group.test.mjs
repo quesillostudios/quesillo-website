@@ -62,11 +62,11 @@ test('LandingPage.astro uses ActionGroup for hero, cards, and contact form with 
     );
   }
 
-  // Hero group: primary, secondary, tertiary slots
+  // Hero group: two-CTA hierarchy (primary + secondary, no tertiary)
   const heroBody = groups[0][2];
   assert.match(heroBody, /slot="primary"[^>]*variant="primary"[^>]*>\{t\.hero\.primaryCta\}<\/Button>/);
   assert.match(heroBody, /slot="secondary"[^>]*variant="secondary"[^>]*>\{t\.hero\.secondaryCta\}<\/Button>/);
-  assert.match(heroBody, /slot="tertiary"[^>]*variant="tertiary"[^>]*>\{t\.hero\.tertiaryCta\}<\/Button>/);
+  assert.doesNotMatch(heroBody, /slot="tertiary"/, 'Expected hero ActionGroup to omit tertiary CTA');
 
   // Form group: mailto primary, reset tertiary, disabled submit in disabled-status
   const formBody = groups[4][2];

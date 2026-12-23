@@ -9,6 +9,7 @@ export interface ProjectCardCopy {
   description: string;
   secondaryCta: string;
   tertiaryCta?: string;
+  mediaAlt?: string;
 }
 
 export interface MetricCardCopy {
@@ -44,12 +45,14 @@ export interface Translation {
     primaryCta: string;
     secondaryCta: string;
     tertiaryCta: string;
+    showcaseAlt: string;
+    showcaseCaption: string;
   };
   games: {
     kicker: string;
     heading: string;
     cards: {
-      orbitalDrift: ProjectCardCopy & { tertiaryCta: string };
+      orbitalDrift: ProjectCardCopy & { tertiaryCta: string; mediaAlt: string };
       glassMeridian: ProjectCardCopy & { tertiaryCta: string };
       brandTokens: ProjectCardCopy;
     };
@@ -115,6 +118,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Jugar última demo',
       secondaryCta: 'Prensa y boletín',
       tertiaryCta: 'Explorar tokens',
+      showcaseAlt:
+        'Vista previa atmosférica de Orbital Drift con megaestructuras orbitales azul medianoche y haces de luz crema cálido.',
+      showcaseCaption: 'Orbital Drift · Demo 2026 · 60 FPS',
     },
     games: {
       kicker: 'Proyectos destacados',
@@ -127,6 +133,8 @@ export const translations: Record<Locale, Translation> = {
             'Plataformas de impulso a alta velocidad a través de megaestructuras luminosas en el espacio profundo con respuesta de entrada sin latencia.',
           secondaryCta: 'Solicitar clave',
           tertiaryCta: 'Diario de desarrollo',
+          mediaAlt:
+            'Escena de recorrido a alta velocidad en Orbital Drift con plataformas escalonadas, anillos de impulso azul cielo y una nave trazando una estela crema cálido.',
         },
         glassMeridian: {
           kicker: 'Rompecabezas táctico · Prototipo',
@@ -226,6 +234,9 @@ export const translations: Record<Locale, Translation> = {
       primaryCta: 'Play Latest Demo',
       secondaryCta: 'Press & Newsletter',
       tertiaryCta: 'Inspect Tokens',
+      showcaseAlt:
+        'Atmospheric Orbital Drift studio preview featuring deep midnight-indigo orbital megastructures and warm cream light beams.',
+      showcaseCaption: 'Orbital Drift · Demo 2026 · 60 FPS',
     },
     games: {
       kicker: 'Featured Projects',
@@ -238,6 +249,8 @@ export const translations: Record<Locale, Translation> = {
             'High-velocity momentum platforming across luminous dark-space megastructures with zero-latency input handling.',
           secondaryCta: 'Request Key',
           tertiaryCta: 'Devlog',
+          mediaAlt:
+            'High-velocity Orbital Drift traversal scene showing stepped megastructure platforms, sky-blue momentum rings, and a drifter craft leaving a warm cream slipstream.',
         },
         glassMeridian: {
           kicker: 'Tactical Puzzle · Prototype',

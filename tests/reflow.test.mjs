@@ -8,18 +8,33 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-test('responsive grid tracks in LandingPage.astro clamp rem minimums with min(100%, ...)', () => {
+test('responsive grid tracks in LandingPage.astro default to reflow-safe single columns and clamp rem minimums with min(100%, ...)', () => {
   const indexAstro = fs.readFileSync(path.join(ROOT, 'src/components/LandingPage.astro'), 'utf8');
 
   assert.match(
     indexAstro,
-    /\.qs-grid\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*18rem\),\s*1fr\)\);/s,
-    'Expected .qs-grid to clamp 18rem track minimum with min(100%, 18rem)',
+    /\.qs-hero\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/s,
+    'Expected .qs-hero to stack into a single reflow-safe column on narrow viewports',
   );
   assert.match(
     indexAstro,
-    /\.qs-metrics\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(min\(100%,\s*15rem\),\s*1fr\)\);/s,
-    'Expected .qs-metrics to clamp 15rem track minimum with min(100%, 15rem)',
+    /\.qs-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/s,
+    'Expected .qs-grid to default to a single reflow-safe column on narrow viewports',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-metrics\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/s,
+    'Expected .qs-metrics to default to a single reflow-safe column on narrow viewports',
+  );
+  assert.match(
+    indexAstro,
+    /@media\s*\(\s*min-width:\s*52em\s*\)\s*\{[\s\S]*?\.qs-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s,
+    'Expected .qs-grid to upgrade to a 2-column desktop layout with flagship span',
+  );
+  assert.match(
+    indexAstro,
+    /@media\s*\(\s*min-width:\s*52em\s*\)\s*\{[\s\S]*?\.qs-metrics\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*[\d.]+fr\)\s+minmax\(0,\s*[\d.]+fr\);/s,
+    'Expected .qs-metrics to upgrade to an asymmetric 2-column desktop layout',
   );
   assert.match(
     indexAstro,
@@ -29,7 +44,7 @@ test('responsive grid tracks in LandingPage.astro clamp rem minimums with min(10
   assert.doesNotMatch(
     indexAstro,
     /minmax\(\s*\d+(?:\.\d+)?rem\s*,/,
-    'Expected zero unclamped rem minimums inside minmax() in index.astro',
+    'Expected zero unclamped rem minimums inside minmax() in LandingPage.astro',
   );
 });
 

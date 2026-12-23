@@ -154,6 +154,71 @@ function assertBuiltLocalePage({ htmlPath, expectedLang, expectedSwitchHref, exp
     `Expected inline @font-face styles in ${label} to reference exact Inter preload URL ${interPreload}`,
   );
   assert.match(combinedStyles, /font-display:\s*swap/, `Expected font-display: swap in inline styles of ${label}`);
+
+  // Verify hero showcase and flagship card use distinct SVG artwork and localized alt text
+  const heroMediaMatch = html.match(/<div\b[^>]*class=["'][^"']*\bqs-hero__showcase-media\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  assert.ok(heroMediaMatch, `Expected .qs-hero__showcase-media container in ${label}`);
+  const heroImgMatch = heroMediaMatch[1].match(/<img\b([^>]*)>/i);
+  assert.ok(heroImgMatch, `Expected <img> inside .qs-hero__showcase-media in ${label}`);
+
+  const flagshipMediaMatch = html.match(/<div\b[^>]*class=["'][^"']*\bqs-project__media\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  assert.ok(flagshipMediaMatch, `Expected .qs-project__media container in ${label}`);
+  const flagshipImgMatch = flagshipMediaMatch[1].match(/<img\b([^>]*)>/i);
+  assert.ok(flagshipImgMatch, `Expected <img> inside .qs-project__media in ${label}`);
+
+  const extractAttr = (attrs, name) => {
+    const match = attrs.match(new RegExp(`\\b${name}=["']([^"']+)["']`, 'i'));
+    return match ? match[1] : null;
+  };
+
+  const heroSrc = extractAttr(heroImgMatch[1], 'src');
+  const heroAlt = extractAttr(heroImgMatch[1], 'alt');
+  const flagshipSrc = extractAttr(flagshipImgMatch[1], 'src');
+  const flagshipAlt = extractAttr(flagshipImgMatch[1], 'alt');
+
+  assert.equal(
+    heroSrc,
+    `${BASE_PREFIX}/orbital-drift-showcase.svg`,
+    `Expected hero showcase src to point to ${BASE_PREFIX}/orbital-drift-showcase.svg in ${label}, got: ${heroSrc}`,
+  );
+  assert.equal(
+    flagshipSrc,
+    `${BASE_PREFIX}/orbital-drift-card.svg`,
+    `Expected flagship card src to point to ${BASE_PREFIX}/orbital-drift-card.svg in ${label}, got: ${flagshipSrc}`,
+  );
+  assert.notEqual(heroSrc, flagshipSrc, `Expected distinct hero and flagship image src in ${label}`);
+
+  assert.ok(heroAlt && heroAlt.trim().length > 0, `Expected non-empty hero showcase alt text in ${label}`);
+  assert.ok(flagshipAlt && flagshipAlt.trim().length > 0, `Expected non-empty flagship card alt text in ${label}`);
+  assert.notEqual(
+    heroAlt.trim(),
+    flagshipAlt.trim(),
+    `Expected distinct hero and flagship alt text in ${label}`,
+  );
+
+  for (const imgSrc of [heroSrc, flagshipSrc]) {
+    const relativeImgPath = imgSrc.slice(BASE_PREFIX.length).replace(/^\//, '');
+    const diskImgPath = path.join(DIST_DIR, relativeImgPath);
+    assert.equal(fs.existsSync(diskImgPath), true, `Expected built SVG asset to exist: ${diskImgPath}`);
+    const svgContent = fs.readFileSync(diskImgPath, 'utf8');
+    const svgBytes = Buffer.byteLength(svgContent, 'utf8');
+    assert.ok(
+      svgBytes < 8_192,
+      `Expected ${relativeImgPath} to stay under 8,192 B raw, got ${svgBytes} B`,
+    );
+    assert.match(
+      svgContent,
+      /<svg\b[^>]*\baria-hidden=["']true["'][^>]*>/i,
+      `Expected ${relativeImgPath} root <svg> to declare aria-hidden="true"`,
+    );
+    assert.doesNotMatch(
+      svgContent,
+      /<title\b|\baria-labelledby=/i,
+      `Expected ${relativeImgPath} to omit untranslated <title> and aria-labelledby attributes`,
+    );
+  }
+
+  return { heroSrc, heroAlt, flagshipSrc, flagshipAlt };
 }
 
 test('static build emits Spanish (/) and English (/en/) pages with hreflang, inline styles, font preloads, and zero JS', () => {
@@ -165,7 +230,7 @@ test('static build emits Spanish (/) and English (/en/) pages with hreflang, inl
     },
   });
 
-  assertBuiltLocalePage({
+  const esMedia = assertBuiltLocalePage({
     htmlPath: path.join(DIST_DIR, 'index.html'),
     expectedLang: 'es',
     expectedSwitchHref: `${BASE_PREFIX}/en/`,
@@ -173,11 +238,22 @@ test('static build emits Spanish (/) and English (/en/) pages with hreflang, inl
     expectedSwitchLabel: 'English',
   });
 
-  assertBuiltLocalePage({
+  const enMedia = assertBuiltLocalePage({
     htmlPath: path.join(DIST_DIR, 'en/index.html'),
     expectedLang: 'en',
     expectedSwitchHref: `${BASE_PREFIX}/`,
     expectedSwitchLang: 'es',
     expectedSwitchLabel: 'Español',
   });
+
+  assert.notEqual(
+    esMedia.flagshipAlt,
+    enMedia.flagshipAlt,
+    'Expected Spanish and English flagship card alt text to be localized',
+  );
+  assert.notEqual(
+    esMedia.heroAlt,
+    enMedia.heroAlt,
+    'Expected Spanish and English hero showcase alt text to be localized',
+  );
 });
