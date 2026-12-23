@@ -22,6 +22,10 @@ export interface Translation {
   meta: {
     title: string;
     description: string;
+    ogImage: string;
+    ogImageAlt: string;
+    ogLocale: string;
+    ogLocaleAlternate: string;
   };
   skipNav: {
     navLabel: string;
@@ -95,6 +99,10 @@ export const translations: Record<Locale, Translation> = {
       title: 'Quesillo Studios — Sistema de Diseño Institucional',
       description:
         'Quesillo Studios — Estudio independiente de videojuegos que crea mundos interactivos táctiles y experiencias web accesibles.',
+      ogImage: 'og-card-es.png',
+      ogImageAlt: 'Quesillo Studios — Mundos editoriales diseñados para el juego táctil.',
+      ogLocale: 'es_ES',
+      ogLocaleAlternate: 'en_US',
     },
     skipNav: {
       navLabel: 'Enlaces de salto',
@@ -211,6 +219,10 @@ export const translations: Record<Locale, Translation> = {
       title: 'Quesillo Studios — Institutional Design System',
       description:
         'Quesillo Studios — Independent game studio crafting tactile interactive worlds and accessible web experiences.',
+      ogImage: 'og-card-en.png',
+      ogImageAlt: 'Quesillo Studios — Editorial worlds engineered for tactile play.',
+      ogLocale: 'en_US',
+      ogLocaleAlternate: 'es_ES',
     },
     skipNav: {
       navLabel: 'Skip links',
