@@ -71,17 +71,15 @@ export interface Translation {
     kicker: string;
     heading: string;
     lead: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    emailHelperText: string;
-    requiredText: string;
-    notice: string;
-    mailtoSubject: string;
-    emailCta: string;
-    resetCta: string;
-    submitDisabledCta: string;
+    cardKicker: string;
+    cardHeading: string;
+    cardDescription: string;
+    playtestSubject: string;
+    playtestCta: string;
+    pressSubject: string;
+    pressCta: string;
+    directEmailLabel: string;
+    directEmailHelper: string;
   };
   footer: {
     summary: string;
@@ -184,21 +182,20 @@ export const translations: Record<Locale, Translation> = {
       },
     },
     contact: {
-      kicker: 'Boletín y kit de prensa',
+      kicker: 'Contacto directo y prensa',
       heading: 'Mantente al tanto con Quesillo Studios.',
-      lead: 'Suscríbete para recibir invitaciones a pruebas de juego, hitos de lanzamiento y recursos de prensa. Cada control del formulario utiliza el token de borde interactivo compatible con WCAG 2.2 SC 1.4.11 y un anillo de foco de teclado sólido de 2px.',
-      nameLabel: 'Tu nombre',
-      namePlaceholder: 'Alex Rivera',
-      emailLabel: 'Correo electrónico',
-      emailPlaceholder: 'alex@estudio.ejemplo',
-      emailHelperText: 'Sin rastreadores de terceros. Cancela tu suscripción en cualquier momento.',
-      requiredText: '(obligatorio)',
-      notice:
-        'El registro en línea para el boletín no está disponible actualmente en este sitio estático. Usa el enlace de correo de abajo para contactar directamente a Quesillo Studios sin enviar datos personales mediante un formulario.',
-      mailtoSubject: 'Boletín de Quesillo Studios',
-      emailCta: 'Enviar correo',
-      resetCta: 'Limpiar formulario',
-      submitDisabledCta: 'Registro no disponible',
+      lead: 'Escríbenos directamente para solicitar invitaciones a pruebas de juego, hitos de lanzamiento o recursos de prensa y claves de reseña. Sin formularios ni rastreadores: elige el canal adecuado o copia nuestra dirección de correo.',
+      cardKicker: 'Canales directos',
+      cardHeading: 'Elige cómo contactarnos',
+      cardDescription:
+        'Cada botón abre un correo predirigido con asunto claro para responderte más rápido.',
+      playtestSubject: 'Pruebas de juego y boletín de Quesillo Studios',
+      playtestCta: 'Pruebas y boletín',
+      pressSubject: 'Kit de prensa y clave de reseña de Quesillo Studios',
+      pressCta: 'Kit de prensa y claves',
+      directEmailLabel: 'Correo directo del estudio',
+      directEmailHelper:
+        '¿No usas un cliente de correo predeterminado? Copia la dirección y escríbenos desde tu proveedor habitual.',
     },
     footer: {
       summary:
@@ -300,21 +297,20 @@ export const translations: Record<Locale, Translation> = {
       },
     },
     contact: {
-      kicker: 'Dispatch & Press Kit',
+      kicker: 'Direct Contact & Press Kit',
       heading: 'Stay in the loop with Quesillo Studios.',
-      lead: 'Subscribe for playtest invitations, release milestones, and press assets. Every form control uses the WCAG 2.2 SC 1.4.11 compliant interactive border token and a solid 2px keyboard focus ring.',
-      nameLabel: 'Your Name',
-      namePlaceholder: 'Alex Rivera',
-      emailLabel: 'Email Address',
-      emailPlaceholder: 'alex@studio.example',
-      emailHelperText: 'Zero third-party trackers. Unsubscribe anytime.',
-      requiredText: '(required)',
-      notice:
-        'Online dispatch signup is currently unavailable on this static site. Use the email link below to reach Quesillo Studios directly without submitting personal details through a form.',
-      mailtoSubject: 'Quesillo Studios Dispatch',
-      emailCta: 'Email Dispatch',
-      resetCta: 'Clear Form',
-      submitDisabledCta: 'Signup Unavailable',
+      lead: 'Reach out directly for playtest invitations, release milestones, or press assets and review keys. No forms or trackers—choose a direct channel below or copy our studio email address.',
+      cardKicker: 'Direct channels',
+      cardHeading: 'Choose how to reach us',
+      cardDescription:
+        'Each action opens a pre-addressed email with a clear subject line so we can reply quickly.',
+      playtestSubject: 'Quesillo Studios Playtest & Dispatch',
+      playtestCta: 'Playtest & Dispatch',
+      pressSubject: 'Quesillo Studios Press Kit & Review Key',
+      pressCta: 'Press Kit & Review Key',
+      directEmailLabel: 'Direct studio email',
+      directEmailHelper:
+        'No default mail client? Copy the address above and write to us from any email provider.',
     },
     footer: {
       summary: 'Quesillo Studios · Self-hosted Outfit & Inter variable WOFF2 · Zero runtime JS',

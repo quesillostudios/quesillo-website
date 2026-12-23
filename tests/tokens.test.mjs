@@ -588,9 +588,10 @@ test('src/ and tokens/ contain zero legacy cobalt references and enforce three-t
     assert.equal((block.match(/variant="secondary"/g) ?? []).length, 1);
   }
 
-  const formActions = indexAstro.match(/<ActionGroup context="form">([\s\S]*?)<\/ActionGroup>/)?.[1] ?? '';
-  assert.equal((formActions.match(/variant="primary"/g) ?? []).length, 1);
-  assert.equal((formActions.match(/variant="secondary"/g) ?? []).length, 1);
-  assert.equal((formActions.match(/variant="tertiary"/g) ?? []).length, 1);
-  assert.match(formActions, /<Button\b[^>]*variant="secondary"[^>]*type="submit"[^>]*disabled[^>]*>/);
+  const contactActions =
+    indexAstro.match(/<ActionGroup context="card" class="qs-contact__actions">([\s\S]*?)<\/ActionGroup>/)?.[1] ?? '';
+  assert.equal((contactActions.match(/variant="primary"/g) ?? []).length, 1);
+  assert.equal((contactActions.match(/variant="secondary"/g) ?? []).length, 1);
+  assert.equal((contactActions.match(/variant="tertiary"/g) ?? []).length, 0);
+  assert.doesNotMatch(contactActions, /type="submit"|\bdisabled\b/);
 });
