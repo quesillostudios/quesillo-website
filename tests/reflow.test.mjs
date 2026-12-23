@@ -71,6 +71,49 @@ test('navigation containers in LandingPage.astro allow flex wrapping without now
     /white-space:\s*nowrap;/,
     'Expected no white-space: nowrap rules in index.astro navigation styles',
   );
+  assert.match(
+    indexAstro,
+    /\.qs-brand\s*\{[^}]*min-height:\s*2\.75rem;/s,
+    'Expected .qs-brand to enforce 2.75rem (44px) minimum touch target height',
+  );
+  assert.match(
+    indexAstro,
+    /\.qs-nav\s*:global\(\.qs-nav__lang\)\s*\{[^}]*min-height:\s*2\.75rem;/s,
+    'Expected .qs-nav__lang to enforce 2.75rem (44px) minimum touch target height',
+  );
+
+  // Locale switcher is a direct sibling of .qs-nav__links inside .qs-nav
+  const navLinksHtml = indexAstro.match(/<ul class="qs-nav__links">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  assert.doesNotMatch(
+    navLinksHtml,
+    /qs-nav__lang/,
+    'Expected .qs-nav__lang to sit outside <ul class="qs-nav__links">',
+  );
+  assert.match(
+    indexAstro,
+    /<\/ul>\s*<Link\b[^>]*class="qs-nav__lang"[^>]*>/s,
+    'Expected <Link class="qs-nav__lang"> as a sibling after <ul class="qs-nav__links"> inside <nav class="qs-nav">',
+  );
+
+  // Mobile layout promotes brand + locale pill to row one and .qs-nav__links to row two
+  const mobileStart = indexAstro.indexOf('@media (max-width: 52em)');
+  assert.notEqual(mobileStart, -1, 'Expected @media (max-width: 52em) block in LandingPage.astro');
+  const mobileOpen = indexAstro.indexOf('{', mobileStart);
+  let depth = 0;
+  let mobileBlock = '';
+  for (let i = mobileOpen; i < indexAstro.length; i += 1) {
+    if (indexAstro[i] === '{') depth += 1;
+    else if (indexAstro[i] === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        mobileBlock = indexAstro.slice(mobileOpen + 1, i);
+        break;
+      }
+    }
+  }
+  assert.match(mobileBlock, /\.qs-brand\s*\{[^}]*order:\s*1;/s);
+  assert.match(mobileBlock, /\.qs-nav\s*:global\(\.qs-nav__lang\)\s*\{[^}]*order:\s*2;/s);
+  assert.match(mobileBlock, /\.qs-nav__links\s*\{[^}]*order:\s*3;[^}]*flex:\s*1 0 100%;/s);
 });
 
 test('shared Card and Button primitives allow shrinking and text wrapping inside narrow tracks', () => {

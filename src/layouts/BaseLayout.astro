@@ -122,6 +122,8 @@ const serializedJsonLd = JSON.stringify(jsonLdPayload).replace(/</g, '\\u003c');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131022" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content={resolvedDescription} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href={faviconSvgHref} type="image/svg+xml" />
@@ -191,5 +193,21 @@ const serializedJsonLd = JSON.stringify(jsonLdPayload).replace(/</g, '\\u003c');
     top: var(--space-4);
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (forced-colors: active) {
+    .qs-skip-link {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+      box-shadow: none;
+      forced-color-adjust: auto;
+    }
+
+    .qs-skip-link:focus,
+    .qs-skip-link:focus-visible {
+      border-color: Highlight;
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: var(--focus-ring-offset);
+    }
   }
 </style>

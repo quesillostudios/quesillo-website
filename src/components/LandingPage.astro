@@ -40,19 +40,52 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
   <header class="qs-nav-wrap">
     <nav class="qs-nav" aria-label={t.nav.ariaLabel}>
       <a class="qs-brand" href="#top">
-        <span class="qs-brand__mark" aria-hidden="true">Q</span>
+        <span class="qs-brand__mark" aria-hidden="true">
+          <svg
+            class="qs-brand__emblem"
+            viewBox="0 0 64 64"
+            width="36"
+            height="36"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect
+              x="2"
+              y="2"
+              width="60"
+              height="60"
+              rx="14"
+              fill="var(--component-brand-mark-bg)"
+              stroke="var(--color-primary)"
+              stroke-width="2.5"
+            />
+            <circle
+              cx="30"
+              cy="30"
+              r="14"
+              fill="none"
+              stroke="var(--component-brand-mark-fg)"
+              stroke-width="5.5"
+            />
+            <path
+              d="M38 38 L47 47"
+              stroke="var(--color-primary)"
+              stroke-width="5.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
         <span class="qs-brand__name">{t.nav.brandName}</span>
       </a>
       <ul class="qs-nav__links">
         <li><Link href="#games">{t.nav.games}</Link></li>
         <li><Link href="#craft">{t.nav.craft}</Link></li>
         <li><Link href="#contact">{t.nav.contact}</Link></li>
-        <li>
-          <Link href={switchHref} lang={switchLocale} hreflang={switchLocale} class="qs-nav__lang">
-            {t.nav.languageSwitcher.label}
-          </Link>
-        </li>
       </ul>
+      <Link href={switchHref} lang={switchLocale} hreflang={switchLocale} class="qs-nav__lang">
+        {t.nav.languageSwitcher.label}
+      </Link>
     </nav>
   </header>
 
@@ -289,6 +322,7 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
+    min-height: 2.75rem;
     text-decoration: none;
     color: var(--color-on-surface);
     font-family: var(--font-family-heading);
@@ -302,13 +336,17 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--component-card-border);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-default);
     background-color: var(--component-brand-mark-bg);
     color: var(--component-brand-mark-fg);
-    font-size: var(--font-size-body-md);
+  }
+
+  .qs-brand__emblem {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .qs-nav__links {
@@ -319,6 +357,29 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .qs-nav :global(.qs-nav__lang) {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-interactive);
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      border-color var(--motion-duration-fast) var(--motion-easing-standard),
+      color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .qs-nav :global(.qs-nav__lang:hover) {
+    background-color: var(--color-surface-container-highest);
+    border-color: var(--color-primary);
+    color: var(--color-on-surface);
+    text-decoration: none;
   }
 
   .qs-main {
@@ -605,22 +666,6 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
     }
   }
 
-  @media (forced-colors: active) {
-    .qs-hero__showcase {
-      border: 1px solid ButtonText;
-      box-shadow: none;
-    }
-
-    .qs-hero__showcase-caption,
-    .qs-metric__meta {
-      border-top-color: ButtonText;
-    }
-
-    .qs-hero__showcase-dot {
-      background-color: ButtonText;
-    }
-  }
-
   .qs-contact {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -668,16 +713,24 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
       flex-wrap: wrap;
       justify-content: space-between;
       border-radius: var(--radius-lg);
-      padding: var(--space-3) var(--space-4);
-      gap: var(--space-3);
+      padding: var(--space-2) var(--space-4);
+      gap: var(--space-2) var(--space-3);
     }
 
     .qs-brand {
+      order: 1;
       font-size: var(--font-size-body-md);
     }
 
+    .qs-nav :global(.qs-nav__lang) {
+      order: 2;
+    }
+
     .qs-nav__links {
-      gap: var(--space-4);
+      order: 3;
+      flex: 1 0 100%;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
       font-size: var(--font-size-body-sm);
     }
 
@@ -704,6 +757,52 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
   .qs-nav-wrap[data-nav-unstick='true'] .qs-nav {
     border-radius: var(--radius-lg);
   }
+
+  @media (forced-colors: active) {
+    .qs-nav {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .qs-brand__mark {
+      border: 1px solid ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .qs-brand__emblem rect,
+    .qs-brand__emblem circle,
+    .qs-brand__emblem path {
+      stroke: ButtonText;
+    }
+
+    .qs-nav :global(.qs-nav__lang) {
+      border: 1px solid ButtonText;
+      color: ButtonText;
+      forced-color-adjust: auto;
+    }
+
+    .qs-nav :global(.qs-nav__lang:hover),
+    .qs-nav :global(.qs-nav__lang:focus-visible) {
+      border-color: Highlight;
+      color: Highlight;
+      outline: var(--focus-ring-width) solid Highlight;
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    .qs-hero__showcase {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .qs-hero__showcase-caption,
+    .qs-metric__meta {
+      border-top-color: ButtonText;
+    }
+
+    .qs-hero__showcase-dot {
+      background-color: ButtonText;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -723,7 +822,7 @@ const flagshipCardSrc = `${basePrefix}/orbital-drift-card.svg`;
         return;
       }
 
-      const items = [...nav.querySelectorAll('.qs-brand, .qs-nav__links > li')];
+      const items = [...nav.querySelectorAll('.qs-brand, .qs-nav__links > li, .qs-nav__lang')];
       const rects = items.map((el) => el.getBoundingClientRect());
       const minBottom = Math.min(...rects.map((r) => r.bottom));
       const wrapped = rects.some((r) => r.top >= minBottom - 2);
