@@ -39,6 +39,21 @@ test('Input.astro styles .qs-field__required for readability and forced-colors m
   );
 });
 
+test('Input.astro uses var(--radius-default) on .qs-field__input without inheriting --qs-inner-radius', () => {
+  const source = fs.readFileSync(INPUT_PATH, 'utf8');
+
+  assert.match(
+    source,
+    /\.qs-field__input\s*\{[^}]*border-radius:\s*var\(--radius-default\);/s,
+    'Expected .qs-field__input to declare border-radius: var(--radius-default)',
+  );
+  assert.doesNotMatch(
+    source,
+    /--qs-inner-radius/,
+    'Expected Input.astro not to depend on --qs-inner-radius',
+  );
+});
+
 test('required indicator color (--color-on-surface-variant) meets WCAG 2.2 AA contrast on surface-container-high', () => {
   const doc = JSON.parse(fs.readFileSync(TOKENS_PATH, 'utf8'));
   const fg = doc.color.onSurfaceVariant.$value;

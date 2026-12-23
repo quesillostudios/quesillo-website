@@ -152,6 +152,28 @@ function assertBuiltLocalePage({ htmlPath, expectedLang, expectedSwitchHref, exp
   );
   assert.match(combinedStyles, /font-display:\s*swap/, `Expected font-display: swap in inline styles of ${label}`);
 
+  // Verify control border-radii are decoupled from card nested radius in built CSS
+  assert.doesNotMatch(
+    combinedStyles,
+    /--qs-inner-radius/,
+    `Expected built inline styles in ${label} not to contain --qs-inner-radius`,
+  );
+  assert.match(
+    combinedStyles,
+    /\.qs-button(?:\[data-astro-cid-[^\]]+\])?\s*\{[^}]*border-radius:\s*var\(--radius-full\)/,
+    `Expected built CSS for .qs-button in ${label} to use var(--radius-full)`,
+  );
+  assert.match(
+    combinedStyles,
+    /\.qs-button--tertiary(?:\[data-astro-cid-[^\]]+\])?\s*\{[^}]*border-radius:\s*var\(--radius-sm\)/,
+    `Expected built CSS for .qs-button--tertiary in ${label} to use var(--radius-sm)`,
+  );
+  assert.match(
+    combinedStyles,
+    /\.qs-field__input(?:\[data-astro-cid-[^\]]+\])?\s*\{[^}]*border-radius:\s*var\(--radius-default\)/,
+    `Expected built CSS for .qs-field__input in ${label} to use var(--radius-default)`,
+  );
+
   // Verify hero showcase and flagship card use distinct SVG artwork and localized alt text
   const heroMediaMatch = html.match(/<div\b[^>]*class=["'][^"']*\bqs-hero__showcase-media\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
   assert.ok(heroMediaMatch, `Expected .qs-hero__showcase-media container in ${label}`);
