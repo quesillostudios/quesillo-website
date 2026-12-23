@@ -31,8 +31,9 @@ test('Input.astro styles .qs-field__required for readability and forced-colors m
 
   assert.match(
     source,
-    /\.qs-field__required\s*\{[^}]*color:\s*var\(--color-on-surface-variant\);[^}]*text-transform:\s*none;[^}]*\}/s,
+    /\.qs-field__required\s*\{[^}]*color:\s*var\(--color-on-surface-variant\);[^}]*\}/s,
   );
+  assert.doesNotMatch(source, /text-transform:\s*uppercase;/);
   assert.match(
     source,
     /@media\s*\(\s*forced-colors:\s*active\s*\)\s*\{[^}]*\.qs-field__label,\s*\.qs-field__required\s*\{[^}]*color:\s*ButtonText;/s,
