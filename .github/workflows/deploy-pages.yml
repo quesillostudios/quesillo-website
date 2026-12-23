@@ -33,11 +33,11 @@ jobs:
       - name: Lint DTCG tokens and WCAG 2.2 contrast pairs
         run: npm run tokens:lint
 
-      - name: Run unit tests
-        run: npm test
-
       - name: Build static Astro site
         run: npm run build
+
+      - name: Run unit tests
+        run: npm run test:unit
 
       - name: Verify self-hosted fonts and zero external font CDNs
         run: |

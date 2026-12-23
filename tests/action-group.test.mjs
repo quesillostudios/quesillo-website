@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -93,31 +91,18 @@ test('secondary CTA token uses #232038 surface with 13.25:1 text contrast and bu
   assert.match(css, /--component-cta-secondary-bg:\s*var\(--color-surface-container-low\);/);
 
   const distIndexPath = path.join(ROOT, 'dist/index.html');
-  let htmlPath = distIndexPath;
-  let tmpDir = null;
+  assert.equal(
+    fs.existsSync(distIndexPath),
+    true,
+    'Expected dist/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
 
-  if (!fs.existsSync(distIndexPath)) {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-action-group-'));
-    const astroBin = path.join(ROOT, 'node_modules/astro/astro.js');
-    execFileSync(process.execPath, [astroBin, 'build', '--outDir', tmpDir], {
-      cwd: ROOT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    htmlPath = path.join(tmpDir, 'index.html');
-  }
-
-  try {
-    const html = fs.readFileSync(htmlPath, 'utf8');
-    assert.match(html, /class="[^"]*qs-action-group--hero[^"]*"/);
-    assert.match(html, /class="[^"]*qs-action-group--card[^"]*"/);
-    assert.match(html, /class="[^"]*qs-action-group--form[^"]*"/);
-    assert.match(
-      html,
-      /class="[^"]*qs-action-group__disabled-status[^"]*"[^>]*>[\s\S]*?<button\b[^>]*type="submit"[^>]*disabled\b/i,
-    );
-  } finally {
-    if (tmpDir) {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
-  }
+  const html = fs.readFileSync(distIndexPath, 'utf8');
+  assert.match(html, /class="[^"]*qs-action-group--hero[^"]*"/);
+  assert.match(html, /class="[^"]*qs-action-group--card[^"]*"/);
+  assert.match(html, /class="[^"]*qs-action-group--form[^"]*"/);
+  assert.match(
+    html,
+    /class="[^"]*qs-action-group__disabled-status[^"]*"[^>]*>[\s\S]*?<button\b[^>]*type="submit"[^>]*disabled\b/i,
+  );
 });

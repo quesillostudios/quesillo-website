@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -60,50 +58,35 @@ test('src/layouts/BaseLayout.astro sets a restrictive Referrer-Policy meta tag',
 test('built dist/index.html and dist/en/index.html contain no PII GET form, include Referrer-Policy, and localize mailto subject', () => {
   const distEsPath = path.join(ROOT, 'dist/index.html');
   const distEnPath = path.join(ROOT, 'dist/en/index.html');
-  let esPath = distEsPath;
-  let enPath = distEnPath;
-  let tmpDir = null;
 
-  if (!fs.existsSync(distEsPath) || !fs.existsSync(distEnPath)) {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-astro-build-'));
-    const astroBin = path.join(ROOT, 'node_modules/astro/astro.js');
-    execFileSync(process.execPath, [astroBin, 'build', '--outDir', tmpDir], {
-      cwd: ROOT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    esPath = path.join(tmpDir, 'index.html');
-    enPath = path.join(tmpDir, 'en/index.html');
-  }
+  const pages = [
+    {
+      filePath: distEsPath,
+      expectedMailto: 'mailto:dispatch@quesillostudios.com?subject=Bolet%C3%ADn%20de%20Quesillo%20Studios',
+    },
+    {
+      filePath: distEnPath,
+      expectedMailto: 'mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch',
+    },
+  ];
 
-  try {
-    const pages = [
-      {
-        filePath: esPath,
-        expectedMailto: 'mailto:dispatch@quesillostudios.com?subject=Bolet%C3%ADn%20de%20Quesillo%20Studios',
-      },
-      {
-        filePath: enPath,
-        expectedMailto: 'mailto:dispatch@quesillostudios.com?subject=Quesillo%20Studios%20Dispatch',
-      },
-    ];
-
-    for (const { filePath, expectedMailto } of pages) {
-      const label = path.relative(ROOT, filePath) || filePath;
-      const builtHtml = fs.readFileSync(filePath, 'utf8');
-      assertNoPiiGetForms(builtHtml, label);
-      assert.match(
-        builtHtml,
-        /<meta\s+name="referrer"\s+content="(?:strict-origin-when-cross-origin|no-referrer)"\s*\/?>/i,
-      );
-      assert.match(builtHtml, /<button\b[^>]*type="submit"[^>]*disabled\b/i);
-      assert.ok(
-        builtHtml.includes(`href="${expectedMailto}"`),
-        `Expected ${label} to include localized mailto link ${expectedMailto}`,
-      );
-    }
-  } finally {
-    if (tmpDir) {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
+  for (const { filePath, expectedMailto } of pages) {
+    const label = path.relative(ROOT, filePath) || filePath;
+    assert.equal(
+      fs.existsSync(filePath),
+      true,
+      `Expected ${label} to exist; run \`npm run build\` (or \`npm test\`) first`,
+    );
+    const builtHtml = fs.readFileSync(filePath, 'utf8');
+    assertNoPiiGetForms(builtHtml, label);
+    assert.match(
+      builtHtml,
+      /<meta\s+name="referrer"\s+content="(?:strict-origin-when-cross-origin|no-referrer)"\s*\/?>/i,
+    );
+    assert.match(builtHtml, /<button\b[^>]*type="submit"[^>]*disabled\b/i);
+    assert.ok(
+      builtHtml.includes(`href="${expectedMailto}"`),
+      `Expected ${label} to include localized mailto link ${expectedMailto}`,
+    );
   }
 });

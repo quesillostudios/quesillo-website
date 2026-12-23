@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -54,33 +52,24 @@ test('required indicator color (--color-on-surface-variant) meets WCAG 2.2 AA co
 test('built ES and EN pages render localized required-field indicators', () => {
   const esPath = path.join(ROOT, 'dist/index.html');
   const enPath = path.join(ROOT, 'dist/en/index.html');
-  let tmpDir = null;
-  let resolvedEs = esPath;
-  let resolvedEn = enPath;
 
-  if (!fs.existsSync(esPath) || !fs.existsSync(enPath)) {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-input-'));
-    const astroBin = path.join(ROOT, 'node_modules/astro/astro.js');
-    execFileSync(process.execPath, [astroBin, 'build', '--outDir', tmpDir], {
-      cwd: ROOT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    resolvedEs = path.join(tmpDir, 'index.html');
-    resolvedEn = path.join(tmpDir, 'en/index.html');
-  }
+  assert.equal(
+    fs.existsSync(esPath),
+    true,
+    'Expected dist/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
+  assert.equal(
+    fs.existsSync(enPath),
+    true,
+    'Expected dist/en/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
 
-  try {
-    const esHtml = fs.readFileSync(resolvedEs, 'utf8');
-    const enHtml = fs.readFileSync(resolvedEn, 'utf8');
+  const esHtml = fs.readFileSync(esPath, 'utf8');
+  const enHtml = fs.readFileSync(enPath, 'utf8');
 
-    const esIndicators = esHtml.match(/<span\b[^>]*class="qs-field__required"[^>]*>\s*\(obligatorio\)\s*<\/span>/g) ?? [];
-    const enIndicators = enHtml.match(/<span\b[^>]*class="qs-field__required"[^>]*>\s*\(required\)\s*<\/span>/g) ?? [];
+  const esIndicators = esHtml.match(/<span\b[^>]*class="qs-field__required"[^>]*>\s*\(obligatorio\)\s*<\/span>/g) ?? [];
+  const enIndicators = enHtml.match(/<span\b[^>]*class="qs-field__required"[^>]*>\s*\(required\)\s*<\/span>/g) ?? [];
 
-    assert.equal(esIndicators.length, 2, 'Expected 2 Spanish "(obligatorio)" indicators in dist/index.html');
-    assert.equal(enIndicators.length, 2, 'Expected 2 English "(required)" indicators in dist/en/index.html');
-  } finally {
-    if (tmpDir) {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
-  }
+  assert.equal(esIndicators.length, 2, 'Expected 2 Spanish "(obligatorio)" indicators in dist/index.html');
+  assert.equal(enIndicators.length, 2, 'Expected 2 English "(required)" indicators in dist/en/index.html');
 });

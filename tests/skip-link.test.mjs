@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
@@ -13,31 +11,22 @@ const ROOT = path.resolve(__dirname, '..');
 function withBuiltLocales(fn) {
   const esPath = path.join(ROOT, 'dist/index.html');
   const enPath = path.join(ROOT, 'dist/en/index.html');
-  let tmpDir = null;
-  let resolvedEs = esPath;
-  let resolvedEn = enPath;
 
-  if (!fs.existsSync(esPath) || !fs.existsSync(enPath)) {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quesillo-skip-link-'));
-    const astroBin = path.join(ROOT, 'node_modules/astro/astro.js');
-    execFileSync(process.execPath, [astroBin, 'build', '--outDir', tmpDir], {
-      cwd: ROOT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    resolvedEs = path.join(tmpDir, 'index.html');
-    resolvedEn = path.join(tmpDir, 'en/index.html');
-  }
+  assert.equal(
+    fs.existsSync(esPath),
+    true,
+    'Expected dist/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
+  assert.equal(
+    fs.existsSync(enPath),
+    true,
+    'Expected dist/en/index.html to exist; run `npm run build` (or `npm test`) first',
+  );
 
-  try {
-    fn({
-      esHtml: fs.readFileSync(resolvedEs, 'utf8'),
-      enHtml: fs.readFileSync(resolvedEn, 'utf8'),
-    });
-  } finally {
-    if (tmpDir) {
-      fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
-  }
+  fn({
+    esHtml: fs.readFileSync(esPath, 'utf8'),
+    enHtml: fs.readFileSync(enPath, 'utf8'),
+  });
 }
 
 test('BaseLayout wraps the skip link in a uniquely labeled localized nav landmark with fixed positioning', () => {
